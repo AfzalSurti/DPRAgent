@@ -1,0 +1,22 @@
+# secrets and company material: never commit (this repo is public)
+.env
+*.env
+!.env.example
+backend/private_assets/
+data/
+storage/
+pgdata/
+backups/
+
+# build output and caches
+node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.sqlite
+*.db
+.venv/
+
+# server-side folders next to docker-compose.yml
+/private_assets/

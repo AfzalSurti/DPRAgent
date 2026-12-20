@@ -1,0 +1,282 @@
+# Inception Report section config. This file IS the process: the agent reads it on every run.
+# To change how a section is written, edit this file - not the code, not the model.
+#
+# kind:
+#   heading  - a chapter heading only
+#   fixed    - GDRPL's standard text from the master template (private_assets/inception_fixed.json),
+#              found by `fixed` (words that must appear in the template heading path), placeholders filled
+#   code     - a sentence built by code from the facts (see CODE_TEXT in app/agent/inception.py)
+#   ai       - the model writes paragraphs from the facts only; the validator checks every number
+# facts:  the facts function in app/agent/facts.py (it also builds the section's tables)
+# prompt: what the paragraph must cover
+# role:   which discipline role reviews this section first
+version: "2026-12-21.1"
+report: inception
+title: Inception Report
+sections:
+  # ---------------- Chapter 1 ----------------
+  - {key: ch1, level: 1, title: "CHAPTER 1: INTRODUCTION", kind: heading}
+  - key: background
+    level: 2
+    title: Project Background
+    kind: ai
+    facts: background
+    role: INCEPTION
+    prompt: >-
+      Introduce the project: who the client is, the name of work, the road number, where it starts and ends,
+      its length, the state and districts, and the proposed configuration and mode. One or two paragraphs.
+  - key: geography
+    level: 2
+    title: Geography
+    kind: ai
+    facts: geography
+    prompt: Describe the geography and climate of the project area using only the confirmed notes. Name each source in brackets.
+    empty_text: "Details of the geography of the project area will be collected and presented in the Feasibility Report."
+  - key: economy
+    level: 2
+    title: Economy
+    kind: ai
+    facts: economy
+    prompt: Describe the economy (and population if given) of the project area using only the confirmed notes. Name each source in brackets.
+    empty_text: "Details of the economy of the project area will be collected and presented in the Feasibility Report."
+  - key: road_network
+    level: 2
+    title: Road Network
+    kind: ai
+    facts: road_network
+    prompt: Describe the road network of the area using only the confirmed notes.
+    empty_text: "Details of the road network of the project area will be collected and presented in the Feasibility Report."
+  - {key: objective, level: 2, title: Objective of the Project, kind: fixed, fixed: ["INTRODUCTION", "Objective"]}
+  - {key: scope, level: 2, title: Scope of the Project, kind: code, facts: scope_table}
+  - {key: scope_inception, level: 2, title: Scope of Inception Report, kind: fixed, fixed: ["INTRODUCTION", "Scope of Inception"]}
+  - {key: departments, level: 2, title: Key departments identified for various documents, kind: code, facts: departments}
+  - {key: timeframe, level: 2, title: Time Frame, kind: code, facts: timeframe}
+  - {key: agreement, level: 2, title: Agreement, kind: code, facts: agreement}
+  - {key: qap_note, level: 2, title: Quality Assurance Plan, kind: code, facts: basics}
+  - {key: workplan, level: 2, title: Work Plan and Deliverables, kind: fixed, fixed: ["INTRODUCTION", "Work Plan"]}
+  - key: constraints
+    level: 2
+    title: Possible Constraints
+    kind: ai
+    facts: constraints
+    role: INCEPTION
+    prompt: >-
+      From the facts, describe the constraints that may influence design: existing ROW versus what the proposed
+      configuration needs, mountainous terrain, built-up areas, major bridges, railway crossings, and any constraint notes.
+      Write in full sentences, two or three paragraphs.
+  - {key: structure, level: 2, title: Structure of the Report, kind: code, facts: none}
+
+  # ---------------- Chapter 2 ----------------
+  - {key: ch2, level: 1, title: "CHAPTER 2: PROJECT APPRECIATION", kind: heading}
+  - key: site_visit
+    level: 2
+    title: Site Visit
+    kind: ai
+    facts: site_visit
+    role: INCEPTION
+    prompt: State when the site was visited, by whom, whom they met and what was collected. One paragraph.
+  - key: location
+    level: 2
+    title: Project Description
+    kind: ai
+    facts: location
+    photos: location
+    role: INCEPTION
+    prompt: Describe the location of the project road - state, districts, start and end points, length. One paragraph.
+  - key: about_road
+    level: 2
+    title: About The Project Road
+    kind: ai
+    facts: about_road
+    photos: general
+    role: INCEPTION
+    prompt: Give an overview of the existing road from the facts - lane configuration, condition, junctions, structures and built-up areas.
+  - key: land_use
+    level: 2
+    title: Land Use
+    kind: ai
+    facts: land_use
+    role: INCEPTION
+    prompt: Summarise the land use on the left and right sides with the km and percentages given. Refer to the table below.
+  - key: carriageway
+    level: 2
+    title: Carriageway Width
+    kind: ai
+    facts: carriageway
+    photos: carriageway
+    role: INCEPTION
+    prompt: Describe the existing carriageway - width range, lane types, surface and shoulders with km given. Refer to the table below.
+  - key: pavement
+    level: 2
+    title: Pavement Condition
+    kind: ai
+    facts: pavement
+    photos: pavement
+    role: PAVEMENT
+    prompt: Describe the visual pavement condition per direction with km and percentages; name the poor stretches if any.
+  - key: row
+    level: 2
+    title: Status of Right of Way (ROW)
+    kind: ai
+    facts: row
+    role: LA
+    prompt: State the existing ROW range per stretch (not one average), and compare with the required ROW only if given in the facts.
+  - key: terrain
+    level: 2
+    title: Terrain
+    kind: ai
+    facts: terrain
+    photos: terrain
+    role: INCEPTION
+    prompt: Describe the terrain classification with km and percentages, and the cross slope range. Plain/rolling means cross slope up to 25%.
+  - key: builtup
+    level: 2
+    title: Built-Up Areas
+    kind: ai
+    facts: builtup
+    role: INCEPTION
+    prompt: State how many built-up areas there are, their total length and share of the road, and name them.
+    empty_text: "No built-up area was observed along the project road during the reconnaissance survey."
+  - key: h_alignment
+    level: 2
+    title: Horizontal Alignment
+    kind: ai
+    facts: h_curves
+    role: HIGHWAY
+    prompt: Describe the sharp horizontal curves found, their number, chainages and achieved speeds, and that they will need improvement.
+    empty_text: "No sharp horizontal curve needing improvement was observed during the reconnaissance survey. The geometry will be checked on the topographic survey data."
+  - key: v_alignment
+    level: 2
+    title: Vertical Alignment
+    kind: ai
+    facts: v_curves
+    role: HIGHWAY
+    prompt: Describe the sharp vertical curves found, if any; say the vertical profile will be confirmed after the topographic survey.
+    empty_text: "No deficient vertical curve was observed during the reconnaissance survey. The vertical profile will be reviewed once the topographic survey data is available."
+  - key: junctions
+    level: 2
+    title: Junctions
+    kind: ai
+    facts: junctions
+    role: HIGHWAY
+    prompt: State the number of junctions and break them down by cross-road category and type. Refer to the table below.
+    empty_text: "No junction was observed along the project road."
+  - key: soil
+    level: 2
+    title: Soil and Subsoil
+    kind: ai
+    facts: soil
+    role: PAVEMENT
+    prompt: Describe the soil observed along the road using only the notes given; say it will be confirmed by trial pits.
+    empty_text: "The soil and subsoil characteristics will be established through trial pits and laboratory testing during the feasibility stage."
+  - key: utilities
+    level: 2
+    title: Utilities along the Project Highway
+    kind: ai
+    facts: utilities
+    role: UTILITY
+    prompt: Describe the utilities found along the road (type, km, side). Refer to the table below.
+    empty_text: "No utility was observed along the project road during the reconnaissance survey."
+  - key: roadside
+    level: 2
+    title: Socio Religious Structure and Buildings
+    kind: ai
+    facts: roadside
+    role: INCEPTION
+    prompt: Describe the religious structures, public buildings and wayside amenities found, with counts by category.
+    empty_text: "No socio-religious structure was observed within the right of way during the reconnaissance survey."
+  - key: cd
+    level: 2
+    title: Bridge and Cross Drainage Structures
+    kind: ai
+    facts: cd
+    photos: structures
+    role: STRUCTURES
+    prompt: State the total number of cross-drainage structures and the count by type. Refer to the table below.
+    empty_text: "No cross-drainage structure was observed along the project road."
+  - key: minor_bridges
+    level: 2
+    title: Minor Bridges
+    kind: ai
+    facts: minor_bridges
+    role: STRUCTURES
+    prompt: State the number of minor bridges with their chainages and span arrangements.
+    empty_text: "There is no minor bridge on the existing project road."
+  - key: major_bridges
+    level: 2
+    title: Major Bridges
+    kind: ai
+    facts: major_bridges
+    role: STRUCTURES
+    prompt: State the number of major bridges with their chainages and span arrangements.
+    empty_text: "There is no major bridge on the existing project road."
+  - key: grade_sep
+    level: 2
+    title: Grade Separated Structures
+    kind: ai
+    facts: grade_sep
+    role: STRUCTURES
+    prompt: State the number and type of grade-separated structures (ROB, RUB, flyovers, underpasses).
+    empty_text: "There is no grade-separated structure on the existing project road."
+
+  # ---------------- Chapter 3 ----------------
+  - {key: ch3, level: 1, title: "CHAPTER 3: APPROACH & METHODOLOGY", kind: heading}
+  - {key: m_general, level: 2, title: General, kind: fixed, fixed: ["METHODOLOGY", "General"]}
+  - {key: m_consultants, level: 2, title: The Consultants, kind: fixed, fixed: ["METHODOLOGY", "Consultants"]}
+  - {key: m_stages, level: 2, title: Project Stages and Phasing, kind: fixed, fixed: ["METHODOLOGY", "Stages and Phasing"]}
+  - {key: m_detailed, level: 2, title: Detailed Methodology, kind: fixed, fixed: ["METHODOLOGY", "Detailed Methodology"]}
+
+  # ---------------- Chapter 4 ----------------
+  - {key: ch4, level: 1, title: "CHAPTER 4: TASK ASSIGNMENT AND MANNING SCHEDULE", kind: heading}
+  - {key: t_intro, level: 2, title: Introduction, kind: fixed, fixed: ["TASK ASSIGNMENT", "Introduction"], facts: team, include_children: true, replace_tables: true}
+  - {key: t_tasks, level: 2, title: Task Assignments, kind: fixed, fixed: ["TASK ASSIGNMENT", "Task Assignments"], include_children: true}
+  - {key: t_manning, level: 2, title: Manning Schedule for Key Personnel, kind: code, facts: manning}
+  - {key: t_site, level: 2, title: Key Personnel Deployed at Site, kind: code, facts: site_staff}
+  - key: t_mobilisation
+    level: 2
+    title: Mobilization
+    kind: ai
+    facts: mobilisation
+    role: PC
+    prompt: >-
+      State where the consultant's site office and design office are, which team members are deployed at site, and list
+      the surveys started (surveys_started). Do not invent dates.
+  - {key: t_programme, level: 2, title: Work Programme, kind: code, facts: programme}
+
+  # ---------------- Chapters 5 - 10 ----------------
+  - {key: ch5, level: 1, title: "CHAPTER 5: PROFORMA FOR DATA COLLECTION", kind: fixed, fixed: ["PROFORMA FOR DATA"]}
+  - {key: ch6, level: 1, title: "CHAPTER 6: DESIGN STANDARDS AND PROPOSED CROSS-SECTIONS", kind: heading}
+  - {key: s_indicative, level: 2, title: Indicative Design Standards, kind: fixed, fixed: ["DESIGN STANDARDS AND PROPOSED", "Indicative"], include_children: true}
+  # Design Standards: the template's text, except that the applicable IRC manual is chosen by code from the configuration
+  - {key: s_manual, level: 2, title: Design Standards, kind: fixed, facts: standards_manual, fixed: ["DESIGN STANDARDS AND PROPOSED", "Design Standards"], include_children: true, replace_child: "Highway Engineering"}
+  - {key: s_cross, level: 2, title: Typical Cross-Sections, kind: fixed, fixed: ["DESIGN STANDARDS AND PROPOSED", "Typical Cross"], photos: cross_section}
+  - {key: ch7, level: 1, title: "CHAPTER 7: DEVELOPMENT PLANS", kind: heading}
+  - {key: d_general, level: 2, title: General, kind: fixed, fixed: ["DEVELOPMENT PLANS", "General"]}
+  - key: d_plans
+    level: 2
+    title: Overview of Development Plans being Implemented / Proposed by Local Bodies
+    kind: ai
+    facts: devplans
+    role: INCEPTION
+    prompt: Describe each development plan of the local bodies along the road from the facts. Refer to the table below.
+    empty_text: "No development plan affecting the project road was reported by the local bodies during the site visit. Coordination with the concerned departments will continue during the project."
+  - key: d_impact
+    level: 2
+    title: Overview of Impact of Such Development Plans
+    kind: ai
+    facts: devplans
+    role: INCEPTION
+    prompt: Describe the likely impact of these development plans on the project, only from the impacts given.
+    empty_text: "As no development plan affecting the alignment has been identified at this stage, no impact on the project is foreseen. This will be reviewed during the feasibility study."
+  - {key: ch8, level: 1, title: "CHAPTER 8: QUALITY ASSURANCE PLAN", kind: fixed, fixed: ["QUALITY ASSURANCE PLAN"]}
+  - {key: ch9, level: 1, title: "CHAPTER 9: DRAFT DESIGN STANDARDS", kind: fixed, fixed: ["DRAFT DESIGN STANDARDS"], facts: standards_table, replace_tables_if_facts: true}
+  - {key: ch10, level: 1, title: "CHAPTER 10: CONCLUSION AND RECOMMENDATIONS", kind: heading}
+  - key: c_summary
+    level: 2
+    title: Summary
+    kind: ai
+    facts: summary
+    role: INCEPTION
+    prompt: Summarise the site visit (dates, officials met) and the key findings of the reconnaissance (length, lanes, condition, structures, junctions). Two paragraphs.
+  - {key: c_next, level: 2, title: Conclusion / Next Step, kind: fixed, fixed: ["CONCLUSION", "Next Step"]}
+  - {key: c_checklist, level: 2, title: Fulfilment of report as per RFP, kind: code, facts: basics}

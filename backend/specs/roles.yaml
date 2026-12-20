@@ -1,0 +1,92 @@
+# Discipline roles. Each role has one bot; the bot works for whoever holds the role.
+# keywords: an activity whose name contains one of these words is routed to the role
+# (first match wins, in the order of this file, after the stage rules below).
+# Who holds each role is NOT in this file (the repo is public); it is set on the
+# Roles page, or seeded from private_assets/people.json on the server.
+
+stage_rules:          # whole stages that always go to one role
+  0: PC
+  7: LA
+  8: LA
+
+roles:
+  - code: INCEPTION
+    name: Inception & QAP
+    description: Kick-off, reconnaissance, Inception Report and Quality Assurance Plan.
+    keywords: [inception, qap, kick-off]
+  - code: UTIL_ELEC
+    name: Utility - Electrical
+    description: LT/HT/EHT lines, gantry and hoarding boards.
+    keywords: [lt lines, ht lines, eht lines, gantry, hoarding]
+  - code: UTIL_WATER
+    name: Utility - Water & Sewer
+    description: Water pipelines, sewage, storm water, hand pumps.
+    keywords: [water pipeline, sewage, storm water, hand pump]
+  - code: UTIL_TELECOM
+    name: Utility - Telecom, Gas & Petroleum
+    description: OFC, telephone, gas, CNG and petroleum lines.
+    keywords: [ofc, telephone, gas line, cng, petrolium, petroleum]
+  - code: UTIL_PLAN
+    name: Utility Shifting Plan
+    description: Utility shifting / relocation drawings.
+    keywords: [utility shifting plan, utility relocation]
+  - code: UTILITY
+    name: Utility
+    description: Utility identification, statements, proposals and the Utility I/II reports.
+    keywords: [utility, utilities, relocation]
+  - code: TRAFFIC
+    name: Traffic & Economics
+    description: Traffic surveys and report, NSV, economic and financial analysis, CRZ.
+    keywords: [traffic, nsv, origin, axle, speed-delay, intersection volume, economic and financial, crz]
+  - code: PAVEMENT
+    name: Pavement & Material
+    description: FWD, pavement design, sub-grade and material investigation.
+    keywords: [fwd, pavement, sub-grade, material]
+  - code: ENVIRONMENT
+    name: Environment & Social
+    description: Environmental assessment and EMP, socio-economic study, RAP.
+    keywords: [environment, emp, socio economic, rap]
+  - code: HYDRO_SAFETY
+    name: Hydrology, Drainage & Road Safety
+    description: Wildlife/ESZ, drainage design, hydraulics, black spots, safety audit.
+    keywords: [wildlife, esz, drainage, hydraulic, hydrological, black spot, safety audit]
+  - code: LA
+    name: Land Acquisition
+    description: 3a/3A/3D/3G notifications, strip plan, LA cost, JMS, valuation, award and possession.
+    keywords: [archeology, inlandwater, strip, land, la -i, la-i, la -ii, la-ii, 3a, 3(a), 3d, award, cadastral, possession, dilr, boundary pillar, valuation]
+  - code: STATE_CLEAR
+    name: State Clearances
+    description: Irrigation, State PWD, Panchayat and local body clearances.
+    keywords: [irrigation, state pwd, panchayat, local govt]
+  - code: STRUCTURES
+    name: Bridges & Structures
+    description: Railway, R&B design circle, NIT, GADs, structures, geotechnical.
+    keywords: [railway, design circle, nit, gad, structure, strcuture, bridge, culvert, geo-technical]
+  - code: CLEARANCE
+    name: Forest & Clearances
+    description: Forest (PF/RF), FRA, environment clearance proposals and the clearance reports.
+    keywords: [forest, fra, clearance]
+  - code: SURVEY
+    name: Survey
+    description: Topographic survey and field survey team.
+    keywords: [topographic]
+  - code: ROAD_FURNITURE
+    name: Road Furniture & Wayside
+    description: Road furniture, toll plaza, rest areas, bus bays, truck lay-byes.
+    keywords: [road furniture, toll, rest area, bus bay, truck lay]
+  - code: HIGHWAY
+    name: Highway Design
+    description: Plan-profile, junctions, TCS, geometric design, estimates of highway.
+    keywords: [tcs, plan - profile, plan-profile, junction, geometric design, estimate, dbr, design based report]
+  - code: ALIGNMENT
+    name: Alignment & Feasibility
+    description: Alignment options, walkthrough, public consultation, feasibility report.
+    keywords: [alignment, feasibility, walkthrough, public consulation, public consultation, nhai]
+  - code: QS
+    name: Quantity Surveyor
+    description: Rate analysis, BOQ, cost estimate, normative cost.
+    keywords: [rate analysis, boq, normative]
+  - code: PC
+    name: Project Co-ordinator
+    description: Contract paperwork, MPR, committee proposals (NPG, PATSC, PPPAC, SFC), bid documents and schedules.
+    keywords: [bid document, schedule, agreement, npg, patsc, pppac, sfc, insurance, security, proposal, prebid, concessionaire, award of project]

@@ -1,0 +1,58 @@
+# The 9 stages, with due days, review periods and payment shares from the
+# MoRTH standard RFP for DPR consultants (Feb 2024), Enclosure III.
+# Days are counted from the date of commencement. A project's own RFP can
+# override these on the RFP & Scope page.
+- stage: 0
+  name: Project Management
+  payment_note: Monthly Progress Report by the 10th of every month (Enclosure III).
+- stage: 1
+  name: Inception Report & QAP
+  draft_day: 21
+  final_day: 30
+  review_days: 7
+  payment_pct: 10
+  payment_note: Draft Inception Report incl. QAP day 21, final day 30.
+- stage: 2
+  name: Feasibility Report incl. Alignment Option Report
+  draft_day: 60
+  final_day: 90
+  review_days: 15
+  payment_pct: 10
+  payment_note: 5% on alignment approval + 5% on final FS report. Client comments by day 75.
+- stage: 3
+  name: LA & Clearance - I Report
+  draft_day: 105
+  final_day: 135
+  review_days: 15
+  payment_pct: 12.5
+  payment_note: 5% LA, 2.5% utility, 5% clearance, plus bonuses. Client comments by day 120.
+- stage: 4
+  name: Detailed Project Report
+  draft_day: 180
+  final_day: 240
+  review_days: 30
+  payment_pct: 10
+  payment_note: Client comments by day 210.
+- stage: 5
+  name: Civil Work Contract Agreement & Technical Schedules
+  draft_day: 180
+  final_day: 240
+  review_days: 30
+  payment_pct: 15
+  payment_note: 5% + 10%. Client comments by day 210.
+- stage: 6
+  name: LA & Clearance - II Report
+  draft_day: 180
+  final_day: 300
+  payment_pct: 17.5
+  payment_note: Draft 3D publication report day 180; clearances and utilities day 300.
+- stage: 7
+  name: Land Award Report (LA-III)
+  final_day: 240
+  payment_pct: 10
+  payment_note: Award determination (3G).
+- stage: 8
+  name: Land Possession Report (LA-IV)
+  final_day: 300
+  payment_pct: 10
+  payment_note: Possession (3E), plus bonus.

@@ -1,0 +1,3290 @@
+[
+ {
+  "code": "0.1",
+  "stage_no": 0,
+  "group": null,
+  "parent_code": null,
+  "name": "Award of Project / LOA",
+  "clerical": true,
+  "role_code": "PC",
+  "report_type": null,
+  "due_offset_days": null,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "loa",
+    "label": "Letter of Acceptance (LOA)"
+   }
+  ],
+  "sort": 0
+ },
+ {
+  "code": "0.2",
+  "stage_no": 0,
+  "group": null,
+  "parent_code": null,
+  "name": "Submission of Performance security / Bank Guarantee/ FDR",
+  "clerical": true,
+  "role_code": "PC",
+  "report_type": null,
+  "due_offset_days": null,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "bg",
+    "label": "Bank guarantee / FDR copy"
+   }
+  ],
+  "sort": 1
+ },
+ {
+  "code": "0.3",
+  "stage_no": 0,
+  "group": null,
+  "parent_code": null,
+  "name": "Signing the Tender Agreement",
+  "clerical": true,
+  "role_code": "PC",
+  "report_type": null,
+  "due_offset_days": null,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "agreement",
+    "label": "Signed agreement"
+   },
+   {
+    "type": "field",
+    "key": "agreement_date",
+    "label": "Agreement date"
+   }
+  ],
+  "sort": 2
+ },
+ {
+  "code": "0.4",
+  "stage_no": 0,
+  "group": null,
+  "parent_code": null,
+  "name": "Letter for Proceeding / Work order",
+  "clerical": true,
+  "role_code": "PC",
+  "report_type": null,
+  "due_offset_days": null,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "work_order",
+    "label": "Work order / letter to proceed"
+   },
+   {
+    "type": "field",
+    "key": "start_date",
+    "label": "Date of commencement"
+   }
+  ],
+  "sort": 3
+ },
+ {
+  "code": "0.5",
+  "stage_no": 0,
+  "group": null,
+  "parent_code": null,
+  "name": "Issuance of Insurance Policy (As per tender requirement) i.e PL, PI & WC Policy etc.",
+  "clerical": true,
+  "role_code": "PC",
+  "report_type": null,
+  "due_offset_days": null,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "insurance",
+    "label": "Insurance policies (PL, PI, WC)"
+   }
+  ],
+  "sort": 4
+ },
+ {
+  "code": "0.6",
+  "stage_no": 0,
+  "group": null,
+  "parent_code": null,
+  "name": "Preparation and Submission of Extension of Time Limit Proposal",
+  "clerical": false,
+  "role_code": "PC",
+  "report_type": null,
+  "due_offset_days": null,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 5
+ },
+ {
+  "code": "0.7",
+  "stage_no": 0,
+  "group": null,
+  "parent_code": null,
+  "name": "Preparation and Submission of Excess / Extra Proposal, if any",
+  "clerical": false,
+  "role_code": "PC",
+  "report_type": null,
+  "due_offset_days": null,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 6
+ },
+ {
+  "code": "0.8",
+  "stage_no": 0,
+  "group": null,
+  "parent_code": null,
+  "name": "Preparation of NPG Proposal (Network Planning Group)",
+  "clerical": false,
+  "role_code": "PC",
+  "report_type": null,
+  "due_offset_days": null,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 7
+ },
+ {
+  "code": "0.9",
+  "stage_no": 0,
+  "group": null,
+  "parent_code": null,
+  "name": "Preparation of PATSC Proposal (Project Appraisal & Technical Scrutiny Committee)",
+  "clerical": false,
+  "role_code": "PC",
+  "report_type": null,
+  "due_offset_days": null,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 8
+ },
+ {
+  "code": "0.10",
+  "stage_no": 0,
+  "group": null,
+  "parent_code": null,
+  "name": "Preparation of PPPAC Proposal (Public Private Partnership Appraisal Committee)",
+  "clerical": false,
+  "role_code": "PC",
+  "report_type": null,
+  "due_offset_days": null,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 9
+ },
+ {
+  "code": "0.11",
+  "stage_no": 0,
+  "group": null,
+  "parent_code": null,
+  "name": "Preparation of SFC Proposal (Standing Finance Committee)",
+  "clerical": false,
+  "role_code": "PC",
+  "report_type": null,
+  "due_offset_days": null,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 10
+ },
+ {
+  "code": "0.12",
+  "stage_no": 0,
+  "group": null,
+  "parent_code": null,
+  "name": "Return of EMD",
+  "clerical": true,
+  "role_code": "PC",
+  "report_type": null,
+  "due_offset_days": null,
+  "inputs": [],
+  "sort": 11
+ },
+ {
+  "code": "0.13",
+  "stage_no": 0,
+  "group": null,
+  "parent_code": null,
+  "name": "Completion Certificate",
+  "clerical": true,
+  "role_code": "PC",
+  "report_type": null,
+  "due_offset_days": null,
+  "inputs": [],
+  "sort": 12
+ },
+ {
+  "code": "0.14",
+  "stage_no": 0,
+  "group": null,
+  "parent_code": null,
+  "name": "Return of Performance Security Deposit",
+  "clerical": true,
+  "role_code": "PC",
+  "report_type": null,
+  "due_offset_days": null,
+  "inputs": [],
+  "sort": 13
+ },
+ {
+  "code": "0.15",
+  "stage_no": 0,
+  "group": null,
+  "parent_code": null,
+  "name": "Return of Addl. Performance Security Deposit",
+  "clerical": true,
+  "role_code": "PC",
+  "report_type": null,
+  "due_offset_days": null,
+  "inputs": [],
+  "sort": 14
+ },
+ {
+  "code": "0.16",
+  "stage_no": 0,
+  "group": null,
+  "parent_code": null,
+  "name": "Preparation and submission of MPR",
+  "clerical": false,
+  "role_code": "PC",
+  "report_type": null,
+  "due_offset_days": null,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "mpr_inputs",
+    "label": "Month's staff deployment and site notes"
+   }
+  ],
+  "sort": 15
+ },
+ {
+  "code": "1.1",
+  "stage_no": 1,
+  "group": null,
+  "parent_code": null,
+  "name": "Kick-off Meeting with client & preliminary Project site visit",
+  "clerical": false,
+  "role_code": "INCEPTION",
+  "report_type": null,
+  "due_offset_days": 21,
+  "inputs": [
+   {
+    "type": "field",
+    "key": "start_date",
+    "label": "Date of commencement"
+   },
+   {
+    "type": "form",
+    "key": "SITEVISIT",
+    "label": "Site visit dates and who went"
+   },
+   {
+    "type": "file",
+    "key": "kickoff_minutes",
+    "label": "Kick-off meeting minutes"
+   }
+  ],
+  "sort": 16
+ },
+ {
+  "code": "1.2",
+  "stage_no": 1,
+  "group": null,
+  "parent_code": null,
+  "name": "Geometric Design of a Existing alignment",
+  "clerical": false,
+  "role_code": "HIGHWAY",
+  "report_type": null,
+  "due_offset_days": 21,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "existing_alignment",
+    "label": "Existing alignment / GPS track (KML)"
+   }
+  ],
+  "sort": 17
+ },
+ {
+  "code": "1.3",
+  "stage_no": 1,
+  "group": null,
+  "parent_code": null,
+  "name": "Submission of QAP",
+  "clerical": false,
+  "role_code": "INCEPTION",
+  "report_type": "qap",
+  "due_offset_days": 21,
+  "inputs": [
+   {
+    "type": "form",
+    "key": "TEAM",
+    "label": "Team list with positions"
+   },
+   {
+    "type": "form",
+    "key": "EQUIPMENT",
+    "label": "Survey and lab equipment list"
+   }
+  ],
+  "sort": 18
+ },
+ {
+  "code": "1.4",
+  "stage_no": 1,
+  "group": null,
+  "parent_code": null,
+  "name": "Exisitng Road & Existing Bridges, Culverts & Structures Inventory",
+  "clerical": false,
+  "role_code": "STRUCTURES",
+  "report_type": null,
+  "due_offset_days": 21,
+  "inputs": [
+   {
+    "type": "form",
+    "key": "T01",
+    "label": "Data form T01"
+   },
+   {
+    "type": "form",
+    "key": "T02",
+    "label": "Data form T02"
+   },
+   {
+    "type": "form",
+    "key": "T03",
+    "label": "Data form T03"
+   },
+   {
+    "type": "form",
+    "key": "T04",
+    "label": "Data form T04"
+   },
+   {
+    "type": "form",
+    "key": "T05",
+    "label": "Data form T05"
+   },
+   {
+    "type": "form",
+    "key": "T06",
+    "label": "Data form T06"
+   },
+   {
+    "type": "form",
+    "key": "T07",
+    "label": "Data form T07"
+   },
+   {
+    "type": "form",
+    "key": "T08",
+    "label": "Data form T08"
+   },
+   {
+    "type": "form",
+    "key": "T09",
+    "label": "Data form T09"
+   },
+   {
+    "type": "form",
+    "key": "T10",
+    "label": "Data form T10"
+   },
+   {
+    "type": "form",
+    "key": "T11",
+    "label": "Data form T11"
+   },
+   {
+    "type": "form",
+    "key": "T12",
+    "label": "Data form T12"
+   },
+   {
+    "type": "photos",
+    "key": "photos",
+    "label": "Site photos tagged by chainage"
+   }
+  ],
+  "sort": 19
+ },
+ {
+  "code": "1.5",
+  "stage_no": 1,
+  "group": null,
+  "parent_code": null,
+  "name": "Submission of Draft Inception Report",
+  "clerical": false,
+  "role_code": "INCEPTION",
+  "report_type": "inception",
+  "due_offset_days": 21,
+  "inputs": [
+   {
+    "type": "form",
+    "key": "PROJECT",
+    "label": "Project details"
+   },
+   {
+    "type": "form",
+    "key": "TEAM",
+    "label": "Team list"
+   },
+   {
+    "type": "form",
+    "key": "PROGRAMME",
+    "label": "Work programme (bar chart)"
+   },
+   {
+    "type": "form",
+    "key": "T01",
+    "label": "Data form T01"
+   },
+   {
+    "type": "form",
+    "key": "T02",
+    "label": "Data form T02"
+   },
+   {
+    "type": "form",
+    "key": "T03",
+    "label": "Data form T03"
+   },
+   {
+    "type": "form",
+    "key": "T04",
+    "label": "Data form T04"
+   },
+   {
+    "type": "form",
+    "key": "T05",
+    "label": "Data form T05"
+   },
+   {
+    "type": "form",
+    "key": "T06",
+    "label": "Data form T06"
+   },
+   {
+    "type": "form",
+    "key": "T07",
+    "label": "Data form T07"
+   },
+   {
+    "type": "form",
+    "key": "T08",
+    "label": "Data form T08"
+   },
+   {
+    "type": "form",
+    "key": "T09",
+    "label": "Data form T09"
+   },
+   {
+    "type": "form",
+    "key": "T10",
+    "label": "Data form T10"
+   },
+   {
+    "type": "form",
+    "key": "T11",
+    "label": "Data form T11"
+   },
+   {
+    "type": "form",
+    "key": "T12",
+    "label": "Data form T12"
+   },
+   {
+    "type": "form",
+    "key": "AREA",
+    "label": "Area context (confirmed)"
+   },
+   {
+    "type": "form",
+    "key": "DEPARTMENTS",
+    "label": "Key departments"
+   },
+   {
+    "type": "form",
+    "key": "DEVPLANS",
+    "label": "Development plans of local bodies"
+   }
+  ],
+  "sort": 20
+ },
+ {
+  "code": "1.6",
+  "stage_no": 1,
+  "group": null,
+  "parent_code": null,
+  "name": "Presentation on Inception report",
+  "clerical": false,
+  "role_code": "INCEPTION",
+  "report_type": null,
+  "due_offset_days": 21,
+  "inputs": [
+   {
+    "type": "upstream",
+    "key": "1.5",
+    "label": "Draft Inception Report submitted"
+   }
+  ],
+  "sort": 21
+ },
+ {
+  "code": "1.7",
+  "stage_no": 1,
+  "group": null,
+  "parent_code": null,
+  "name": "Comments of Client on Draft Inception Report & QAP",
+  "clerical": false,
+  "role_code": "INCEPTION",
+  "report_type": null,
+  "due_offset_days": 25,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "client_comments",
+    "label": "Client comments letter on draft Inception Report"
+   }
+  ],
+  "sort": 22
+ },
+ {
+  "code": "1.8",
+  "stage_no": 1,
+  "group": null,
+  "parent_code": null,
+  "name": "Submission of Final Inception Report & QAP",
+  "clerical": false,
+  "role_code": "INCEPTION",
+  "report_type": "inception",
+  "due_offset_days": 30,
+  "inputs": [
+   {
+    "type": "upstream",
+    "key": "1.7",
+    "label": "Client comments received and replied"
+   }
+  ],
+  "sort": 23
+ },
+ {
+  "code": "1.9",
+  "stage_no": 1,
+  "group": null,
+  "parent_code": null,
+  "name": "Approval of Final Inception Report & QAP",
+  "clerical": false,
+  "role_code": "INCEPTION",
+  "report_type": null,
+  "due_offset_days": 30,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 24
+ },
+ {
+  "code": "2.1",
+  "stage_no": 2,
+  "group": null,
+  "parent_code": null,
+  "name": "Conducting Traffic surveys",
+  "clerical": false,
+  "role_code": "TRAFFIC",
+  "report_type": null,
+  "due_offset_days": 60,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 25
+ },
+ {
+  "code": "2.1.1",
+  "stage_no": 2,
+  "group": null,
+  "parent_code": "2.1",
+  "name": "Classified Traffic Volume count survey",
+  "clerical": false,
+  "role_code": "TRAFFIC",
+  "report_type": null,
+  "due_offset_days": 60,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "tvc_data",
+    "label": "Classified traffic volume count sheets (7-day / 3-day)"
+   }
+  ],
+  "sort": 26
+ },
+ {
+  "code": "2.1.2",
+  "stage_no": 2,
+  "group": null,
+  "parent_code": "2.1",
+  "name": "Axle Load Survey",
+  "clerical": false,
+  "role_code": "TRAFFIC",
+  "report_type": null,
+  "due_offset_days": 60,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "axle_data",
+    "label": "Axle load survey sheets"
+   }
+  ],
+  "sort": 27
+ },
+ {
+  "code": "2.1.3",
+  "stage_no": 2,
+  "group": null,
+  "parent_code": "2.1",
+  "name": "Origin & Destination survey",
+  "clerical": false,
+  "role_code": "TRAFFIC",
+  "report_type": null,
+  "due_offset_days": 60,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "od_data",
+    "label": "Origin-destination survey sheets"
+   }
+  ],
+  "sort": 28
+ },
+ {
+  "code": "2.1.4",
+  "stage_no": 2,
+  "group": null,
+  "parent_code": "2.1",
+  "name": "Intersection Volume Count (Turning movement survey)",
+  "clerical": false,
+  "role_code": "TRAFFIC",
+  "report_type": null,
+  "due_offset_days": 60,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "tmc_data",
+    "label": "Turning movement count sheets"
+   }
+  ],
+  "sort": 29
+ },
+ {
+  "code": "2.1.5",
+  "stage_no": 2,
+  "group": null,
+  "parent_code": "2.1",
+  "name": "Speed-Delay Survey",
+  "clerical": false,
+  "role_code": "TRAFFIC",
+  "report_type": null,
+  "due_offset_days": 60,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "speed_delay",
+    "label": "Speed and delay survey sheets"
+   }
+  ],
+  "sort": 30
+ },
+ {
+  "code": "2.2",
+  "stage_no": 2,
+  "group": null,
+  "parent_code": null,
+  "name": "Preparation of Traffic Report",
+  "clerical": false,
+  "role_code": "TRAFFIC",
+  "report_type": null,
+  "due_offset_days": 60,
+  "inputs": [
+   {
+    "type": "upstream",
+    "key": "2.1.1",
+    "label": "TVC done"
+   },
+   {
+    "type": "upstream",
+    "key": "2.1.2",
+    "label": "Axle load done"
+   },
+   {
+    "type": "upstream",
+    "key": "2.1.3",
+    "label": "O-D done"
+   },
+   {
+    "type": "file",
+    "key": "toll_data",
+    "label": "Toll plaza / IHMCL data, if any"
+   }
+  ],
+  "sort": 31
+ },
+ {
+  "code": "2.3",
+  "stage_no": 2,
+  "group": null,
+  "parent_code": null,
+  "name": "Geometric Design for various Alignment options",
+  "clerical": false,
+  "role_code": "HIGHWAY",
+  "report_type": null,
+  "due_offset_days": 60,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 32
+ },
+ {
+  "code": "2.4",
+  "stage_no": 2,
+  "group": null,
+  "parent_code": null,
+  "name": "Walkthrough on proposed new greenfield alignment/Bypass/Realignment /Existing alignment",
+  "clerical": false,
+  "role_code": "ALIGNMENT",
+  "report_type": null,
+  "due_offset_days": 60,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 33
+ },
+ {
+  "code": "2.5",
+  "stage_no": 2,
+  "group": null,
+  "parent_code": null,
+  "name": "Public Consulation incl. consultation with Communities, Working NGOs & other stake-holders",
+  "clerical": false,
+  "role_code": "ALIGNMENT",
+  "report_type": null,
+  "due_offset_days": 60,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 34
+ },
+ {
+  "code": "2.6",
+  "stage_no": 2,
+  "group": null,
+  "parent_code": null,
+  "name": "Final Geometric Design for various Alignment options",
+  "clerical": false,
+  "role_code": "HIGHWAY",
+  "report_type": null,
+  "due_offset_days": 90,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 35
+ },
+ {
+  "code": "2.7",
+  "stage_no": 2,
+  "group": null,
+  "parent_code": null,
+  "name": "Submission of Draft Alignment Options Report",
+  "clerical": false,
+  "role_code": "ALIGNMENT",
+  "report_type": null,
+  "due_offset_days": 60,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 36
+ },
+ {
+  "code": "2.8",
+  "stage_no": 2,
+  "group": null,
+  "parent_code": null,
+  "name": "Submission of Draft Alignment Options presetation",
+  "clerical": false,
+  "role_code": "ALIGNMENT",
+  "report_type": null,
+  "due_offset_days": 60,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 37
+ },
+ {
+  "code": "2.9",
+  "stage_no": 2,
+  "group": null,
+  "parent_code": null,
+  "name": "Approval of Alignment / Comments of Client on Alignment Options Report",
+  "clerical": false,
+  "role_code": "ALIGNMENT",
+  "report_type": null,
+  "due_offset_days": 90,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 38
+ },
+ {
+  "code": "2.10",
+  "stage_no": 2,
+  "group": null,
+  "parent_code": null,
+  "name": "Submission of Final Alignment Report",
+  "clerical": false,
+  "role_code": "ALIGNMENT",
+  "report_type": null,
+  "due_offset_days": 90,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 39
+ },
+ {
+  "code": "2.11",
+  "stage_no": 2,
+  "group": null,
+  "parent_code": null,
+  "name": "Approval of Final Alignment Report",
+  "clerical": false,
+  "role_code": "ALIGNMENT",
+  "report_type": null,
+  "due_offset_days": 90,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 40
+ },
+ {
+  "code": "2.12",
+  "stage_no": 2,
+  "group": null,
+  "parent_code": null,
+  "name": "Exisitng Road Condition survey / NSV Survey (incl. Road inventory)",
+  "clerical": false,
+  "role_code": "TRAFFIC",
+  "report_type": null,
+  "due_offset_days": 60,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "nsv_data",
+    "label": "NSV output (IRI, rutting, distress) and inventory"
+   }
+  ],
+  "sort": 41
+ },
+ {
+  "code": "2.13",
+  "stage_no": 2,
+  "group": null,
+  "parent_code": null,
+  "name": "Collection of Existing Sub-Grade Soil Sample & Testing / Trial pit investigation",
+  "clerical": false,
+  "role_code": "PAVEMENT",
+  "report_type": null,
+  "due_offset_days": 60,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "lab_results",
+    "label": "Trial pit and sub-grade test results (CBR, FDD, Atterberg)"
+   }
+  ],
+  "sort": 42
+ },
+ {
+  "code": "2.14",
+  "stage_no": 2,
+  "group": null,
+  "parent_code": null,
+  "name": "Pavement Structural Strenth Survey / FWD Test",
+  "clerical": false,
+  "role_code": "PAVEMENT",
+  "report_type": null,
+  "due_offset_days": 60,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "fwd_data",
+    "label": "FWD deflection data"
+   }
+  ],
+  "sort": 43
+ },
+ {
+  "code": "2.15",
+  "stage_no": 2,
+  "group": null,
+  "parent_code": null,
+  "name": "Pavement Design Analysis (With Different Options)",
+  "clerical": false,
+  "role_code": "PAVEMENT",
+  "report_type": null,
+  "due_offset_days": 60,
+  "inputs": [
+   {
+    "type": "upstream",
+    "key": "2.2",
+    "label": "Traffic report (design traffic)"
+   },
+   {
+    "type": "upstream",
+    "key": "2.13",
+    "label": "Sub-grade CBR"
+   },
+   {
+    "type": "upstream",
+    "key": "2.14",
+    "label": "FWD"
+   }
+  ],
+  "sort": 44
+ },
+ {
+  "code": "2.16",
+  "stage_no": 2,
+  "group": null,
+  "parent_code": null,
+  "name": "Identification of Black Spots / Black Spots Audit report",
+  "clerical": false,
+  "role_code": "HYDRO_SAFETY",
+  "report_type": null,
+  "due_offset_days": 60,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "accident_data",
+    "label": "FIR / accident records from police"
+   }
+  ],
+  "sort": 45
+ },
+ {
+  "code": "2.17",
+  "stage_no": 2,
+  "group": null,
+  "parent_code": null,
+  "name": "Existing Bridges, Culverts & Structures Condition survey",
+  "clerical": false,
+  "role_code": "STRUCTURES",
+  "report_type": null,
+  "due_offset_days": 60,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "structure_condition",
+    "label": "Bridge and culvert condition survey sheets"
+   }
+  ],
+  "sort": 46
+ },
+ {
+  "code": "2.18",
+  "stage_no": 2,
+  "group": null,
+  "parent_code": null,
+  "name": "Submission of Draft Feasibility Report (for Alignment recommend by DPR consultant)",
+  "clerical": false,
+  "role_code": "ALIGNMENT",
+  "report_type": null,
+  "due_offset_days": 60,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 47
+ },
+ {
+  "code": "2.19",
+  "stage_no": 2,
+  "group": null,
+  "parent_code": null,
+  "name": "Comments of Client on Draft FS Report",
+  "clerical": false,
+  "role_code": "ALIGNMENT",
+  "report_type": null,
+  "due_offset_days": 75,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 48
+ },
+ {
+  "code": "2.20",
+  "stage_no": 2,
+  "group": null,
+  "parent_code": null,
+  "name": "Submission of Final Feasibility Report",
+  "clerical": false,
+  "role_code": "ALIGNMENT",
+  "report_type": null,
+  "due_offset_days": 90,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 49
+ },
+ {
+  "code": "2.21",
+  "stage_no": 2,
+  "group": null,
+  "parent_code": null,
+  "name": "Approval of Final Feasibility Report",
+  "clerical": false,
+  "role_code": "ALIGNMENT",
+  "report_type": null,
+  "due_offset_days": 90,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 50
+ },
+ {
+  "code": "3.1",
+  "stage_no": 3,
+  "group": "LA",
+  "parent_code": null,
+  "name": "Publication of 3a / 10a Gazette Notification",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "upstream",
+    "key": "2.11",
+    "label": "Approved alignment"
+   },
+   {
+    "type": "file",
+    "key": "cadastral",
+    "label": "Cadastral maps and land records"
+   }
+  ],
+  "sort": 51
+ },
+ {
+  "code": "3.2",
+  "stage_no": 3,
+  "group": "LA",
+  "parent_code": null,
+  "name": "Preparation of Draft 3A / 11 Notifications (Eligible for 1% Bonus)",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "land_records",
+    "label": "7/12 extracts / land records by village"
+   }
+  ],
+  "sort": 52
+ },
+ {
+  "code": "3.3",
+  "stage_no": 3,
+  "group": "LA",
+  "parent_code": null,
+  "name": "Preparation of Estimated Cost of Land Acquisition",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "upstream",
+    "key": "3.4",
+    "label": "Strip plan"
+   },
+   {
+    "type": "file",
+    "key": "jantri",
+    "label": "Jantri / guideline land rates"
+   }
+  ],
+  "sort": 53
+ },
+ {
+  "code": "3.4",
+  "stage_no": 3,
+  "group": "LA",
+  "parent_code": null,
+  "name": "Preparation of Strip / LA Plan",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "upstream",
+    "key": "2.11",
+    "label": "Approved alignment"
+   },
+   {
+    "type": "file",
+    "key": "cadastral",
+    "label": "Cadastral maps"
+   }
+  ],
+  "sort": 54
+ },
+ {
+  "code": "3.5",
+  "stage_no": 3,
+  "group": "LA",
+  "parent_code": null,
+  "name": "Submission of Draft LA -I Report",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 55
+ },
+ {
+  "code": "3.6",
+  "stage_no": 3,
+  "group": "LA",
+  "parent_code": null,
+  "name": "Comments of Client on Draft LA -I Report",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 120,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 56
+ },
+ {
+  "code": "3.7",
+  "stage_no": 3,
+  "group": "LA",
+  "parent_code": null,
+  "name": "Submission of Final LA -I Report",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 135,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 57
+ },
+ {
+  "code": "3.8",
+  "stage_no": 3,
+  "group": "LA",
+  "parent_code": null,
+  "name": "Approval of Final LA -I Report",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 135,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 58
+ },
+ {
+  "code": "3.9",
+  "stage_no": 3,
+  "group": "Utility",
+  "parent_code": null,
+  "name": "Identification of surface utilities (Field Study)",
+  "clerical": false,
+  "role_code": "UTILITY",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "utility_survey",
+    "label": "Surface utility survey"
+   }
+  ],
+  "sort": 59
+ },
+ {
+  "code": "3.10",
+  "stage_no": 3,
+  "group": "Utility",
+  "parent_code": null,
+  "name": "Identification of sub-surface utilities (Field Study) / GPR Survey",
+  "clerical": false,
+  "role_code": "UTILITY",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "gpr",
+    "label": "GPR survey output"
+   }
+  ],
+  "sort": 60
+ },
+ {
+  "code": "3.11",
+  "stage_no": 3,
+  "group": "Utility",
+  "parent_code": null,
+  "name": "Identification of Tentative Cost of relocation",
+  "clerical": false,
+  "role_code": "UTILITY",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 61
+ },
+ {
+  "code": "3.12",
+  "stage_no": 3,
+  "group": "Utility",
+  "parent_code": null,
+  "name": "Submission of Utility Shifting proposals to user agency",
+  "clerical": false,
+  "role_code": "UTILITY",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 62
+ },
+ {
+  "code": "3.13",
+  "stage_no": 3,
+  "group": "Utility",
+  "parent_code": null,
+  "name": "Submission of Utility relocation/ Utility plan with Detailed Utility statement",
+  "clerical": false,
+  "role_code": "UTIL_PLAN",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 63
+ },
+ {
+  "code": "3.14",
+  "stage_no": 3,
+  "group": "Utility",
+  "parent_code": null,
+  "name": "Submission of Utility-I Report",
+  "clerical": false,
+  "role_code": "UTILITY",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 64
+ },
+ {
+  "code": "3.15",
+  "stage_no": 3,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Initial consultation with competent authority",
+  "clerical": false,
+  "role_code": "CLEARANCE",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 65
+ },
+ {
+  "code": "3.16",
+  "stage_no": 3,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Submission of Clearance proposals - Protected Forest",
+  "clerical": false,
+  "role_code": "CLEARANCE",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "forest_chainages",
+    "label": "Protected forest chainages from forest office"
+   }
+  ],
+  "sort": 66
+ },
+ {
+  "code": "3.17",
+  "stage_no": 3,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Submission of Clearance proposals - Reserved Forest",
+  "clerical": false,
+  "role_code": "CLEARANCE",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "forest_chainages",
+    "label": "Reserved forest chainages from forest office"
+   }
+  ],
+  "sort": 67
+ },
+ {
+  "code": "3.18",
+  "stage_no": 3,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Submission of Clearance proposals - FRA Certificate",
+  "clerical": false,
+  "role_code": "CLEARANCE",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 68
+ },
+ {
+  "code": "3.19",
+  "stage_no": 3,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Submission of Clearance proposals - Environment Clearance",
+  "clerical": false,
+  "role_code": "ENVIRONMENT",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 69
+ },
+ {
+  "code": "3.20",
+  "stage_no": 3,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Submission of Clearance proposals - Wildlife Clearance",
+  "clerical": false,
+  "role_code": "HYDRO_SAFETY",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 70
+ },
+ {
+  "code": "3.21",
+  "stage_no": 3,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Submission of Clearance proposals - CRZ Clearance",
+  "clerical": false,
+  "role_code": "TRAFFIC",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 71
+ },
+ {
+  "code": "3.22",
+  "stage_no": 3,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Submission of Clearance proposals - Inlandwater Clearance",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 72
+ },
+ {
+  "code": "3.23",
+  "stage_no": 3,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Submission of Clearance proposals - Railway Clearance /GAD Submission",
+  "clerical": false,
+  "role_code": "STRUCTURES",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 73
+ },
+ {
+  "code": "3.24",
+  "stage_no": 3,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Submission of Clearance proposals - Irrigation Clearance /GAD Submission",
+  "clerical": false,
+  "role_code": "STATE_CLEAR",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 74
+ },
+ {
+  "code": "3.25",
+  "stage_no": 3,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Submission of Clearance proposals - Archeology Clearance -State protected",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 75
+ },
+ {
+  "code": "3.26",
+  "stage_no": 3,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Submission of Clearance proposals - Archeology Clearance-Central protected",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 76
+ },
+ {
+  "code": "3.27",
+  "stage_no": 3,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Submission of Clearance proposals - NHAI /GAD Submission",
+  "clerical": false,
+  "role_code": "STRUCTURES",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 77
+ },
+ {
+  "code": "3.28",
+  "stage_no": 3,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Submission of Clearance proposals - State PWD/GAD Submission",
+  "clerical": false,
+  "role_code": "STATE_CLEAR",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 78
+ },
+ {
+  "code": "3.29",
+  "stage_no": 3,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Submission of Clearance proposals - Panchayat /GAD Submission",
+  "clerical": false,
+  "role_code": "STATE_CLEAR",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 79
+ },
+ {
+  "code": "3.30",
+  "stage_no": 3,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Submission of Clearance proposals - Local Govt. Body/GAD Submission",
+  "clerical": false,
+  "role_code": "STATE_CLEAR",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 80
+ },
+ {
+  "code": "3.31",
+  "stage_no": 3,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Submission of Clearance proposals - R&B Design Circle (Span>60m)",
+  "clerical": false,
+  "role_code": "STRUCTURES",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 81
+ },
+ {
+  "code": "3.32",
+  "stage_no": 3,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Submission of Clearance proposals - NIT (GAD Submission) (Span<= 60m)",
+  "clerical": false,
+  "role_code": "STRUCTURES",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 82
+ },
+ {
+  "code": "3.33",
+  "stage_no": 3,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Submission of Clearance -I Report",
+  "clerical": false,
+  "role_code": "CLEARANCE",
+  "report_type": null,
+  "due_offset_days": 105,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 83
+ },
+ {
+  "code": "4.1",
+  "stage_no": 4,
+  "group": null,
+  "parent_code": null,
+  "name": "Detailed Topographic Survey (on Approved alignment / Deemed to be approved alignment)",
+  "clerical": false,
+  "role_code": "SURVEY",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "upstream",
+    "key": "2.11",
+    "label": "Approved alignment"
+   }
+  ],
+  "sort": 84
+ },
+ {
+  "code": "4.2",
+  "stage_no": 4,
+  "group": null,
+  "parent_code": null,
+  "name": "Draft Plan - Profile Design of Highway",
+  "clerical": false,
+  "role_code": "HIGHWAY",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 85
+ },
+ {
+  "code": "4.3",
+  "stage_no": 4,
+  "group": null,
+  "parent_code": null,
+  "name": "Finalised Proposed Strcuture list",
+  "clerical": false,
+  "role_code": "STRUCTURES",
+  "report_type": null,
+  "due_offset_days": 240,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 86
+ },
+ {
+  "code": "4.4",
+  "stage_no": 4,
+  "group": null,
+  "parent_code": null,
+  "name": "Hydraulic & Hydrological Investigation report",
+  "clerical": false,
+  "role_code": "HYDRO_SAFETY",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 87
+ },
+ {
+  "code": "4.5",
+  "stage_no": 4,
+  "group": null,
+  "parent_code": null,
+  "name": "Geo-technical and sub-soil explorations report (Nos.of GT Inconsultation with Soil & Project Team)",
+  "clerical": false,
+  "role_code": "STRUCTURES",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "bore_logs",
+    "label": "Bore logs and lab results"
+   }
+  ],
+  "sort": 88
+ },
+ {
+  "code": "4.6",
+  "stage_no": 4,
+  "group": null,
+  "parent_code": null,
+  "name": "Final Plan - Profile Design of Highway (Inconsultation Design dept.) (with Prior approval of client)",
+  "clerical": false,
+  "role_code": "HIGHWAY",
+  "report_type": null,
+  "due_offset_days": 240,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 89
+ },
+ {
+  "code": "4.7",
+  "stage_no": 4,
+  "group": null,
+  "parent_code": null,
+  "name": "Preparation of Detialed Estimate of Highway (incl. Final TCS & Lane Configuration)",
+  "clerical": false,
+  "role_code": "HIGHWAY",
+  "report_type": null,
+  "due_offset_days": 240,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 90
+ },
+ {
+  "code": "4.8",
+  "stage_no": 4,
+  "group": null,
+  "parent_code": null,
+  "name": "Preparation of Proposed Structures GADs",
+  "clerical": false,
+  "role_code": "STRUCTURES",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 91
+ },
+ {
+  "code": "4.9",
+  "stage_no": 4,
+  "group": null,
+  "parent_code": null,
+  "name": "Preparation of Detialed Estimate of Proposed Structures",
+  "clerical": false,
+  "role_code": "STRUCTURES",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 92
+ },
+ {
+  "code": "4.10",
+  "stage_no": 4,
+  "group": null,
+  "parent_code": null,
+  "name": "Preparation of Design Based Report (DBR) (Road and strutuers)",
+  "clerical": false,
+  "role_code": "HIGHWAY",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 93
+ },
+ {
+  "code": "4.11",
+  "stage_no": 4,
+  "group": null,
+  "parent_code": null,
+  "name": "Preparation of Misc. Drawings ( Road furniture plan, Junction improvement etc..)",
+  "clerical": false,
+  "role_code": "ROAD_FURNITURE",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 94
+ },
+ {
+  "code": "4.12",
+  "stage_no": 4,
+  "group": null,
+  "parent_code": null,
+  "name": "Preparation of Drainage Design Report",
+  "clerical": false,
+  "role_code": "HYDRO_SAFETY",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 95
+ },
+ {
+  "code": "4.13",
+  "stage_no": 4,
+  "group": null,
+  "parent_code": null,
+  "name": "Preparation of Drainage plan",
+  "clerical": false,
+  "role_code": "HYDRO_SAFETY",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 96
+ },
+ {
+  "code": "4.14",
+  "stage_no": 4,
+  "group": null,
+  "parent_code": null,
+  "name": "Economic and financial analysis report",
+  "clerical": false,
+  "role_code": "TRAFFIC",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "upstream",
+    "key": "2.2",
+    "label": "Traffic report"
+   },
+   {
+    "type": "upstream",
+    "key": "4.7",
+    "label": "Highway estimate"
+   }
+  ],
+  "sort": 97
+ },
+ {
+  "code": "4.15",
+  "stage_no": 4,
+  "group": null,
+  "parent_code": null,
+  "name": "Environmental Assessment Report including Environmental management Plan (EMP)",
+  "clerical": false,
+  "role_code": "ENVIRONMENT",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 98
+ },
+ {
+  "code": "4.16",
+  "stage_no": 4,
+  "group": null,
+  "parent_code": null,
+  "name": "Socio Economic impact Study (Initial social assessment/ preliminary LA resettlement plan) Resettlement Action Plan (RAP)",
+  "clerical": false,
+  "role_code": "ENVIRONMENT",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 99
+ },
+ {
+  "code": "4.17",
+  "stage_no": 4,
+  "group": null,
+  "parent_code": null,
+  "name": "Submission of Draft Detailed Project Report (on Approved Alignment)",
+  "clerical": false,
+  "role_code": "ALIGNMENT",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 100
+ },
+ {
+  "code": "4.18",
+  "stage_no": 4,
+  "group": null,
+  "parent_code": null,
+  "name": "Comments of Client on Draft DPR",
+  "clerical": false,
+  "role_code": "HIGHWAY",
+  "report_type": null,
+  "due_offset_days": 210,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 101
+ },
+ {
+  "code": "4.19",
+  "stage_no": 4,
+  "group": null,
+  "parent_code": null,
+  "name": "Submission of Final Detailed Project Report",
+  "clerical": false,
+  "role_code": "HIGHWAY",
+  "report_type": null,
+  "due_offset_days": 240,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 102
+ },
+ {
+  "code": "4.20",
+  "stage_no": 4,
+  "group": null,
+  "parent_code": null,
+  "name": "Approval of Final Detailed Project Report",
+  "clerical": false,
+  "role_code": "HIGHWAY",
+  "report_type": null,
+  "due_offset_days": 240,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 103
+ },
+ {
+  "code": "5.1",
+  "stage_no": 5,
+  "group": null,
+  "parent_code": null,
+  "name": "Preparation of Technical Schedule (A,B,C,D) (Need for SFC..)",
+  "clerical": false,
+  "role_code": "PC",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 104
+ },
+ {
+  "code": "5.2",
+  "stage_no": 5,
+  "group": null,
+  "parent_code": null,
+  "name": "Submission of Draft Civil work contract Agreement with technical schedule",
+  "clerical": false,
+  "role_code": "PC",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 105
+ },
+ {
+  "code": "5.3",
+  "stage_no": 5,
+  "group": null,
+  "parent_code": null,
+  "name": "Submission of Bid Documents (RFP / NIT etc..)",
+  "clerical": false,
+  "role_code": "STRUCTURES",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 106
+ },
+ {
+  "code": "5.4",
+  "stage_no": 5,
+  "group": null,
+  "parent_code": null,
+  "name": "Comments of Client on Draft Civil work contract Agreement with technical schedule",
+  "clerical": false,
+  "role_code": "PC",
+  "report_type": null,
+  "due_offset_days": 210,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 107
+ },
+ {
+  "code": "5.5",
+  "stage_no": 5,
+  "group": null,
+  "parent_code": null,
+  "name": "Submission of Bid Documents & Civil work Contract Agreement incl. Technical Schedule",
+  "clerical": false,
+  "role_code": "PC",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 108
+ },
+ {
+  "code": "5.6",
+  "stage_no": 5,
+  "group": null,
+  "parent_code": null,
+  "name": "Approval of Bid Documents & Civil work Contract Agreement incl. Technical Schedule",
+  "clerical": false,
+  "role_code": "PC",
+  "report_type": null,
+  "due_offset_days": 240,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 109
+ },
+ {
+  "code": "5.7",
+  "stage_no": 5,
+  "group": null,
+  "parent_code": null,
+  "name": "Prebid Query Reply",
+  "clerical": false,
+  "role_code": "PC",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 110
+ },
+ {
+  "code": "5.8",
+  "stage_no": 5,
+  "group": null,
+  "parent_code": null,
+  "name": "Packgae Award to Concessionaire/Contractor",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 111
+ },
+ {
+  "code": "6.1",
+  "stage_no": 6,
+  "group": "LA",
+  "parent_code": null,
+  "name": "Publication of 3A / 11 Gazette Notification",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 112
+ },
+ {
+  "code": "6.2",
+  "stage_no": 6,
+  "group": "LA",
+  "parent_code": null,
+  "name": "Fixing of Boundary pillar for PROW marking & Centre line marking",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 113
+ },
+ {
+  "code": "6.3",
+  "stage_no": 6,
+  "group": "LA",
+  "parent_code": null,
+  "name": "Joint measurement survey with DILR officials / competent authority",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 114
+ },
+ {
+  "code": "6.4",
+  "stage_no": 6,
+  "group": "LA",
+  "parent_code": null,
+  "name": "Valuation of existing properties atteched with the acquistion land",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 115
+ },
+ {
+  "code": "6.5",
+  "stage_no": 6,
+  "group": "LA",
+  "parent_code": null,
+  "name": "Publication of 3D Gazette Notification",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 116
+ },
+ {
+  "code": "6.6",
+  "stage_no": 6,
+  "group": "LA",
+  "parent_code": null,
+  "name": "Preparation of Final Strip / LA Plan",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 300,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 117
+ },
+ {
+  "code": "6.7",
+  "stage_no": 6,
+  "group": "LA",
+  "parent_code": null,
+  "name": "Submission of LA -II Report",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 118
+ },
+ {
+  "code": "6.8",
+  "stage_no": 6,
+  "group": "Utility",
+  "parent_code": null,
+  "name": "Joint site inspection with competent authority",
+  "clerical": false,
+  "role_code": "UTILITY",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 119
+ },
+ {
+  "code": "6.9",
+  "stage_no": 6,
+  "group": "Utility",
+  "parent_code": null,
+  "name": "Submission of Utility Shifting Estimates / Quotation with NO upgradation certificate",
+  "clerical": false,
+  "role_code": "UTILITY",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 120
+ },
+ {
+  "code": "6.9.1",
+  "stage_no": 6,
+  "group": "Utility",
+  "parent_code": "6.9",
+  "name": "LT Lines",
+  "clerical": false,
+  "role_code": "UTIL_ELEC",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 121
+ },
+ {
+  "code": "6.9.2",
+  "stage_no": 6,
+  "group": "Utility",
+  "parent_code": "6.9",
+  "name": "HT Lines",
+  "clerical": false,
+  "role_code": "UTIL_ELEC",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 122
+ },
+ {
+  "code": "6.9.3",
+  "stage_no": 6,
+  "group": "Utility",
+  "parent_code": "6.9",
+  "name": "EHT Lines",
+  "clerical": false,
+  "role_code": "UTIL_ELEC",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 123
+ },
+ {
+  "code": "6.9.4",
+  "stage_no": 6,
+  "group": "Utility",
+  "parent_code": "6.9",
+  "name": "Water Pipeline",
+  "clerical": false,
+  "role_code": "UTIL_WATER",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 124
+ },
+ {
+  "code": "6.9.5",
+  "stage_no": 6,
+  "group": "Utility",
+  "parent_code": "6.9",
+  "name": "Sewage Line",
+  "clerical": false,
+  "role_code": "UTIL_WATER",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 125
+ },
+ {
+  "code": "6.9.6",
+  "stage_no": 6,
+  "group": "Utility",
+  "parent_code": "6.9",
+  "name": "Storm Water Line",
+  "clerical": false,
+  "role_code": "UTIL_WATER",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 126
+ },
+ {
+  "code": "6.9.7",
+  "stage_no": 6,
+  "group": "Utility",
+  "parent_code": "6.9",
+  "name": "Hand Pumps",
+  "clerical": false,
+  "role_code": "UTIL_WATER",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 127
+ },
+ {
+  "code": "6.9.8",
+  "stage_no": 6,
+  "group": "Utility",
+  "parent_code": "6.9",
+  "name": "OFC Line",
+  "clerical": false,
+  "role_code": "UTIL_TELECOM",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 128
+ },
+ {
+  "code": "6.9.9",
+  "stage_no": 6,
+  "group": "Utility",
+  "parent_code": "6.9",
+  "name": "Telephone Cable Line",
+  "clerical": false,
+  "role_code": "UTIL_TELECOM",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 129
+ },
+ {
+  "code": "6.9.10",
+  "stage_no": 6,
+  "group": "Utility",
+  "parent_code": "6.9",
+  "name": "GAS Line",
+  "clerical": false,
+  "role_code": "UTIL_TELECOM",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 130
+ },
+ {
+  "code": "6.9.11",
+  "stage_no": 6,
+  "group": "Utility",
+  "parent_code": "6.9",
+  "name": "CNG Line",
+  "clerical": false,
+  "role_code": "UTIL_TELECOM",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 131
+ },
+ {
+  "code": "6.9.12",
+  "stage_no": 6,
+  "group": "Utility",
+  "parent_code": "6.9",
+  "name": "Petrolium Line",
+  "clerical": false,
+  "role_code": "UTIL_TELECOM",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 132
+ },
+ {
+  "code": "6.9.13",
+  "stage_no": 6,
+  "group": "Utility",
+  "parent_code": "6.9",
+  "name": "Gantry Board",
+  "clerical": false,
+  "role_code": "UTIL_ELEC",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 133
+ },
+ {
+  "code": "6.9.14",
+  "stage_no": 6,
+  "group": "Utility",
+  "parent_code": "6.9",
+  "name": "Hoarding Board",
+  "clerical": false,
+  "role_code": "UTIL_ELEC",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 134
+ },
+ {
+  "code": "6.10",
+  "stage_no": 6,
+  "group": "Utility",
+  "parent_code": null,
+  "name": "Approval of Utility Shifting Estimates / Quotation",
+  "clerical": false,
+  "role_code": "UTILITY",
+  "report_type": null,
+  "due_offset_days": 300,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 135
+ },
+ {
+  "code": "6.11",
+  "stage_no": 6,
+  "group": "Utility",
+  "parent_code": null,
+  "name": "Submission Final Utility relocation plan with Detailed Utility statement",
+  "clerical": false,
+  "role_code": "UTIL_PLAN",
+  "report_type": null,
+  "due_offset_days": 300,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 136
+ },
+ {
+  "code": "6.12",
+  "stage_no": 6,
+  "group": "Utility",
+  "parent_code": null,
+  "name": "Submission of Utility-II Report",
+  "clerical": false,
+  "role_code": "UTILITY",
+  "report_type": null,
+  "due_offset_days": 180,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 137
+ },
+ {
+  "code": "6.13",
+  "stage_no": 6,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Clearance approval - Protected Forest (Stage-1)",
+  "clerical": false,
+  "role_code": "CLEARANCE",
+  "report_type": null,
+  "due_offset_days": 300,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 138
+ },
+ {
+  "code": "6.14",
+  "stage_no": 6,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Clearance approval - Protected Forest (Stage-2)",
+  "clerical": false,
+  "role_code": "CLEARANCE",
+  "report_type": null,
+  "due_offset_days": 300,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 139
+ },
+ {
+  "code": "6.15",
+  "stage_no": 6,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Clearance approval - Reserved Forest (Stage-1)",
+  "clerical": false,
+  "role_code": "CLEARANCE",
+  "report_type": null,
+  "due_offset_days": 300,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 140
+ },
+ {
+  "code": "6.16",
+  "stage_no": 6,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Clearance approval - Reserved Forest (Stage-2)",
+  "clerical": false,
+  "role_code": "CLEARANCE",
+  "report_type": null,
+  "due_offset_days": 300,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 141
+ },
+ {
+  "code": "6.17",
+  "stage_no": 6,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Clearance approval - Environment Clearance",
+  "clerical": false,
+  "role_code": "ENVIRONMENT",
+  "report_type": null,
+  "due_offset_days": 300,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 142
+ },
+ {
+  "code": "6.18",
+  "stage_no": 6,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Clearance Approval - Wildlife Clearance",
+  "clerical": false,
+  "role_code": "HYDRO_SAFETY",
+  "report_type": null,
+  "due_offset_days": 300,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 143
+ },
+ {
+  "code": "6.19",
+  "stage_no": 6,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Clearance Approval - CRZ Clearance",
+  "clerical": false,
+  "role_code": "TRAFFIC",
+  "report_type": null,
+  "due_offset_days": 300,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 144
+ },
+ {
+  "code": "6.20",
+  "stage_no": 6,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Clearance Approval - Inlandwater Clearance",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 300,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 145
+ },
+ {
+  "code": "6.21",
+  "stage_no": 6,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Clearance Approval - Railway Clearance / GAD Approval",
+  "clerical": false,
+  "role_code": "STRUCTURES",
+  "report_type": null,
+  "due_offset_days": 300,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 146
+ },
+ {
+  "code": "6.22",
+  "stage_no": 6,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Clearance Approval - Irrigation Clearance / GAD Approval",
+  "clerical": false,
+  "role_code": "STATE_CLEAR",
+  "report_type": null,
+  "due_offset_days": 300,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 147
+ },
+ {
+  "code": "6.23",
+  "stage_no": 6,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Clearance Approval - Archeology Clearance -State protected",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 300,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 148
+ },
+ {
+  "code": "6.24",
+  "stage_no": 6,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Clearance Approval - Archeology Clearance-Central protected",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 300,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 149
+ },
+ {
+  "code": "6.25",
+  "stage_no": 6,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Clearance Approval - NHAI / GAD Approval",
+  "clerical": false,
+  "role_code": "STRUCTURES",
+  "report_type": null,
+  "due_offset_days": 300,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 150
+ },
+ {
+  "code": "6.26",
+  "stage_no": 6,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Clearance Approval - State PWD / GAD Approval",
+  "clerical": false,
+  "role_code": "STATE_CLEAR",
+  "report_type": null,
+  "due_offset_days": 300,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 151
+ },
+ {
+  "code": "6.27",
+  "stage_no": 6,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Clearance Approval - Panchayat / GAD Approval",
+  "clerical": false,
+  "role_code": "STATE_CLEAR",
+  "report_type": null,
+  "due_offset_days": 300,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 152
+ },
+ {
+  "code": "6.28",
+  "stage_no": 6,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Clearance Approval - Local Govt. Body / GAD Approval",
+  "clerical": false,
+  "role_code": "STATE_CLEAR",
+  "report_type": null,
+  "due_offset_days": 300,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 153
+ },
+ {
+  "code": "6.29",
+  "stage_no": 6,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Clearance Approval - R&B Design Circle (Span>60m)",
+  "clerical": false,
+  "role_code": "STRUCTURES",
+  "report_type": null,
+  "due_offset_days": 300,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 154
+ },
+ {
+  "code": "6.30",
+  "stage_no": 6,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Clearance Approval - NIT (GAD Submission) (Span<= 60m)",
+  "clerical": false,
+  "role_code": "STRUCTURES",
+  "report_type": null,
+  "due_offset_days": 300,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 155
+ },
+ {
+  "code": "6.31",
+  "stage_no": 6,
+  "group": "Clearance",
+  "parent_code": null,
+  "name": "Submission of Final Clearance-II Report",
+  "clerical": false,
+  "role_code": "CLEARANCE",
+  "report_type": null,
+  "due_offset_days": 300,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 156
+ },
+ {
+  "code": "7.1",
+  "stage_no": 7,
+  "group": null,
+  "parent_code": null,
+  "name": "Award Decleration (3G)",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 240,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "3g_award",
+    "label": "3G award declaration by CALA"
+   }
+  ],
+  "sort": 157
+ },
+ {
+  "code": "7.2",
+  "stage_no": 7,
+  "group": null,
+  "parent_code": null,
+  "name": "Submission of Land Award Report",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 240,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 158
+ },
+ {
+  "code": "8.1",
+  "stage_no": 8,
+  "group": null,
+  "parent_code": null,
+  "name": "Deposition of compensation amount by Govt. to CALA 3(H)",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 300,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "3h_deposit",
+    "label": "3H deposit details"
+   }
+  ],
+  "sort": 159
+ },
+ {
+  "code": "8.2",
+  "stage_no": 8,
+  "group": null,
+  "parent_code": null,
+  "name": "Disbursement to Land owners by CALA",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 300,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 160
+ },
+ {
+  "code": "8.3",
+  "stage_no": 8,
+  "group": null,
+  "parent_code": null,
+  "name": "Receipt of Land Possession Certificate 3 ( E)",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 300,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "3e_certificates",
+    "label": "3E possession certificates"
+   }
+  ],
+  "sort": 161
+ },
+ {
+  "code": "8.4",
+  "stage_no": 8,
+  "group": null,
+  "parent_code": null,
+  "name": "Submission of Land possession Report",
+  "clerical": false,
+  "role_code": "LA",
+  "report_type": null,
+  "due_offset_days": 300,
+  "inputs": [
+   {
+    "type": "file",
+    "key": "inputs",
+    "label": "Input files / data for this activity"
+   }
+  ],
+  "sort": 162
+ }
+]
