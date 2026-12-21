@@ -23,6 +23,9 @@ cd /opt/dpragent
 bash deploy/deploy.sh        # backup DB -> git pull -> rebuild -> restart dpragent-* only -> health check
 ```
 
+When a Word template in `backend/private_assets/` changes (they are not in git), copy it up first:
+`scp backend/private_assets/*_base.docx appuser@dpragent.geoapp.in:/opt/dpragent/private_assets/`.
+
 ## First-time setup (already done; kept for reference)
 
 ```bash
@@ -38,6 +41,7 @@ sudo ln -s /etc/nginx/sites-available/dpragent /etc/nginx/sites-enabled/dpragent
 sudo nginx -t && sudo systemctl reload nginx
 sudo certbot --nginx -d dpragent.geoapp.in    # https + redirect, renews by itself
 sudo docker exec dpragent-api python -m app.demo   # optional sample project
+sudo docker exec dpragent-api python -m app.demo --stage-data   # stage 2-8 sample data for an existing demo project
 ```
 
 ## Changing a setting

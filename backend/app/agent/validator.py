@@ -11,13 +11,18 @@ import re
 
 BANNED = ["Nagaland", "Mokokchung", "Mokakchung", "Zunheboto", "Chozuba", "Phek", "Losami", "Meluri",
           "Chakabama", "Kohima", "Guwahati", "702A", "Kezotown", "NHIDCL", "Haryana", "Neelambur",
-          "Madukkarai", "Bible Hill", "Tuensang"]
+          "Madukkarai", "Bible Hill", "Tuensang",
+          # names from the LA, alignment and design reports in GDRPL's reference folder
+          "Palanpur", "Banaskantha", "Banaskatha", "Chadotar", "Khemana", "Namtola", "Sonari", "Sapekheti", "Pedana", "Laxmipuram"]
 
 NUM = re.compile(r"(?<![A-Za-z])(\d+(?:[.,]\d+)*(?:\+\d{1,3})?)")
 # IRC / standard names carry numbers that are allowed anywhere
 SAFE_PATTERNS = [r"IRC\s*[:\-]?\s*(?:SP\s*[:\-]?\s*)?\d+(?:\s*[-:]\s*\d{4})?", r"NH\s*-?\s*\d+[A-Z]?", r"SH\s*-?\s*\d+",
                  r"\b[Cc]hapter\s+\d+", r"\b[Tt]able\s+\d+(?:[.\-]\d+)*", r"\b[Ff]igure\s+\d+(?:[.\-]\d+)*",
-                 r"\b[Ss]ection\s+\d+(?:\.\d+)*", r"MoRT&H", r"\b\d(?:-| )?[Ll]ane", r"\b[Ss]tage[\s-]+[IVX\d]+"]
+                 r"\b[Ss]ections?\s*\d+[A-Za-z]?(?:\.\d+)*(?:\s*\(\s*[A-Za-z0-9]+\s*\))*", r"MoRT&H", r"\b\d(?:-| )?[Ll]ane", r"\b[Ss]tage[\s-]+[IVX\d]+",
+                 # land acquisition notations (3a, 3A, 3D, 3G, 3E, 3(a)) and dated acts / notifications
+                 r"\b3\(?[a-hjA-HJ]\)?(?![A-Za-z])", r"\b(?:Act|Notification|Rules|Regulations?|Sanhita)\s*,?\s*(?:of\s*)?(?:18|19|20)\d\d",
+                 r"\b[Ss]ection\s*\d+\s*\(?[A-Za-z0-9]*\)?", r"\bLOS\s*[A-F]\b", r"\bEIRR|FIRR\b"]
 
 
 def _flatten(obj, out):

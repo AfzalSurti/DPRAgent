@@ -1,0 +1,133 @@
+# Alignment Options Report (Stage 2, RFP 10.3). Same rules as inception_sections.yaml:
+#   heading - chapter heading;  code - sentences from `text`/`items` templates filled from the facts, plus the facts' tables
+#   ai      - the model writes from the facts only; the validator checks every number
+# In `text`, {name} is a fact from the section's facts function; a paragraph whose fact is empty is dropped.
+version: "2026-12-21.1"
+report: alignment
+title: Alignment Options Report
+sections:
+  - {key: ch1, level: 1, title: "CHAPTER 1: INTRODUCTION", kind: heading}
+  - key: background
+    level: 2
+    title: Project Background
+    kind: ai
+    facts: background
+    role: ALIGNMENT
+    prompt: >-
+      Introduce the project and the purpose of this report: the client, the name of work, road number, start and end,
+      length, state and districts, and the proposed configuration. Say that this report compares the alignment options
+      studied and recommends one for approval before the feasibility study continues. One or two paragraphs.
+  - key: glance
+    level: 2
+    title: Project at a Glance
+    kind: code
+    facts: report_general
+    text: ["The salient features of the project are given below."]
+  - key: existing
+    level: 2
+    title: Existing Features of the Project Road
+    kind: ai
+    facts: about_road
+    role: ALIGNMENT
+    prompt: >-
+      Summarise the existing road from the reconnaissance facts: lane configuration by length, pavement condition,
+      junctions, cross-drainage structures and built-up areas. Two paragraphs.
+  - key: philosophy
+    level: 2
+    title: Alignment Design Philosophy
+    kind: code
+    facts: none
+    text:
+      - "The alignment options were developed to follow the existing road as far as possible and to depart from it only where geometry, built-up areas, land acquisition, structures or environmental constraints justify a realignment or bypass."
+      - "Each option was compared on length, land to be acquired, forest land, structures affected, major bridges and civil cost. Options that avoid dense settlements, religious and community structures, forest and protected areas, and that reduce the number of new major structures, were preferred where costs were comparable."
+      - "Geometric design of all options follows the manual of specifications and standards applicable to the proposed configuration and the relevant IRC codes."
+  - {key: ch2, level: 1, title: "CHAPTER 2: TRAFFIC", kind: heading}
+  - key: traffic_counts
+    level: 2
+    title: Traffic Surveys
+    kind: code
+    facts: traffic_counts
+    role: TRAFFIC
+    text:
+      - "Classified traffic volume counts were carried out at {count_stations} station(s) in accordance with IRC:9 and IRC:64. The counts were converted to passenger car units (PCU) and corrected with seasonal factors to give the annual average daily traffic (AADT)."
+    needs_table: true
+    fallback: ["Classified traffic volume counts will be carried out and reported in the Feasibility Report."]
+  - key: growth
+    level: 2
+    title: Traffic Growth and Forecast
+    kind: code
+    facts: growth
+    role: TRAFFIC
+    text: ["Traffic has been projected with the growth rates below, worked out following IRC:108."]
+    needs_table: true
+    fallback: ["Growth rates will be established in the Feasibility Report."]
+  - key: projection
+    level: 2
+    title: Projected Traffic
+    kind: code
+    facts: traffic_projection
+    role: TRAFFIC
+    text: ["The base-year AADT at each station has been projected from {base_year} to {horizon_year} as below."]
+    needs_table: true
+    fallback: ["The traffic projection will be presented once the count and growth data are complete."]
+  - key: capacity
+    level: 2
+    title: Capacity and Lane Requirement
+    kind: ai
+    facts: capacity
+    role: TRAFFIC
+    prompt: >-
+      Explain the capacity analysis: the design service volumes adopted, the projected AADT at the horizon year at each
+      station, the configuration needed, and the year in which the proposed configuration reaches capacity. State
+      whether the proposed configuration is justified by traffic. Two paragraphs.
+  - {key: ch3, level: 1, title: "CHAPTER 3: ALIGNMENT OPTIONS", kind: heading}
+  - key: options
+    level: 2
+    title: Alignment Options Studied
+    kind: ai
+    facts: alignment_options
+    role: ALIGNMENT
+    prompt: >-
+      Describe each alignment option studied in its own paragraph, using its description, length, greenfield length,
+      land to acquire, forest land, structures affected, major bridges and cost. Do not compare them yet.
+  - key: comparison
+    level: 2
+    title: Comparison of Options and Recommendation
+    kind: ai
+    facts: alignment_options
+    role: ALIGNMENT
+    prompt: >-
+      Compare the options using the facts, name the shortest and the lowest-cost option, and explain why the
+      recommended option is recommended (and, if it is not the lowest-cost one, by how much it costs more and why that
+      is justified by the other parameters). Two or three paragraphs.
+  - key: prow
+    level: 2
+    title: Right of Way of the Recommended Alignment
+    kind: code
+    facts: prow
+    role: LA
+    text:
+      - "The proposed right of way varies from {proposed_row_min_m} m to {proposed_row_max_m} m."
+      - "The approximate land required is {approx_land_total_ha} ha (new alignment {approx_land_for_new_alignment_ha} ha; widening of the existing road {approx_additional_land_on_existing_road_ha} ha). These are working figures from the proposed ROW; the land schedule will be prepared from cadastral maps in the LA & Clearances - I Report."
+    needs_table: true
+    fallback: ["The proposed right of way will be fixed after approval of the alignment."]
+  - key: cost
+    level: 2
+    title: Abstract of Cost
+    kind: code
+    facts: cost_fs
+    role: QS
+    text: ["The preliminary cost of the recommended alignment is Rs {total_project_cost_cr} crore, i.e. Rs {total_cost_per_km_cr} crore per km."]
+    needs_table: true
+    fallback: ["The civil cost of each option is given in the comparison table; the detailed estimate will follow in the Feasibility Report."]
+  - {key: ch4, level: 1, title: "CHAPTER 4: CONCLUSION", kind: heading}
+  - key: conclusion
+    level: 2
+    title: Conclusion and Recommendation
+    kind: ai
+    facts: align_summary
+    role: ALIGNMENT
+    prompt: >-
+      Conclude: the recommended option, its length and key parameters, the lane requirement from traffic, and request
+      the client's approval of the recommended alignment so that the feasibility study and land acquisition can proceed.
+      One or two paragraphs.

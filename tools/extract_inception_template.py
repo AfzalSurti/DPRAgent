@@ -10,6 +10,10 @@ Writes (into backend/private_assets/, which is NOT in git because these are GDRP
                           old-project names replaced by placeholders such as {client} and {state}.
                           Blocks that still mention the old project are marked needs_edit.
     qap_base.docx / qap_fixed.json  the same for the QAP, if its path is given.
+
+Page/style templates only (no text reused), for the stage 2-8 reports:
+    python tools/extract_inception_template.py --base-only la1 "<LA & Clearance-I Report R1.docx>"
+    (prefixes used by specs/reports.yaml: alignment, feasibility, la1, la2, dpr)
 """
 import copy
 import json
@@ -152,18 +156,42 @@ def make_base(document, header_placeholder="{{PROJECT_NAME}}"):
     return document
 
 
+def slim(document):
+    """Drop images (and other media) that the emptied body no longer refers to.
+    Without this the base keeps every picture of the old report (the inception base went from 19.5 MB to well under 1 MB)."""
+    from docx.opc.constants import RELATIONSHIP_TYPE as RT
+    xml = document.part.element.xml
+    for rid, rel in list(document.part.rels.items()):
+        if rel.reltype in (RT.IMAGE, RT.OLE_OBJECT, RT.PACKAGE, RT.CHART, RT.DIAGRAM_DATA) and f'"{rid}"' not in xml:
+            document.part.drop_rel(rid)
+            if rid in document.part.rels:      # drop_rel keeps rels still counted as referenced
+                del document.part.rels[rid]
+    return document
+
+
+def base_only(src: Path, prefix: str):
+    """Only the page setup / styles / header template, e.g. for the LA or DPR reports (their text is not reused)."""
+    base = slim(make_base(docx.Document(str(src))))
+    OUT.mkdir(parents=True, exist_ok=True)
+    base.save(str(OUT / f"{prefix}_base.docx"))
+    print(f"{prefix}_base.docx: {(OUT / f'{prefix}_base.docx').stat().st_size // 1024} kB -> {OUT}")
+
+
 def process(src: Path, prefix: str):
     d = docx.Document(str(src))
     fixed = extract_fixed(d)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{prefix}_fixed.json").write_text(json.dumps(fixed, indent=1, ensure_ascii=False), encoding="utf-8")
-    base = make_base(docx.Document(str(src)))
+    base = slim(make_base(docx.Document(str(src))))
     base.save(str(OUT / f"{prefix}_base.docx"))
     flagged = sum(1 for s in fixed for b in s["blocks"] if b.get("needs_edit"))
     print(f"{prefix}: {len(fixed)} headings, {flagged} blocks still mention the old project -> {OUT}")
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "--base-only":       # python tools/extract_inception_template.py --base-only la1 "<LA report.docx>"
+        base_only(Path(sys.argv[3]), sys.argv[2])
+        sys.exit()
     process(Path(sys.argv[1]), "inception")
     if len(sys.argv) > 2:
         process(Path(sys.argv[2]), "qap")

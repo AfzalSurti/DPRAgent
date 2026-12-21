@@ -27,6 +27,19 @@ Each person has their own account (name@geoapp.in). An admin sets a first passwo
 10. A person submits to the client as usual, then uses **Record submission** with the letter number and date. The activity is marked submitted.
 11. Client comments: **Log client comments** against sections. This starts R1 with those sections rewritten and everything else carried over approved.
 
+## Later stages: Alignment, Feasibility, LA, DPR, Schedules, Award, Possession, MPR
+
+The Reports tab shows a **stage ladder**: one km stone per stage, with the reports of that stage under it.
+Click a report: if it has never been drafted you land on its Checks, which list the data it still needs
+(with an **Open in the Data desk** link per form); once the checks pass, **Start**. If it exists, you open
+its latest revision. The review desk, DGM gate and submission work exactly as for the inception report.
+
+Data for these reports goes in the new Data desk groups (Traffic & pavement, Alignment & design, Cost &
+economics, Land acquisition, Utilities & clearances). The **Land acquisition tracker** is one row per village
+and feeds LA-I, LA-II, Award and Possession: update its dates as notifications are published. The **Monthly
+Progress Report** needs no form: it is built from the Activities tab, so keep statuses and submitted dates
+current. Details in [STAGE_REPORTS.md](STAGE_REPORTS.md).
+
 ## Excess
 
 Client requests outside the RFP go in the **Excess** tab: the request letter, your decision, the work done and the claim. Accepted items become activity X.n, so they are tracked like any other work.

@@ -25,8 +25,10 @@ from sqlalchemy.orm import Session
 from ..config import PRIVATE_DIR, SPECS_DIR
 from ..db import SessionLocal
 from ..models import Lesson, Project, Report, Review, SectionDraft
+from . import facts_stages  # noqa: F401  (registers the stage 2-8 facts functions in FACTS)
 from .facts import FACTS, ProjectData
 from .llm import LlmError, call_json, current_model
+from .reports_registry import report_info
 from .validator import BANNED, validate
 
 PROMPT_VERSION = "p1"
@@ -40,7 +42,10 @@ def load_spec(report_type: str):
 
 
 def load_fixed(report_type: str):
-    path = PRIVATE_DIR / f"{report_type}_fixed.json"
+    name = report_info(report_type).get("fixed")
+    if not name:
+        return []
+    path = PRIVATE_DIR / f"{name}_fixed.json"
     if not path.exists():
         return []
     return json.loads(path.read_text(encoding="utf-8"))
@@ -171,6 +176,38 @@ def code_text(key, d: ProjectData, facts, tables, fixed, ph):
     return paras, blocks
 
 
+class _Missing(Exception):
+    pass
+
+
+class _Facts(dict):
+    """format_map helper: a missing or empty fact drops the whole paragraph instead of printing 'None'."""
+    def __missing__(self, key):
+        raise _Missing(key)
+
+    def __getitem__(self, key):
+        v = dict.__getitem__(self, key) if key in self else self.__missing__(key)
+        if v in (None, "", [], {}):
+            raise _Missing(key)
+        if isinstance(v, float):
+            return f"{v:,.3f}".rstrip("0").rstrip(".") if abs(v) < 1e6 else f"{v:,.2f}"
+        if isinstance(v, list):
+            return ", ".join(str(x) for x in v)
+        return v
+
+
+def render_text(templates, facts, ph):
+    """Spec-written sentences: '{total_ha}' etc. come from the facts; {client}-style placeholders from the project."""
+    out = []
+    ctx = _Facts({**facts, **{k.strip("{}"): v for k, v in ph.items()}})
+    for t in templates or []:
+        try:
+            out.append(t.format_map(ctx))
+        except _Missing:
+            continue
+    return out
+
+
 # ---------------- model-written text ----------------
 
 SYSTEM = """You write sections of engineering reports for Geo Designs & Research Pvt. Ltd. (GDRPL), a highway
@@ -296,7 +333,15 @@ def generate(db: Session, report: Report, only_keys=None, log=print):
             draft.text = ""
             draft.status = "approved" if not warnings else "draft"
         elif sec["kind"] == "code":
-            paras, blocks = code_text(key, d, facts, tables, fixed, ph)
+            if "text" in sec or "items" in sec or "fallback" in sec:
+                paras = render_text(sec.get("text"), facts, ph)
+                blocks = [{"type": "li", "text": t} for t in render_text(sec.get("items"), facts, ph)] + [dict(t, type="table") for t in tables]
+                if not tables and sec.get("needs_table"):
+                    paras = render_text(sec.get("fallback"), facts, ph) or paras
+                    blocks = [b for b in blocks if b["type"] != "table"]
+                    warnings.append(sec.get("empty_warning") or "No rows in the data form for this section; standard text used. Confirm it is correct.")
+            else:
+                paras, blocks = code_text(key, d, facts, tables, fixed, ph)
             draft.text = "\n\n".join(paras)
             draft.status = "approved" if not warnings else "draft"
         elif sec["kind"] == "ai":
@@ -305,6 +350,10 @@ def generate(db: Session, report: Report, only_keys=None, log=print):
                 draft.text = sec["empty_text"]
                 draft.status = "draft"
                 warnings.append("No data in the forms for this section; standard 'none observed' text used. Confirm this is correct.")
+            elif facts_empty(facts) and sec.get("facts") != "none":
+                draft.text, draft.status = "", "draft"
+                warnings.append("The data forms for this section are still empty, so the agent wrote nothing. "
+                                "Fill them on the Data desk, then use Rewrite.")
             else:
                 lessons = [l.text for l in lessons_all if l.section_key == key]
                 notes = []

@@ -1,13 +1,18 @@
 import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { api } from '../../api'
 import { Err, GridEditor, JobWatcher, useLoad } from '../../components/ui'
 
-const GROUPS = ['Project', 'Reconnaissance', 'Area', 'Standards', 'QAP']
+// Grouped in the order the work happens: inception inputs first, then the stage 2-8 inputs.
+const GROUPS = ['Project', 'Reconnaissance', 'Area', 'Standards', 'QAP', 'Traffic & pavement', 'Alignment & design',
+  'Cost & economics', 'Land acquisition', 'Utilities & clearances']
 
 export default function DataDesk({ p }) {
   const [forms] = useLoad(() => api.get('/forms'))
   const [sum, reloadSum] = useLoad(() => api.get(`/projects/${p.id}/data`), [p.id])
-  const [cur, setCur] = useState('SITEVISIT')
+  const [sp, setSp] = useSearchParams()
+  const cur = sp.get('form') || 'SITEVISIT'
+  const setCur = (f) => setSp(typeof f === 'function' ? sp : { form: f }, { replace: true })
   const [msg, setMsg] = useState('')
   const [err, setErr] = useState('')
   if (!forms || !sum) return <div className="muted">Loading...</div>
@@ -115,11 +120,13 @@ function FormTable({ p, spec, onSaved }) {
       {msg && <div className="banner ok">{msg}</div>}
       <Err e={err} />
       {none ? (
-        <div className="empty">Confirmed: none at site. <button className="link" onClick={undoNone}>Undo</button></div>
+        <div className="empty">Confirmed: {isRecce ? 'none at site' : 'not applicable to this project'}. <button className="link" onClick={undoNone}>Undo</button></div>
       ) : (
         <>
           <GridEditor spec={spec} rows={rows} setRows={set} errors={errors} />
-          {isRecce && empty && !dirty && <div className="small muted">Nothing of this kind on the road? <button className="link" onClick={markNone}>Confirm none at site</button> so the checks know the table is empty on purpose.</div>}
+          {empty && !dirty && !spec.coverage && spec.group !== 'Project' && (
+            <div className="small muted">{isRecce ? 'Nothing of this kind on the road?' : 'Not applicable to this project?'} <button className="link" onClick={markNone}>{isRecce ? 'Confirm none at site' : 'Confirm not applicable'}</button> so the checks know the table is empty on purpose.</div>
+          )}
           <div className="small muted">Tip: copy a block of cells in Excel and paste it into the first cell; rows are added as needed.</div>
         </>
       )}

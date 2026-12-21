@@ -1,0 +1,231 @@
+# Detailed Project Report, Volume I: Main Report (Stage 4, RFP 10.9). Design, drainage, materials and EIA are
+# separate volumes prepared by their disciplines; this volume summarises them from the data forms.
+version: "2026-12-21.1"
+report: dpr
+title: Detailed Project Report (Main Report)
+sections:
+  - {key: ch0, level: 1, title: "EXECUTIVE SUMMARY", kind: heading}
+  - key: exec
+    level: 2
+    title: Executive Summary
+    kind: ai
+    facts: dpr_summary
+    role: HIGHWAY
+    prompt: >-
+      Write the executive summary of the DPR: the project, traffic and lane requirement, the pavement adopted, the
+      structures and facilities proposed, land to be acquired, utilities and clearances, the total project cost and cost
+      per km, and the economic results. Four paragraphs.
+  - {key: ch1, level: 1, title: "CHAPTER 1: INTRODUCTION", kind: heading}
+  - key: background
+    level: 2
+    title: Project Background
+    kind: ai
+    facts: background
+    role: HIGHWAY
+    prompt: Introduce the project (client, name of work, road number, start and end, length, state and districts, proposed configuration and mode). One or two paragraphs.
+  - key: glance
+    level: 2
+    title: Salient Features
+    kind: code
+    facts: report_general
+    text: ["The salient features of the project are given below."]
+  - key: volumes
+    level: 2
+    title: Structure of the DPR
+    kind: code
+    facts: none
+    text: ["The Detailed Project Report is submitted in the following volumes:"]
+    items: ["Volume I: Main Report", "Volume II: Design Report", "Volume III: Materials Report", "Volume IV: Technical Specifications",
+            "Volume V: Rate Analysis", "Volume VI: Cost Estimate", "Volume VII: Bill of Quantities", "Volume VIII: Drawings",
+            "Volume IX: Civil Works Contract Agreement and Technical Schedules", "Volume X: Drainage Plan"]
+  - {key: ch2, level: 1, title: "CHAPTER 2: EXISTING ROAD", kind: heading}
+  - key: existing
+    level: 2
+    title: Existing Road Features
+    kind: ai
+    facts: about_road
+    role: HIGHWAY
+    prompt: Summarise the existing road from the facts (lanes by length, pavement condition, junctions, cross-drainage structures, built-up areas). Two paragraphs.
+  - {key: ch3, level: 1, title: "CHAPTER 3: TRAFFIC", kind: heading}
+  - key: traffic_counts
+    level: 2
+    title: Traffic Volume
+    kind: code
+    facts: traffic_counts
+    role: TRAFFIC
+    text: ["Traffic was counted at {count_stations} station(s). The AADT ranges from {lowest_aadt_pcu} to {highest_aadt_pcu} PCU per day."]
+    needs_table: true
+  - key: growth
+    level: 2
+    title: Growth Rates
+    kind: code
+    facts: growth
+    role: TRAFFIC
+    text: ["The growth rates adopted are given below."]
+    needs_table: true
+  - key: projection
+    level: 2
+    title: Traffic Projection
+    kind: code
+    facts: traffic_projection
+    role: TRAFFIC
+    text: ["Traffic has been projected from {base_year} to {horizon_year}."]
+    needs_table: true
+  - key: capacity
+    level: 2
+    title: Capacity and Lane Requirement
+    kind: ai
+    facts: capacity
+    role: TRAFFIC
+    prompt: Explain the design service volumes adopted, the projected AADT at the horizon year, the configuration needed at each station and when the proposed configuration reaches capacity. Two paragraphs.
+  - key: axle
+    level: 2
+    title: Axle Load and VDF
+    kind: code
+    facts: axle
+    role: TRAFFIC
+    text: ["The vehicle damage factors adopted are given below. The weighted VDF of commercial vehicles is {weighted_vdf}."]
+    needs_table: true
+  - {key: ch4, level: 1, title: "CHAPTER 4: DESIGN STANDARDS AND HIGHWAY DESIGN", kind: heading}
+  - key: standards
+    level: 2
+    title: Design Standards
+    kind: code
+    facts: standards_manual
+    role: HIGHWAY
+    text:
+      - "The design of the project highway ({proposed_configuration}) conforms to the {applicable_manual} and the relevant IRC codes."
+      - "For the stretches in mountainous terrain, {hill_roads_manual} has also been followed."
+  - {key: standards_table, level: 3, title: Project-specific Standards, kind: code, facts: standards_table, text: ["The project-specific design standards adopted are given below."], needs_table: true, fallback: ["The design standards of the applicable manual have been adopted without project-specific changes."]}
+  - key: prow
+    level: 2
+    title: Right of Way and Widening Scheme
+    kind: code
+    facts: prow
+    role: ALIGNMENT
+    text: ["The proposed right of way varies from {proposed_row_min_m} m to {proposed_row_max_m} m. The widening scheme by stretch is given below."]
+    needs_table: true
+  - key: tcs
+    level: 2
+    title: Typical Cross-Sections
+    kind: code
+    facts: tcs
+    role: HIGHWAY
+    text: ["The typical cross-sections adopted are given below; drawings are in Volume VIII."]
+    needs_table: true
+  - key: tcs_text
+    level: 3
+    title: Description
+    kind: ai
+    facts: tcs
+    role: HIGHWAY
+    prompt: Describe each typical cross-section and the length over which it applies, from the facts. One or two paragraphs.
+  - {key: ch5, level: 1, title: "CHAPTER 5: PAVEMENT DESIGN", kind: heading}
+  - key: pavement
+    level: 2
+    title: Pavement Design
+    kind: code
+    facts: pavement_design
+    role: PAVEMENT
+    text: ["The pavement has been designed for {msa_min} to {msa_max} msa with subgrade CBR of {cbr_min} to {cbr_max} per cent. The adopted composition by section is given below."]
+    needs_table: true
+  - key: pavement_text
+    level: 3
+    title: Discussion
+    kind: ai
+    facts: pavement_design
+    role: PAVEMENT
+    prompt: Describe the pavement treatment for each design section (treatment, design period, msa, CBR, layers and code), from the facts. Two paragraphs.
+  - key: materials
+    level: 2
+    title: Materials
+    kind: code
+    facts: material
+    role: PAVEMENT
+    text: ["The material sources and test results are summarised below; details are in Volume III."]
+    needs_table: true
+    fallback: ["Material sources and test results are reported in Volume III."]
+  - {key: ch6, level: 1, title: "CHAPTER 6: STRUCTURES AND FACILITIES", kind: heading}
+  - key: structures
+    level: 2
+    title: Structures
+    kind: code
+    facts: prop_structures
+    role: STRUCTURES
+    text: ["{structures_total} structures are proposed. The summary and the list are given below."]
+    needs_table: true
+  - key: facilities
+    level: 2
+    title: Project Facilities and Road Safety
+    kind: code
+    facts: facilities
+    role: ROAD_FURNITURE
+    text: ["{facilities_total} project facilities are proposed, as listed below. Road signs, markings, crash barriers and other safety features are provided as per IRC:67, IRC:35 and IRC:SP:84 or IRC:SP:73 as applicable."]
+    needs_table: true
+  - key: drainage
+    level: 2
+    title: Drainage
+    kind: code
+    facts: none
+    role: HYDRO_SAFETY
+    text: ["The drainage plan has been prepared on the basis of the contours of the area, outlet availability and discharge requirements, in consultation with the local bodies, and is submitted separately as Volume X."]
+  - {key: ch7, level: 1, title: "CHAPTER 7: LAND, UTILITIES AND CLEARANCES", kind: heading}
+  - key: la
+    level: 2
+    title: Land Acquisition
+    kind: code
+    facts: la_schedule
+    role: LA
+    text: ["The land to be acquired is {total_ha} ha in {villages} villages ({govt_ha} ha government, {private_ha} ha private and {forest_ha} ha forest land)."]
+    needs_table: true
+    fallback: ["The land acquisition details are given in the LA & Clearances reports."]
+  - key: util
+    level: 2
+    title: Utility Shifting
+    kind: code
+    facts: utilities
+    role: UTIL_PLAN
+    text: ["{utilities_identified} utility items are to be shifted at an estimated cost of Rs {shifting_estimate_cr} crore."]
+    needs_table: true
+    fallback: ["The utility shifting details are given in the LA & Clearances reports."]
+  - key: clear
+    level: 2
+    title: Clearances
+    kind: code
+    facts: clearances
+    role: CLEARANCE
+    text: ["The clearances required and their status are given below."]
+    needs_table: true
+    fallback: ["The clearance details are given in the LA & Clearances reports."]
+  - {key: ch8, level: 1, title: "CHAPTER 8: COST ESTIMATE AND ECONOMIC ANALYSIS", kind: heading}
+  - key: cost
+    level: 2
+    title: Cost Estimate
+    kind: code
+    facts: cost_dpr
+    role: QS
+    text: ["The total project cost is Rs {total_project_cost_cr} crore, including civil works of Rs {civil_cost_cr} crore, i.e. Rs {total_cost_per_km_cr} crore per km. The detailed estimate is in Volume VI."]
+    needs_table: true
+  - key: econ
+    level: 2
+    title: Economic and Financial Analysis
+    kind: ai
+    facts: econ
+    role: QS
+    prompt: Report the EIRR, FIRR, ENPV and B/C ratio for each scenario and say which meet the 12 per cent hurdle rate. One or two paragraphs.
+    empty_text: "The economic and financial analysis is presented in a separate report."
+  - {key: ch9, level: 1, title: "CHAPTER 9: CONCLUSIONS AND RECOMMENDATIONS", kind: heading}
+  - key: conclusion
+    level: 2
+    title: Conclusions and Recommendations
+    kind: ai
+    facts: dpr_summary
+    role: HIGHWAY
+    prompt: Conclude on the project proposal and its viability, and recommend it for approval and implementation, naming the main pending items (land, utilities, clearances) from the facts. Two paragraphs.
+  - key: general
+    level: 2
+    title: Report Fulfils Project Objectives and Scope as per RFP
+    kind: code
+    facts: report_general
+    text: ["The fulfilment of the RFP requirements is shown in the checklist below."]
+  - {key: checklist, level: 3, title: RFP Checklist, kind: code, facts: checklist_4, text: []}

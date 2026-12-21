@@ -30,7 +30,7 @@ export default function ReportView({ p }) {
     <div className="stack">
       <div className="row">
         <Link to={`/projects/${p.id}/reports`}>Reports</Link>
-        <h2 style={{ margin: 0 }}>{r.report_type === 'qap' ? 'Quality assurance plan' : 'Inception report'} {r.revision}</h2>
+        <h2 style={{ margin: 0 }}>{r.title || r.report_type} {r.revision}</h2>
         <GateTrack status={r.status} />
         <span className="spacer" />
         <span className="small muted">{r.drafts.length - pending} of {r.drafts.length} sections approved</span>

@@ -77,7 +77,7 @@ export default function Home() {
           <h2 style={{ marginBottom: 8 }}>Reports in progress</h2>
           <table className="t"><tbody>
             {dash.reports_in_review.map((r) => (
-              <tr key={r.id}><td><Link to={`/projects/${r.project_id}/reports/${r.id}`}>{r.type} report {r.revision}</Link></td>
+              <tr key={r.id}><td><Link to={`/projects/${r.project_id}/reports/${r.id}`}>{r.title || r.type} {r.revision}</Link></td>
                 <td>{dash.projects.find((p) => p.id === r.project_id)?.name}</td><td><Pill s={r.status}>{label(r.status)}</Pill></td></tr>
             ))}
           </tbody></table>

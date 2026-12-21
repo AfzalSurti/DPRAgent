@@ -18,8 +18,7 @@ from ..config import PRIVATE_DIR, STORAGE_DIR
 from ..models import Photo, Project, Report, SectionDraft
 from .facts import fmt_km
 from .inception import load_spec
-
-TITLES = {"inception": "INCEPTION REPORT", "qap": "QUALITY ASSURANCE PLAN"}
+from .reports_registry import report_title, template_path
 
 
 def _style(doc, name, fallback="Normal"):
@@ -30,9 +29,10 @@ def _style(doc, name, fallback="Normal"):
         return fallback
 
 
-def _replace_header(doc, project_name):
+def _replace_header(doc, project_name, report_title=""):
+    """Fill {{PROJECT_NAME}} and {{REPORT_TITLE}} in every header and footer of the template."""
     for s in doc.sections:
-        for hdr in (s.header, s.first_page_header, s.even_page_header):
+        for hdr in (s.header, s.first_page_header, s.even_page_header, s.footer, s.first_page_footer, s.even_page_footer):
             if hdr.is_linked_to_previous:
                 continue
             paras = list(hdr.paragraphs) + [p for t in hdr.tables for r in t.rows for c in r.cells for p in c.paragraphs]
@@ -40,6 +40,8 @@ def _replace_header(doc, project_name):
                 for r in p.runs:
                     if "{{PROJECT_NAME}}" in r.text:
                         r.text = r.text.replace("{{PROJECT_NAME}}", project_name)
+                    if "{{REPORT_TITLE}}" in r.text:
+                        r.text = r.text.replace("{{REPORT_TITLE}}", report_title)
 
 
 def _add_toc(doc):
@@ -104,9 +106,9 @@ def _table(doc, columns, rows):
 
 def build(db: Session, report: Report) -> str:
     project = db.get(Project, report.project_id)
-    base = PRIVATE_DIR / f"{report.report_type}_base.docx"
-    doc = docx.Document(str(base)) if base.exists() else docx.Document()
-    _replace_header(doc, project.name or "")
+    base = template_path(report.report_type)
+    doc = docx.Document(str(base)) if base else docx.Document()
+    _replace_header(doc, project.name or "", report_title(report.report_type))
 
     # --- cover ---
     body = doc.element.body
@@ -133,7 +135,7 @@ def build(db: Session, report: Report) -> str:
     if project.road_no:
         cover_line(f"({project.road_no}{', ' + fmt_km(project.start_ch) + ' to ' + fmt_km(project.end_ch) if project.start_ch is not None else ''})", 12)
     cover_line("")
-    cover_line(TITLES.get(report.report_type, report.report_type.upper()), 22, True, 6, "C00000")
+    cover_line(report_title(report.report_type).upper(), 22, True, 6, "C00000")
     cover_line(f"Revision {report.revision}  ·  {date.today().strftime('%B %Y')}", 11, False, 30)
     cover_line("CLIENT :", 11, True, 2)
     cover_line(project.client or "", 12, False, 2)

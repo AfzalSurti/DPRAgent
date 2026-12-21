@@ -1,0 +1,72 @@
+# Land Award Report (LA-III, Stage 7, RFP 10.13). Submitted at 90% of the area awarded, then updated at 100%.
+version: "2026-12-21.1"
+report: award
+title: Land Award Report (LA-III)
+sections:
+  - {key: ch1, level: 1, title: "CHAPTER 1: INTRODUCTION", kind: heading}
+  - key: background
+    level: 2
+    title: Project Background
+    kind: ai
+    facts: background
+    role: LA
+    prompt: Introduce the project (client, name of work, road number, length, state and districts) and say that this report gives the status of the award of compensation under section 3G of the National Highways Act, 1956. One paragraph.
+  - key: summary
+    level: 2
+    title: Summary of Award Status
+    kind: ai
+    facts: award_summary
+    role: LA
+    prompt: >-
+      Summarise from the facts: villages awarded out of the total, area awarded in ha and per cent of the total area,
+      total award amount, amount disbursed and its per cent of the award, claims received, villages still pending, and
+      whether this is the 90% status report or the final report. Two paragraphs.
+  - {key: ch2, level: 1, title: "CHAPTER 2: AWARD STATUS BY VILLAGE", kind: heading}
+  - key: award_table
+    level: 2
+    title: Compensation Award Status
+    kind: code
+    facts: la_award
+    role: LA
+    text: ["The village-wise dates of 3A, 3D and award, the award amount, claims received under section 3G(3) and the amount disbursed are given below."]
+    needs_table: true
+  - key: method
+    level: 2
+    title: Determination of Market Value
+    kind: code
+    facts: none
+    role: LA
+    text:
+      - "The competent authority determines the market value of land under section 3G read with the First Schedule of the Right to Fair Compensation and Transparency in Land Acquisition, Rehabilitation and Resettlement Act, 2013, applying the multiplication factor notified by the State and solatium of one hundred per cent. Structures, trees and other attached assets are valued separately as per the valuation reports. The valuation reports and award calculations are annexed village-wise."
+  - key: schedule
+    level: 2
+    title: Land Being Acquired
+    kind: code
+    facts: la_schedule
+    role: LA
+    text: ["The total land being acquired is {total_ha} ha ({govt_ha} ha government and {private_ha} ha private) in {villages} villages."]
+    needs_table: true
+  - {key: ch3, level: 1, title: "CHAPTER 3: ISSUES AND TIMELINE", kind: heading}
+  - key: issues
+    level: 2
+    title: Key Issues and Tentative Timeline
+    kind: code
+    facts: la_issues
+    role: LA
+    text: ["The issues being faced in completing the award and the tentative timeline are given below."]
+    needs_table: true
+    fallback: ["No issue affecting the award has been recorded."]
+  - key: conclusion
+    level: 2
+    title: Conclusion
+    kind: ai
+    facts: award_summary
+    role: LA
+    prompt: Conclude with the award status, the villages pending and the next steps to complete the award and disbursement. One paragraph.
+  - key: general
+    level: 2
+    title: Report Fulfils Project Objectives and Scope as per RFP
+    kind: code
+    facts: report_general
+    text: ["The fulfilment of the RFP requirements is shown in the checklist below."]
+  - {key: checklist, level: 3, title: RFP Checklist, kind: code, facts: checklist_7, text: []}

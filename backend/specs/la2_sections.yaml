@@ -1,0 +1,133 @@
+# LA & Clearances - II Report (Stage 6, RFP 10.12): LA up to 3D and JMS, final clearances, final utilities.
+version: "2026-12-21.1"
+report: la2
+title: LA & Clearances - II Report
+sections:
+  - {key: ch1, level: 1, title: "CHAPTER 1: EXECUTIVE SUMMARY", kind: heading}
+  - key: background
+    level: 2
+    title: Project Background
+    kind: ai
+    facts: background
+    role: LA
+    prompt: Introduce the project (client, name of work, road number, start and end, length, state and districts, configuration) and say that this report covers land acquisition up to the 3D declaration and joint measurement survey, the final clearances and the final utility shifting status. One or two paragraphs.
+  - key: summary
+    level: 2
+    title: Summary of Status
+    kind: ai
+    facts: la2_summary
+    role: LA
+    prompt: "Summarise the current status: land to be acquired and villages, how many villages have 3a, 3A, JMS and 3D, the area covered by 3D, the utilities and their status, and the clearances approved and pending. Two or three paragraphs."
+  - key: structure
+    level: 2
+    title: Structure of the Report
+    kind: code
+    facts: none
+    text: ["The LA & Clearances - II Report has been structured as follows:"]
+    items: ["Chapter 1: Executive Summary", "Chapter 2: Land Acquisition", "Chapter 3: Utilities", "Chapter 4: Clearances", "Chapter 5: Conclusions and Recommendations"]
+  - {key: ch2, level: 1, title: "CHAPTER 2: LAND ACQUISITION", kind: heading}
+  - key: schedule
+    level: 2
+    title: Land to be Acquired
+    kind: code
+    facts: la_schedule
+    role: LA
+    text: ["The land to be acquired is {total_ha} ha in {villages} villages ({govt_ha} ha government, {private_ha} ha private and {forest_ha} ha forest land), covering {survey_nos} survey numbers. {structures_affected} structures are affected."]
+    needs_table: true
+  - key: notif_status
+    level: 2
+    title: Status of Notifications and Joint Measurement Survey
+    kind: code
+    facts: la_notifications
+    role: LA
+    text: ["The status of the 3a, 3A, joint measurement survey and 3D by village is given below."]
+    needs_table: true
+  - key: notif_text
+    level: 3
+    title: Discussion
+    kind: ai
+    facts: la_notifications
+    role: LA
+    prompt: Report, from the facts, the villages with and without 3a, 3A, JMS and 3D, the date ranges, and the area and percentage of land covered by 3D. Two paragraphs.
+  - key: cala
+    level: 2
+    title: Land Acquisition at CALA Level
+    kind: code
+    facts: la_cala
+    role: LA
+    text: ["The villages handled by each competent authority are given below."]
+    needs_table: true
+  - key: consult
+    level: 2
+    title: Hearings, Consultations and Objections
+    kind: code
+    facts: consult_all
+    role: LA
+    text: ["The hearings, consultations and meetings held during this stage are listed below."]
+    needs_table: true
+    fallback: ["Details of hearings held under section 3C and the objections received will be added from the CALA records."]
+  - key: issues
+    level: 2
+    title: Key Issues
+    kind: code
+    facts: la_issues
+    role: LA
+    text: ["The issues affecting land acquisition and the next steps are given below."]
+    needs_table: true
+    fallback: ["No issue affecting land acquisition has been recorded at this stage."]
+  - {key: ch3, level: 1, title: "CHAPTER 3: UTILITIES", kind: heading}
+  - key: util
+    level: 2
+    title: Final Status of Utility Shifting
+    kind: code
+    facts: utilities
+    role: UTIL_PLAN
+    text: ["{utilities_identified} utility items are to be shifted, with a total estimate of Rs {shifting_estimate_lakh} lakh (Rs {shifting_estimate_cr} crore)."]
+    needs_table: true
+  - key: util_text
+    level: 3
+    title: Discussion
+    kind: ai
+    facts: utilities
+    role: UTIL_PLAN
+    prompt: Report the utility shifting status by type and by status from the facts, the owning agencies, and what remains to be approved. One or two paragraphs.
+  - {key: ch4, level: 1, title: "CHAPTER 4: CLEARANCES", kind: heading}
+  - key: clear
+    level: 2
+    title: Status of Clearances
+    kind: code
+    facts: clearances
+    role: CLEARANCE
+    text: ["The updated list of clearances, their status, expected completion and next steps is given below."]
+    needs_table: true
+  - key: clear_text
+    level: 3
+    title: Discussion
+    kind: ai
+    facts: clearances
+    role: CLEARANCE
+    prompt: Report which clearances are approved, which are pending and the next step for each pending one, from the facts. One or two paragraphs.
+  - key: trees
+    level: 2
+    title: Trees to be Felled
+    kind: code
+    facts: trees
+    role: CLEARANCE
+    text: ["{trees_to_fell} trees are to be felled, valued at Rs {tree_value_lakh} lakh."]
+    needs_table: true
+    fallback: ["The tree enumeration will be finalised with the District Forest Office."]
+  - {key: ch5, level: 1, title: "CHAPTER 5: CONCLUSIONS AND RECOMMENDATIONS", kind: heading}
+  - key: conclusion
+    level: 2
+    title: Conclusions and Recommendations
+    kind: ai
+    facts: la2_summary
+    role: LA
+    prompt: Conclude with what is complete and what remains for land acquisition (up to 3D), utilities and clearances, and the next steps. Two paragraphs.
+  - key: general
+    level: 2
+    title: Report Fulfils Project Objectives and Scope as per RFP
+    kind: code
+    facts: report_general
+    text: ["The fulfilment of the RFP requirements is shown in the checklist below."]
+  - {key: checklist, level: 3, title: RFP Checklist, kind: code, facts: checklist_6, text: []}

@@ -1,0 +1,296 @@
+# LA & Clearances - I Report (Stage 3, RFP 10.6 to 10.8). Chapter layout follows GDRPL's LA & Clearance-I report.
+# The regulatory paragraphs below are general (NH Act 1956, EIA Notification 2006, Forest Conservation Act,
+# Wildlife Protection Act, CRZ Notification); everything about this project comes from the data forms.
+version: "2026-12-21.1"
+report: la1
+title: LA & Clearances - I Report
+sections:
+  - {key: ch1, level: 1, title: "CHAPTER 1: EXECUTIVE SUMMARY", kind: heading}
+  - key: background
+    level: 2
+    title: Project Background
+    kind: ai
+    facts: background
+    role: LA
+    prompt: Introduce the project (client, name of work, road number, start and end, length, state and districts, proposed configuration). One paragraph.
+  - key: summary
+    level: 2
+    title: Summary of Findings
+    kind: ai
+    facts: la1_summary
+    role: LA
+    prompt: >-
+      Summarise the findings of this report: land to be acquired (government, private, forest, total, villages,
+      survey numbers), the status of the 3a and 3A notifications, the estimated LA cost, utilities to be shifted with
+      their estimate, and the clearances required and their status. Two or three paragraphs.
+  - key: structure
+    level: 2
+    title: Structure of the Report
+    kind: code
+    facts: none
+    text: ["The LA & Clearances - I Report has been structured as follows:"]
+    items: ["Chapter 1: Executive Summary", "Chapter 2: Land Acquisition", "Chapter 3: Utilities", "Chapter 4: Clearances",
+            "Chapter 5: Conclusions and Recommendations", "Annexure I: Strip plan / LA plan", "Annexure II: Utility shifting plan"]
+  - {key: ch2, level: 1, title: "CHAPTER 2: LAND ACQUISITION", kind: heading}
+  - key: la_process
+    level: 2
+    title: Land Acquisition Process
+    kind: code
+    facts: none
+    text:
+      - "Land for the project is acquired under the National Highways Act, 1956. The competent authority for land acquisition (CALA) is appointed by notification under section 3(a). The intention to acquire is notified under section 3A, after which objections are heard under section 3C and a joint measurement survey (JMS) is carried out with the revenue authorities. The declaration of acquisition is published under section 3D, compensation is determined by the CALA under section 3G, and possession is taken under section 3E."
+      - "Compensation is determined in accordance with the First, Second and Third Schedules of the Right to Fair Compensation and Transparency in Land Acquisition, Rehabilitation and Resettlement Act, 2013, as made applicable to the National Highways Act."
+  - key: prow
+    level: 2
+    title: Existing and Proposed Right of Way
+    kind: code
+    facts: prow
+    role: LA
+    text: ["The proposed right of way varies from {proposed_row_min_m} m to {proposed_row_max_m} m. From the proposed ROW, the approximate land required is {approx_land_total_ha} ha."]
+    needs_table: true
+  - key: structures
+    level: 2
+    title: Existing and Proposed Structures and Amenities
+    kind: code
+    facts: prop_structures
+    role: STRUCTURES
+    text: ["The structures proposed within the proposed ROW are summarised below."]
+    needs_table: true
+    fallback: ["The proposal for structures will be finalised with the detailed design."]
+  - key: schedule
+    level: 2
+    title: Detailed Schedule of Land to be Acquired
+    kind: code
+    facts: la_schedule
+    role: LA
+    text:
+      - "As per the land records, {survey_nos} survey numbers in {villages} villages are affected. The land to be acquired is {total_ha} ha, of which {govt_ha} ha is government land, {private_ha} ha is private land and {forest_ha} ha is forest land."
+      - "The detailed schedule of land, by survey number, is given in the annexure."
+    needs_table: true
+  - key: consult_ap
+    level: 2
+    title: Consultation with Affected Persons
+    kind: code
+    facts: consult_ap
+    role: LA
+    text: ["Affected persons are those whose land or other immovable property falls within the proposed corridor. The consultations held with them are listed below."]
+    needs_table: true
+    fallback: ["Consultations with affected persons will be held during the joint measurement survey and reported in the LA & Clearances - II Report."]
+  - key: consult_ngo
+    level: 2
+    title: Consultation with NGOs
+    kind: code
+    facts: consult_ngo
+    role: LA
+    text: ["The consultations held with non-governmental organisations are listed below."]
+    needs_table: true
+    fallback: ["No non-governmental organisation was identified for consultation at this stage."]
+  - key: consult_govt
+    level: 2
+    title: Consultation with Government Agencies
+    kind: code
+    facts: consult_govt
+    role: LA
+    text: ["The consultations held with government agencies and utility owners are listed below."]
+    needs_table: true
+    fallback: ["Consultations with the concerned government agencies will be reported in the LA & Clearances - II Report."]
+  - key: cala
+    level: 2
+    title: Competent Authority (Section 3a)
+    kind: code
+    facts: la_cala
+    role: LA
+    text: ["The competent authorities for land acquisition appointed for the project are given below."]
+    needs_table: true
+    fallback: ["The appointment of the competent authority for land acquisition under section 3(a) is awaited."]
+  - key: notifications
+    level: 2
+    title: Publication of Notifications (3a and 3A)
+    kind: ai
+    facts: la_notifications
+    role: LA
+    prompt: >-
+      Report the status of notifications from the facts: in how many of the villages 3a and 3A have been published, with
+      the first and last dates, and how many are pending. One or two paragraphs.
+  - key: la_cost
+    level: 2
+    title: Cost of Land Acquisition
+    kind: code
+    facts: la_cost
+    role: LA
+    text: ["The estimated cost of land acquisition, including solatium and other components as per the applicable rates, is Rs {estimated_la_cost_cr} crore."]
+    needs_table: true
+    fallback: ["The cost of land acquisition will be estimated from the guideline (jantri) rates obtained from the revenue department."]
+  - {key: ch3, level: 1, title: "CHAPTER 3: UTILITIES", kind: heading}
+  - key: util_intro
+    level: 2
+    title: Identification of Utilities
+    kind: code
+    facts: none
+    text:
+      - "Surface and sub-surface utilities within the proposed right of way were identified by site inspection, from the owning agencies' records and, for underground services, by ground penetrating radar or induction locator surveys. Utilities that conflict with the proposed works will be relocated to the edge of the proposed ROW or as agreed with the owning agency."
+  - key: util_electrical
+    level: 2
+    title: Electrical Utilities
+    kind: code
+    facts: util_electrical
+    role: UTIL_ELEC
+    text: ["{utilities_identified} electrical utility item(s) were identified, owned by {agencies}."]
+    needs_table: true
+    fallback: ["No electrical utility requiring shifting has been identified so far."]
+  - key: util_water
+    level: 2
+    title: Public Health Utilities
+    kind: code
+    facts: util_water
+    role: UTIL_WATER
+    text: ["{utilities_identified} water supply and drainage utility item(s) were identified, owned by {agencies}."]
+    needs_table: true
+    fallback: ["No water supply or drainage utility requiring shifting has been identified so far."]
+  - key: util_telecom
+    level: 2
+    title: Communication, Oil and Gas Utilities
+    kind: code
+    facts: util_telecom_gas
+    role: UTIL_TELECOM
+    text: ["{utilities_identified} telecom and gas utility item(s) were identified, owned by {agencies}."]
+    needs_table: true
+    fallback: ["No telecom or gas utility requiring shifting has been identified so far."]
+  - key: util_other
+    level: 2
+    title: Advertisement and Other Utilities
+    kind: code
+    facts: util_other
+    role: UTILITY
+    text: ["{utilities_identified} other utility item(s) were identified."]
+    needs_table: true
+    fallback: ["No other utility requiring shifting has been identified so far."]
+  - key: util_cost
+    level: 2
+    title: Utility Shifting Cost
+    kind: code
+    facts: utilities
+    role: UTIL_PLAN
+    text: ["The block estimate for shifting the utilities is Rs {shifting_estimate_lakh} lakh (Rs {shifting_estimate_cr} crore). Final estimates will be obtained from the owning agencies after the joint inspection."]
+    needs_table: true
+    fallback: ["Shifting estimates will be obtained from the owning agencies after the joint inspection."]
+  - {key: ch4, level: 1, title: "CHAPTER 4: CLEARANCES", kind: heading}
+  - key: clear_summary
+    level: 2
+    title: Clearances Required
+    kind: code
+    facts: clearances
+    role: CLEARANCE
+    text: ["The clearances examined for the project and their status are given below."]
+    needs_table: true
+    fallback: ["The requirement of each clearance is being examined and will be reported with the proposals."]
+  - key: env
+    level: 2
+    title: Environment Clearance
+    kind: code
+    facts: clearance_env
+    role: ENVIRONMENT
+    text: ["Under the EIA Notification, 2006 as amended, prior environmental clearance is required for new national highways and for expansion of national highways longer than 100 km involving additional right of way or land acquisition greater than 40 m on existing alignments and 60 m on realignments or bypasses."]
+  - key: env_status
+    level: 3
+    title: Requirement for the Project
+    kind: ai
+    facts: clearance_env
+    role: ENVIRONMENT
+    prompt: State whether environment clearance is required for this project and why (from extent_or_reason), the authority, and the status and dates. One paragraph.
+    empty_text: "The applicability of environment clearance to the project is being examined and will be confirmed in the LA & Clearances - II Report."
+  - key: forest
+    level: 2
+    title: Forest Clearance
+    kind: code
+    facts: clearance_forest
+    role: CLEARANCE
+    text: ["Use of forest land for the road requires prior approval of the Central Government for diversion of forest land for non-forest purposes under the Van (Sanrakshan Evam Samvardhan) Adhiniyam, 1980 (formerly the Forest (Conservation) Act, 1980). The proposal is submitted through the State Forest Department on the PARIVESH portal, with compensatory afforestation, net present value and a certificate under the Forest Rights Act, 2006."]
+  - key: forest_status
+    level: 3
+    title: Requirement for the Project
+    kind: ai
+    facts: clearance_forest
+    role: CLEARANCE
+    prompt: State whether forest clearance is required, the extent and area of forest land, the authority, and the status and dates. One paragraph.
+    empty_text: "The extent of forest land within the proposed ROW will be confirmed by joint inspection with the Forest Department."
+  - key: trees
+    level: 3
+    title: Trees to be Felled
+    kind: code
+    facts: trees
+    role: CLEARANCE
+    text: ["{trees_to_fell} trees are to be felled, valued at Rs {tree_value_lakh} lakh as per the District Forest Office."]
+    needs_table: true
+    fallback: ["The enumeration and valuation of trees to be felled will be carried out jointly with the District Forest Office."]
+  - key: wildlife
+    level: 2
+    title: Wildlife Clearance
+    kind: code
+    facts: clearance_wildlife
+    role: CLEARANCE
+    text: ["Under the Wildlife (Protection) Act, 1972, a project inside a protected area or within its eco-sensitive zone requires the recommendation of the Standing Committee of the National Board for Wildlife."]
+  - key: wildlife_status
+    level: 3
+    title: Requirement for the Project
+    kind: ai
+    facts: clearance_wildlife
+    role: CLEARANCE
+    prompt: State whether wildlife clearance is required and why, the authority, and the status and dates. One paragraph.
+    empty_text: "No protected area has been identified near the project road so far; this will be confirmed with the Forest Department."
+  - key: railway
+    level: 2
+    title: Railway Clearance
+    kind: code
+    facts: clearance_railway
+    role: STRUCTURES
+    text: ["Where the project road crosses a railway line, the general arrangement drawing of the road over bridge or road under bridge is approved by the zonal railway before construction."]
+  - key: railway_status
+    level: 3
+    title: Requirement for the Project
+    kind: ai
+    facts: clearance_railway
+    role: STRUCTURES
+    prompt: State whether railway clearance is required (the crossings), the authority, and the status and dates. One paragraph.
+    empty_text: "The project road does not cross a railway line as per the present alignment."
+  - key: crz
+    level: 2
+    title: Coastal Regulation Zone Clearance
+    kind: ai
+    facts: clearance_crz
+    role: ENVIRONMENT
+    prompt: State whether CRZ clearance under the CRZ Notification, 2019 is required and why, the authority and the status. One paragraph.
+    empty_text: "The project road does not pass through a coastal regulation zone. Hence CRZ clearance is not applicable."
+  - key: irrigation
+    level: 2
+    title: Irrigation Clearance
+    kind: ai
+    facts: clearance_irrigation
+    role: STRUCTURES
+    prompt: State whether approval of the irrigation authority is required for canal crossings, the authority and the status. One paragraph.
+    empty_text: "No irrigation canal crossing requiring approval has been identified so far."
+  - key: other
+    level: 2
+    title: Other Clearances
+    kind: ai
+    facts: clearance_oth
+    role: CLEARANCE
+    prompt: Describe any other clearance (authority, reason, status). One paragraph.
+    empty_text: "No other clearance has been identified for the project at this stage."
+  - {key: ch5, level: 1, title: "CHAPTER 5: CONCLUSIONS AND RECOMMENDATIONS", kind: heading}
+  - key: conclusion
+    level: 2
+    title: Conclusions and Recommendations
+    kind: ai
+    facts: la1_summary
+    role: LA
+    prompt: >-
+      Conclude with the land to be acquired and the next steps for notifications, the utilities to be shifted and the
+      proposals to the owning agencies, and the clearances to be obtained with their next steps. Two paragraphs.
+  - key: general
+    level: 2
+    title: Report Fulfils Project Objectives and Scope as per RFP
+    kind: code
+    facts: report_general
+    text: ["The fulfilment of the RFP requirements is shown in the checklist below."]
+  - {key: checklist, level: 3, title: RFP Checklist, kind: code, facts: checklist_3, text: []}

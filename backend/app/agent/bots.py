@@ -103,10 +103,13 @@ def run_bots(db: Session, role_code=None, project_id=None, log=print) -> dict:
             if all_ok and act.report_type:
                 if act.status == "not_started":
                     act.status = "in_progress"
-                exists = db.query(Report).filter_by(project_id=project.id, report_type=act.report_type).first()
+                q = db.query(Report).filter_by(project_id=project.id, report_type=act.report_type)
+                if act.report_type == "mpr":   # monthly: one per calendar month
+                    q = q.filter(Report.created_at >= datetime.combine(date.today().replace(day=1), datetime.min.time()))
+                exists = q.first()
                 ready = not exists
-                if ready and act.report_type == "inception":
-                    ready = run_checks(db, project, "inception")["ok"]   # the checks gate also applies to bots
+                if ready:
+                    ready = run_checks(db, project, act.report_type)["ok"]   # the checks gate also applies to bots
                 if ready:
                     rep = Report(project_id=project.id, report_type=act.report_type, status="generating")
                     db.add(rep)

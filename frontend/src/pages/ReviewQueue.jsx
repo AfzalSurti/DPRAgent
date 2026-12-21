@@ -16,7 +16,7 @@ export default function ReviewQueue() {
           <tbody>{list.map((r) => (
             <tr key={r.id}>
               <td>{r.project}</td>
-              <td><Link to={`/projects/${r.project_id}/reports/${r.id}`} style={{ fontWeight: 600 }}>{r.type === 'qap' ? 'QAP' : 'Inception report'} {r.revision}</Link></td>
+              <td><Link to={`/projects/${r.project_id}/reports/${r.id}`} style={{ fontWeight: 600 }}>{r.title || r.type} {r.revision}</Link></td>
               <td><GateTrack status={r.status} /></td>
               <td className="num">{r.pending_sections || ''}</td>
             </tr>))}</tbody>

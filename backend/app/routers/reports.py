@@ -7,13 +7,13 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from ..agent.checks import run_checks
+from ..agent.reports_registry import public_list, report_info, report_title, report_types, submission_code
 from ..audit import audit
 from ..db import get_db
 from ..deps import get_or_404
 from ..models import (InboxItem, Job, Lesson, Project, ProjectActivity, Report, Review, SectionDraft, User)
 from ..security import at_least, current_user, require
 from ..services import enqueue, holder_of
-
 router = APIRouter(prefix="/api")
 LOCK_MINUTES = 30
 
@@ -42,7 +42,8 @@ def report_out(r: Report, db: Session, with_drafts=False):
     job = db.query(Job).filter(Job.kind.in_(("generate_report", "build_docx")), Job.status.in_(("queued", "running"))) \
         .filter(Job.payload.isnot(None)).order_by(Job.id.desc()).all()
     running = [j for j in job if (j.payload or {}).get("report_id") == r.id]
-    out = {"id": r.id, "project_id": r.project_id, "report_type": r.report_type, "revision": r.revision, "status": r.status,
+    out = {"id": r.id, "project_id": r.project_id, "report_type": r.report_type, "title": report_title(r.report_type),
+           "revision": r.revision, "status": r.status,
            "has_docx": bool(r.docx_path), "letter_no": r.letter_no, "letter_date": r.letter_date.isoformat() if r.letter_date else None,
            "created_at": r.created_at.isoformat() if r.created_at else None, "counts": counts, "sections": len(drafts),
            "running_job": running[0].id if running else None}
@@ -67,12 +68,12 @@ class NewReport(BaseModel):
 @router.post("/projects/{pid}/reports")
 def new_report(pid: int, body: NewReport, user: User = Depends(current_user), db: Session = Depends(get_db)):
     p = get_or_404(db, Project, pid, "project")
-    if body.report_type not in ("inception", "qap"):
-        raise HTTPException(400, "Only the Inception Report and QAP are built so far")
-    if body.report_type == "inception":
-        chk = run_checks(db, p)
-        if not chk["ok"]:
-            raise HTTPException(400, f"The checks gate has {chk['errors']} error(s). Fix them on the Checks tab first.")
+    if body.report_type not in report_types():
+        raise HTTPException(400, f"Unknown report type '{body.report_type}'")
+    chk = run_checks(db, p, body.report_type)
+    if not chk["ok"]:
+        raise HTTPException(400, f"The checks gate for the {report_title(body.report_type)} has {chk['errors']} error(s). "
+                                 "Fix them on the Checks tab first.")
     prev = db.query(Report).filter_by(project_id=pid, report_type=body.report_type).count()
     r = Report(project_id=pid, report_type=body.report_type, revision=f"R{prev}", status="generating", created_by=user.id)
     db.add(r)
@@ -205,7 +206,7 @@ def send_to_dgm(rid: int, user: User = Depends(current_user), db: Session = Depe
     p = db.get(Project, r.project_id)
     for dgm in db.query(User).filter(User.access == "dgm", User.active.is_(True)):
         db.add(InboxItem(user_id=dgm.id, project_id=r.project_id, report_id=rid, kind="review", dedupe_key=f"dgm:{rid}",
-                         title=f"DGM approval: {r.report_type.title()} report {r.revision}", body=p.short_name or p.name[:80],
+                         title=f"DGM approval: {report_title(r.report_type)} {r.revision}", body=p.short_name or p.name[:80],
                          link=f"/projects/{r.project_id}/reports/{rid}", due_date=date.today() + timedelta(days=1)))
     enqueue(db, "build_docx", project_id=r.project_id, user_id=user.id, report_id=rid)
     audit(db, user.id, "report_to_dgm", "report", rid, project_id=r.project_id)
@@ -241,7 +242,7 @@ def record_submission(rid: int, body: GateIn, user: User = Depends(require("pm")
         raise HTTPException(400, "Letter number is required")
     r.status, r.letter_no = "submitted", body.letter_no.strip()
     r.letter_date = date.fromisoformat(body.letter_date) if body.letter_date else date.today()
-    code = {"inception": "1.5" if r.revision == "R0" else "1.8", "qap": "1.3"}.get(r.report_type)
+    code = submission_code(r.report_type, r.revision)
     act = db.query(ProjectActivity).filter_by(project_id=r.project_id, code=code).first() if code else None
     if act:
         act.status, act.submitted_date = "submitted", r.letter_date
@@ -307,7 +308,7 @@ def download(rid: int, user: User = Depends(current_user), db: Session = Depends
     if not r.docx_path:
         raise HTTPException(404, "Not assembled yet. Press 'Assemble Word file'.")
     p = db.get(Project, r.project_id)
-    name = f"{(p.short_name or p.road_no or 'Project').replace(' ', '_')}_{r.report_type.title()}_Report_{r.revision}.docx"
+    name = f"{(p.short_name or p.road_no or 'Project').replace(' ', '_')}_{report_info(r.report_type).get('short', r.report_type).replace(' ', '_')}_{r.revision}.docx"
     watermark = "" if r.status in ("approved", "submitted", "client_comments", "final") else "DRAFT_"
     return FileResponse(r.docx_path, filename=watermark + name)
 
@@ -380,3 +381,9 @@ def list_jobs(project_id: int | None = None, user: User = Depends(current_user),
     return [{"id": j.id, "kind": j.kind, "status": j.status, "project_id": j.project_id,
              "created_at": j.created_at.isoformat() if j.created_at else None, "error": j.error.split("\n")[0] if j.error else ""}
             for j in q.order_by(Job.id.desc()).limit(50)]
+
+
+@router.get("/report-types")
+def list_report_types(user: User = Depends(current_user)):
+    """The reports the agent can draft (specs/reports.yaml), for the Reports and Checks tabs."""
+    return public_list()

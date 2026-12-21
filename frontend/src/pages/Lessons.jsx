@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { api, fmtDate } from '../api'
-import { Err, Pill, useLoad } from '../components/ui'
+import { Err, Pill, reportName, useLoad, useReportTypes } from '../components/ui'
 import { can, useMe } from '../App'
 
 export default function Lessons() {
   const { me } = useMe()
+  const types = useReportTypes()
   const [list, reload, err] = useLoad(() => api.get('/lessons'))
   const [stats] = useLoad(() => api.get('/section-stats'))
   const [add, setAdd] = useState({ section_key: '', text: '', report_type: 'inception' })
@@ -28,7 +29,7 @@ export default function Lessons() {
             <form className="panel" onSubmit={create}>
               <h3>Write a lesson yourself</h3>
               <div className="fields">
-                <label className="f"><span>Report</span><select value={add.report_type} onChange={(e) => setAdd({ ...add, report_type: e.target.value })}><option value="inception">Inception</option><option value="qap">QAP</option></select></label>
+                <label className="f"><span>Report</span><select value={add.report_type} onChange={(e) => setAdd({ ...add, report_type: e.target.value })}>{types.map((t) => <option key={t.key} value={t.key}>{t.title}</option>)}</select></label>
                 <label className="f"><span>Section key</span><input value={add.section_key} onChange={(e) => setAdd({ ...add, section_key: e.target.value })} placeholder="e.g. s_pavement" required /></label>
                 <label className="f wide"><span>Rule</span><textarea value={add.text} onChange={(e) => setAdd({ ...add, text: e.target.value })} required placeholder="e.g. State the carriageway width as a range, not an average." /></label>
               </div>
@@ -56,7 +57,7 @@ function Lesson({ l, pm, set }) {
   const [text, setText] = useState(l.text)
   return (
     <div className="panel">
-      <div className="row small" style={{ marginBottom: 6 }}><Pill s={l.status} /><span className="muted">{l.report_type}, {l.section_key}, {fmtDate(l.created_at)}{l.approved_by ? `, approved by ${l.approved_by}` : ''}</span></div>
+      <div className="row small" style={{ marginBottom: 6 }}><Pill s={l.status} /><span className="muted">{reportName(types, l.report_type)}, {l.section_key}, {fmtDate(l.created_at)}{l.approved_by ? `, approved by ${l.approved_by}` : ''}</span></div>
       {pm && l.status === 'proposed' ? <textarea value={text} onChange={(e) => setText(e.target.value)} style={{ minHeight: 60 }} /> : <div>{l.text}</div>}
       {pm && (
         <div className="row" style={{ marginTop: 8 }}>

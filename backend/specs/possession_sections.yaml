@@ -1,0 +1,63 @@
+# Land Possession Report (LA-IV, Stage 8, RFP 10.14). Submitted at 90% of the area in possession, then at 100%.
+version: "2026-12-21.1"
+report: possession
+title: Land Possession Report (LA-IV)
+sections:
+  - {key: ch1, level: 1, title: "CHAPTER 1: INTRODUCTION", kind: heading}
+  - key: background
+    level: 2
+    title: Project Background
+    kind: ai
+    facts: background
+    role: LA
+    prompt: Introduce the project (client, name of work, road number, length, state and districts) and say that this report gives the status of possession of land under section 3E of the National Highways Act, 1956. One paragraph.
+  - key: summary
+    level: 2
+    title: Summary of Possession Status
+    kind: ai
+    facts: possession_summary
+    role: LA
+    prompt: >-
+      Summarise from the facts: villages with possession certificates out of the total, area in possession in ha and per
+      cent of the total, amount disbursed, villages still pending, and whether this is the 90% status report or the final
+      report. Two paragraphs.
+  - {key: ch2, level: 1, title: "CHAPTER 2: POSSESSION STATUS BY VILLAGE", kind: heading}
+  - key: possession_table
+    level: 2
+    title: Land Possession Status
+    kind: code
+    facts: la_possession
+    role: LA
+    text: ["The village-wise dates of award, notice under section 3E and receipt of the land possession certificate from the competent authority, and the status of disbursement, are given below."]
+    needs_table: true
+  - key: certificates
+    level: 2
+    title: Land Possession Certificates
+    kind: code
+    facts: none
+    role: LA
+    text: ["Copies of the land possession certificates received from the competent authority are annexed village-wise. The parcel-wise land acquisition tracker and the GIS map of land parcels have been updated with the possession details."]
+  - {key: ch3, level: 1, title: "CHAPTER 3: ISSUES AND TIMELINE", kind: heading}
+  - key: issues
+    level: 2
+    title: Key Issues and Tentative Timeline
+    kind: code
+    facts: la_issues
+    role: LA
+    text: ["The issues being faced in completing land possession and the tentative timeline are given below."]
+    needs_table: true
+    fallback: ["No issue affecting possession has been recorded."]
+  - key: conclusion
+    level: 2
+    title: Conclusion
+    kind: ai
+    facts: possession_summary
+    role: LA
+    prompt: Conclude with the possession status, the villages pending and the next steps. One paragraph.
+  - key: general
+    level: 2
+    title: Report Fulfils Project Objectives and Scope as per RFP
+    kind: code
+    facts: report_general
+    text: ["The fulfilment of the RFP requirements is shown in the checklist below."]
+  - {key: checklist, level: 3, title: RFP Checklist, kind: code, facts: checklist_8, text: []}

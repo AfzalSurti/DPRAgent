@@ -1,29 +1,44 @@
-import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { api, fmtDate } from '../../api'
-import { Err, Pill, useLoad } from '../../components/ui'
+import { Err, Pill, reportName, useLoad, useReportTypes } from '../../components/ui'
 
-const TYPE = { inception: 'Inception report', qap: 'Quality assurance plan' }
 const GATES = ['generating', 'in_review', 'dgm_review', 'approved', 'submitted']
 
 export default function Reports({ p }) {
   const nav = useNavigate()
+  const types = useReportTypes()
   const [list, , err] = useLoad(() => api.get(`/projects/${p.id}/reports`), [p.id])
-  const [e2, setE2] = useState('')
-  const start = async (report_type) => {
-    setE2('')
-    try { const r = await api.post(`/projects/${p.id}/reports`, { report_type }); nav(`/projects/${p.id}/reports/${r.report_id}`) } catch (x) { setE2(x.message) }
-  }
+  const latest = {}
+  for (const r of list || []) if (!latest[r.report_type] || r.id > latest[r.report_type].id) latest[r.report_type] = r
+  const stages = [...new Set(types.map((t) => t.stage))].sort((a, b) => a - b)
+  const open = (t) => (latest[t.key] ? nav(`${latest[t.key].id}`) : nav(`/projects/${p.id}/checks?type=${t.key}`))
+
   return (
     <div className="stack">
-      <div className="row">
-        <div><h2 style={{ margin: 0 }}>Reports</h2><div className="small muted">The agent drafts each section from the data. People approve every section, the DGM approves the report, and a person submits it. The agent never submits.</div></div>
-        <span className="spacer" />
-        <button onClick={() => start('qap')}>New QAP</button>
-        <button className="go" onClick={() => start('inception')}>New inception report</button>
+      <div>
+        <h2 style={{ margin: 0 }}>Reports</h2>
+        <div className="small muted">The agent drafts each section from the data. People approve every section, the DGM approves the report, and a person submits it. The agent never submits.</div>
       </div>
-      <Err e={err || e2} />
-      {list && list.length === 0 && <div className="empty">No reports yet. Fill the Data desk, pass the Checks, then start the inception report.</div>}
+      <div className="ladder" role="list" aria-label="Reports by stage">
+        {stages.map((s) => (
+          <div className="rung" role="listitem" key={s}>
+            <div className="rung-head"><i className="stone" aria-hidden="true" /><span>Stage {s}</span></div>
+            {types.filter((t) => t.stage === s).map((t) => {
+              const r = latest[t.key]
+              return (
+                <button key={t.key} className={`rung-report ${r ? 'has' : ''}`} onClick={() => open(t)}
+                  title={r ? `Open ${t.title} ${r.revision}` : `Run the checks for the ${t.title}, then start it`}>
+                  <b>{t.short}</b>
+                  {r ? <span className="row" style={{ gap: 6 }}><span className="num small">{r.revision}</span><Pill s={r.status} /></span>
+                    : <span className="small muted">Check data and start</span>}
+                </button>
+              )
+            })}
+          </div>
+        ))}
+      </div>
+      <Err e={err} />
+      {list && list.length === 0 && <div className="empty">No reports yet. Pick a report above: the Checks tab shows what data it still needs, then starts the agent.</div>}
       {list && list.length > 0 && (
         <div className="tablewrap">
           <table className="t">
@@ -31,7 +46,7 @@ export default function Reports({ p }) {
             <tbody>
               {list.map((r) => (
                 <tr key={r.id}>
-                  <td><Link to={`${r.id}`} style={{ fontWeight: 600 }}>{TYPE[r.report_type] || r.report_type}</Link></td>
+                  <td><Link to={`${r.id}`} style={{ fontWeight: 600 }}>{r.title || reportName(types, r.report_type)}</Link></td>
                   <td className="num">{r.revision}</td>
                   <td><GateTrack status={r.status} /></td>
                   <td className="small">{r.counts.approved || 0} of {r.sections} approved{r.counts.failed ? <>, <span style={{ color: 'var(--poor)' }}>{r.counts.failed} failed</span></> : ''}{r.counts.sent_back ? `, ${r.counts.sent_back} sent back` : ''}</td>

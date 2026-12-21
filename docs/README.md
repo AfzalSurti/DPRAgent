@@ -11,6 +11,7 @@ Live at **https://dpragent.geoapp.in**. The code is in this repo. Company templa
 | [USER_GUIDE.md](USER_GUIDE.md) | How the team uses it, screen by screen: project, RFP, data desk, checks, review desk, gates |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | The parts (web API, worker, database, front end), the folders and the tables |
 | [AGENT.md](AGENT.md) | How a report gets written: facts, the model, the validator, retries, lessons, the RFP reader |
+| [STAGE_REPORTS.md](STAGE_REPORTS.md) | The stage 2 to 8 reports and the MPR: their data forms, what code computes, templates |
 | [ROLE_BOTS.md](ROLE_BOTS.md) | Roles, the bot per role, inbox items, handover, project overrides |
 | [DEPLOY.md](DEPLOY.md) | How it runs on the VPS, how to update it, backups, and what not to touch |
 | [DEBUGGING.md](DEBUGGING.md) | Logs, common errors and fixes, running it on your laptop, tests |

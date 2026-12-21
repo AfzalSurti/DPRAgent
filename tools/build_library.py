@@ -104,6 +104,20 @@ INPUTS = {
 
 REPORTS = {"1.3": "qap", "1.5": "inception", "1.8": "inception"}
 
+# The stage 2-8 reports and the MPR: the activity that submits the first draft starts the agent, and its
+# inputs are the data forms the report requires (specs/reports.yaml), so the role bot asks for them.
+sys.path.insert(0, str(ROOT / "backend"))
+from app.agent.forms import FORMS  # noqa: E402
+
+_REG = yaml.safe_load((ROOT / "backend/specs/reports.yaml").read_text(encoding="utf-8"))["reports"]
+for _key, _r in _REG.items():
+    if _key in ("inception", "qap"):
+        continue
+    _code = _r["codes"][0]
+    REPORTS[_code] = _key
+    INPUTS[_code] = INPUTS.get(_code, []) + [F(f, f"{FORMS[f]['title']} (for the {_r['title']})") for f in _r.get("requires", [])
+                                             if f not in {i["key"] for i in INPUTS.get(_code, [])}]
+
 
 def due_offset(stage_no: int, name: str) -> int | None:
     st = stages.get(stage_no, {})

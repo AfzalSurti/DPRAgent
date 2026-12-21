@@ -1,0 +1,29 @@
+# Design service volumes (PCU/day, LOS B) used for the lane requirement in the Alignment,
+# Feasibility and DPR reports. The report prints this table with its references, so the
+# reviewer sees exactly what was assumed. CHECK these against the IRC edition in force and
+# GDRPL practice before relying on them; edit here, not in code.
+#
+# terrain P = plain / rolling, M = mountainous / steep (from form T5).
+version: "2026-12-21.1"
+los: B
+configurations:
+  - key: IL
+    name: Intermediate lane (5.5 m)
+    reference: IRC:64
+    dsv: {P: 6000, M: 2500}
+  - key: 2L
+    name: Two lane
+    reference: IRC:64
+    dsv: {P: 15000, M: 7000}
+  - key: 2LPS
+    name: Two lane with paved shoulders
+    reference: IRC:SP:73
+    dsv: {P: 18000, M: 9000}
+  - key: 4L
+    name: Four lane divided
+    reference: IRC:SP:84
+    dsv: {P: 40000, M: 20000}
+  - key: 6L
+    name: Six lane divided
+    reference: IRC:SP:87
+    dsv: {P: 60000, M: 30000}

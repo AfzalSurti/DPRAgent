@@ -1,0 +1,218 @@
+# Feasibility Report (Stage 2, RFP 10.4 items i to xiii). See alignment_sections.yaml for the section kinds.
+version: "2026-12-21.1"
+report: feasibility
+title: Feasibility Report
+sections:
+  - {key: ch0, level: 1, title: "EXECUTIVE SUMMARY", kind: heading}
+  - key: exec
+    level: 2
+    title: Executive Summary
+    kind: ai
+    facts: fs_summary
+    role: HIGHWAY
+    prompt: >-
+      Write the executive summary of the feasibility study: the project, the traffic and lane requirement, the
+      recommended alignment, the pavement proposal, the total project cost and cost per km, and the economic results
+      against the hurdle rate. Three or four paragraphs.
+  - {key: ch1, level: 1, title: "CHAPTER 1: INTRODUCTION", kind: heading}
+  - key: background
+    level: 2
+    title: Project Background
+    kind: ai
+    facts: background
+    role: HIGHWAY
+    prompt: Introduce the project (client, name of work, road number, start and end, length, state and districts, proposed configuration and mode) and the purpose of the feasibility study. One or two paragraphs.
+  - key: glance
+    level: 2
+    title: Project at a Glance
+    kind: code
+    facts: report_general
+    text: ["The salient features of the project are given below."]
+  - key: methodology
+    level: 2
+    title: Methodology
+    kind: code
+    facts: none
+    text:
+      - "The feasibility study has been carried out in accordance with the accepted Inception Report. It covers reconnaissance and inventory of the existing road, traffic surveys and demand forecast, study of alignment options, indicative design standards, pavement investigation and design, preliminary assessment of land acquisition, utilities and clearances, preliminary cost estimate, and economic and financial analysis."
+  - {key: ch2, level: 1, title: "CHAPTER 2: EXISTING ROAD", kind: heading}
+  - key: existing
+    level: 2
+    title: Existing Road Features
+    kind: ai
+    facts: about_road
+    role: HIGHWAY
+    prompt: "Summarise the existing road from the facts: lane configuration by length, pavement condition by length, junctions, cross-drainage structures and built-up areas. Two paragraphs."
+  - key: terrain
+    level: 2
+    title: Terrain and Land Use
+    kind: ai
+    facts: terrain
+    role: HIGHWAY
+    prompt: Describe the terrain classification by length from the facts. One paragraph.
+  - {key: ch3, level: 1, title: "CHAPTER 3: TRAFFIC SURVEYS AND ANALYSIS", kind: heading}
+  - key: traffic_method
+    level: 2
+    title: Traffic Surveys Carried Out
+    kind: code
+    facts: none
+    role: TRAFFIC
+    text:
+      - "Classified traffic volume counts (7 days, 24 hours) were carried out as per IRC:9. Origin-destination and commodity movement surveys, axle load surveys, turning movement counts at major junctions, speed and delay studies and pedestrian counts were carried out as per IRC:102, IRC:SP:19 and IRC:37 where required by the Terms of Reference."
+  - key: traffic_counts
+    level: 2
+    title: Traffic Volume
+    kind: code
+    facts: traffic_counts
+    role: TRAFFIC
+    text: ["Traffic was counted at {count_stations} station(s). The AADT ranges from {lowest_aadt_pcu} to {highest_aadt_pcu} PCU per day."]
+    needs_table: true
+    fallback: ["The classified traffic volume counts are in progress and will be included in the final Feasibility Report."]
+  - key: traffic_note
+    level: 3
+    title: Discussion of Traffic Volume
+    kind: ai
+    facts: traffic_counts
+    role: TRAFFIC
+    prompt: "Discuss the traffic at each station from the facts: ADT in vehicles and PCU, seasonal factor, AADT and the share of commercial vehicles. One or two paragraphs."
+  - key: growth
+    level: 2
+    title: Growth Rates
+    kind: code
+    facts: growth
+    role: TRAFFIC
+    text: ["Growth rates have been estimated following IRC:108 and are adopted as below."]
+    needs_table: true
+    fallback: ["Growth rates will be established from vehicle registration and economic indicators as per IRC:108."]
+  - key: projection
+    level: 2
+    title: Traffic Projection
+    kind: code
+    facts: traffic_projection
+    role: TRAFFIC
+    text: ["Traffic has been projected from the base year {base_year} to {horizon_year}."]
+    needs_table: true
+  - key: capacity
+    level: 2
+    title: Capacity Analysis and Lane Requirement
+    kind: ai
+    facts: capacity
+    role: TRAFFIC
+    prompt: Explain the design service volumes adopted, the projected AADT at the horizon year, the configuration needed at each station, and the year in which the proposed configuration reaches capacity. Two paragraphs.
+  - key: axle
+    level: 2
+    title: Axle Load Survey
+    kind: code
+    facts: axle
+    role: TRAFFIC
+    text: ["Vehicle damage factors from the axle load survey are given below. The weighted VDF of commercial vehicles is {weighted_vdf}."]
+    needs_table: true
+    fallback: ["Vehicle damage factors will be taken from the axle load survey; until then the indicative values of IRC:37 apply."]
+  - {key: ch4, level: 1, title: "CHAPTER 4: ALIGNMENT AND DESIGN STANDARDS", kind: heading}
+  - key: options
+    level: 2
+    title: Alignment Options and Recommendation
+    kind: ai
+    facts: alignment_options
+    role: ALIGNMENT
+    prompt: Summarise the alignment options studied and the recommended option with the reasons, using the facts. Two paragraphs.
+  - key: standards
+    level: 2
+    title: Indicative Design Standards
+    kind: code
+    facts: standards_manual
+    role: HIGHWAY
+    text:
+      - "The design of the project highway ({proposed_configuration}) shall conform to the {applicable_manual} and the relevant IRC codes."
+      - "For the stretches in mountainous terrain, {hill_roads_manual} shall also be followed."
+  - key: prow
+    level: 2
+    title: Proposed Right of Way
+    kind: code
+    facts: prow
+    role: ALIGNMENT
+    text: ["The proposed right of way varies from {proposed_row_min_m} m to {proposed_row_max_m} m."]
+    needs_table: true
+  - key: tcs
+    level: 2
+    title: Typical Cross-Sections
+    kind: code
+    facts: tcs
+    role: HIGHWAY
+    text: ["The typical cross-sections proposed are listed below; the drawings are in the drawing volume."]
+    needs_table: true
+  - key: structures
+    level: 2
+    title: Proposal for Structures
+    kind: code
+    facts: prop_structures
+    role: STRUCTURES
+    text: ["{structures_total} structures are proposed on the project road, as summarised below."]
+    needs_table: true
+  - {key: ch5, level: 1, title: "CHAPTER 5: PAVEMENT AND MATERIALS", kind: heading}
+  - key: pavement
+    level: 2
+    title: Pavement Design
+    kind: code
+    facts: pavement_design
+    role: PAVEMENT
+    text: ["The pavement has been designed for design traffic of {msa_min} to {msa_max} msa and subgrade CBR of {cbr_min} to {cbr_max} per cent. The adopted composition is given below."]
+    needs_table: true
+    fallback: ["The pavement design will follow IRC:37 for flexible and IRC:58 for rigid pavements, and IRC:115 for strengthening based on FWD deflection."]
+  - key: materials
+    level: 2
+    title: Material Investigation
+    kind: code
+    facts: material
+    role: PAVEMENT
+    text: ["The sources of construction material identified and their test results are given below."]
+    needs_table: true
+    fallback: ["Sources of borrow soil, aggregates and sand will be identified and tested as per MoRTH Specifications."]
+  - {key: ch6, level: 1, title: "CHAPTER 6: ENVIRONMENT AND SOCIAL SCREENING", kind: heading}
+  - key: env_screen
+    level: 2
+    title: Environmental Screening
+    kind: ai
+    facts: clearances
+    role: ENVIRONMENT
+    prompt: From the clearances facts, state which clearances are required and which are not, with the reason where given. One paragraph.
+    empty_text: "Environmental screening of the corridor for forest, wildlife, CRZ and other sensitive areas will be completed with the LA & Clearances - I Report."
+  - key: social
+    level: 2
+    title: Preliminary Land Acquisition
+    kind: ai
+    facts: prow
+    role: LA
+    prompt: Describe the preliminary land requirement from the proposed ROW facts (widening type by length and approximate land in hectares). One paragraph.
+  - {key: ch7, level: 1, title: "CHAPTER 7: COST ESTIMATE AND ECONOMIC ANALYSIS", kind: heading}
+  - key: cost
+    level: 2
+    title: Preliminary Cost Estimate
+    kind: code
+    facts: cost_fs
+    role: QS
+    text: ["The total project cost is estimated at Rs {total_project_cost_cr} crore, including civil works of Rs {civil_cost_cr} crore. The cost per km is Rs {total_cost_per_km_cr} crore."]
+    needs_table: true
+  - key: econ
+    level: 2
+    title: Economic and Financial Analysis
+    kind: ai
+    facts: econ
+    role: QS
+    prompt: Report the EIRR, FIRR, ENPV and B/C ratio for each scenario and say which scenarios meet the 12 per cent hurdle rate. One or two paragraphs.
+    empty_text: "The economic and financial analysis will be presented in the final Feasibility Report."
+  - {key: ch8, level: 1, title: "CHAPTER 8: CONCLUSIONS AND RECOMMENDATIONS", kind: heading}
+  - key: conclusion
+    level: 2
+    title: Conclusions and Recommendations
+    kind: ai
+    facts: fs_summary
+    role: HIGHWAY
+    prompt: Conclude on the technical and economic feasibility, recommend the alignment and configuration, and state the next steps (land acquisition, clearances, detailed design). Two paragraphs.
+  - key: general
+    level: 2
+    title: Report Fulfils Project Objectives and Scope as per RFP
+    kind: code
+    facts: report_general
+    text: ["The fulfilment of the RFP requirements is shown in the checklist below."]
+  - {key: checklist, level: 3, title: RFP Checklist, kind: code, facts: checklist_2, text: []}

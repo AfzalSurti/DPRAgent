@@ -35,6 +35,8 @@ backend/
       forms.py       definition of every data form (SITEVISIT, T01..T12, TEAM, PROGRAMME, AREA, ...)
       checks.py      the checks gate before writing (coverage gaps, reversed chainages, empty tables)
       facts.py       per-section facts functions: data rows -> numbers + tables
+      facts_stages.py  the same for the stage 2-8 reports and the MPR (traffic projection, LA totals, cost...)
+      reports_registry.py  reads specs/reports.yaml: report titles, templates, submission codes
       inception.py   report generation: fixed text, code text, model text, retries
       llm.py         the one place that calls OpenRouter; logs cost; monthly limit
       validator.py   number check + banned old-project words
@@ -42,7 +44,7 @@ backend/
       rfp.py         reads the RFP PDF and proposes the scope
       area.py        drafts area context (unconfirmed) and proposes lessons from send-backs
       bots.py        the role bots
-  specs/             THE PROCESS: stages.yaml, roles.yaml, activity_library.json (163), inception_sections.yaml (62 sections)
+  specs/             THE PROCESS: stages.yaml, roles.yaml, activity_library.json (163), reports.yaml (the 11 reports), <report>_sections.yaml, capacity.yaml, rfp_checklists.json
   private_assets/    NOT IN GIT: people.json, inception_base.docx, inception_fixed.json, qap_base.docx, qap_fixed.json
   tests/test_flow.py the whole flow end to end with a fake model
 frontend/src/
@@ -51,7 +53,7 @@ frontend/src/
   components/ui.jsx  Pill, useLoad, JobWatcher, ChainageStrip, GridEditor (paste from Excel)
   pages/             Home (My work), Projects, Project (+ project/ tabs), ReviewQueue, Roles, Lessons, Users, Admin, Account
   styles.css         the whole design system (asphalt rail, km-stone yellow accent, condition colours)
-tools/               one-off scripts: build_library.py (163 activities), extract_inception_template.py
+tools/               one-off scripts: build_library.py (163 activities), extract_inception_template.py (+ --base-only), build_checklists.py
 deploy/              nginx site file and deploy.sh
 ```
 

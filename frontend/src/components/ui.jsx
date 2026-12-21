@@ -171,6 +171,7 @@ export function GridEditor({ spec, rows, setRows, errors = {} }) {
                     <input style={{ minWidth: 320 }} value={r.values[c.key] ?? ''} onChange={(e) => upd(i, c.key, e.target.value)} onPaste={(e) => onPaste(e, i, ci)} />
                   ) : (
                     <input type={c.type === 'date' ? 'date' : 'text'} className={c.type === 'km' || c.type === 'number' ? 'num' : ''}
+                      readOnly={c.computed} placeholder={c.computed ? 'auto' : undefined}
                       style={c.type === 'km' ? { width: 100, minWidth: 100 } : undefined}
                       value={r.values[c.key] ?? ''} onChange={(e) => upd(i, c.key, e.target.value)} onPaste={(e) => onPaste(e, i, ci)} />
                   )}
@@ -186,4 +187,19 @@ export function GridEditor({ spec, rows, setRows, errors = {} }) {
       </table>
     </div>
   )
+}
+
+/** The reports the agent can draft (backend specs/reports.yaml), fetched once per page load. */
+let reportTypesCache = null
+export function useReportTypes() {
+  const [list, setList] = useState(reportTypesCache || [])
+  useEffect(() => {
+    if (reportTypesCache) return
+    api.get('/report-types').then((d) => { reportTypesCache = d; setList(d) }).catch(() => {})
+  }, [])
+  return list
+}
+
+export function reportName(types, key) {
+  return types.find((t) => t.key === key)?.title || key
 }

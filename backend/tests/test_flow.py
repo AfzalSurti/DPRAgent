@@ -141,3 +141,49 @@ def test_excel_roundtrip(client):
     assert r.status_code == 200, r.text
     after = client.get(f"/api/projects/{pid}/data").json()["counts"]
     assert before == after
+
+
+def test_stage_reports(client):
+    """Every stage 2-8 report and the MPR: checks gate, generation, numbers from code, Word file."""
+    from app.agent import builder
+    from app.db import SessionLocal
+    from app.models import Report
+    from app.worker import run_job
+    types = {t["key"] for t in client.get("/api/report-types").json()}
+    assert {"alignment", "feasibility", "la1", "dpr", "schedules", "la2", "award", "possession", "mpr"} <= types
+    pid = next(p["id"] for p in client.get("/api/projects").json() if p["short_name"] == "DEMO road")
+    for rt in ["alignment", "feasibility", "la1", "dpr", "schedules", "la2", "award", "possession", "mpr"]:
+        chk = client.get(f"/api/projects/{pid}/checks?report_type={rt}").json()
+        assert chk["ok"], (rt, chk["issues"])
+        r = client.post(f"/api/projects/{pid}/reports", json={"report_type": rt})
+        assert r.status_code == 200, (rt, r.text)
+        rid = r.json()["report_id"]
+        run_job(r.json()["job_id"])
+        rep = client.get(f"/api/reports/{rid}").json()
+        assert rep["status"] == "in_review", (rt, rep["status"])
+        failed = [d["title"] for d in rep["drafts"] if d["status"] == "failed"]
+        assert not failed, (rt, failed)
+        db = SessionLocal()
+        path = builder.build(db, db.get(Report, rid))
+        db.close()
+        assert Path(path).stat().st_size > 5_000, rt
+    # code-computed numbers
+    rep = next(x for x in client.get(f"/api/projects/{pid}/reports").json() if x["report_type"] == "feasibility")
+    drafts = client.get(f"/api/reports/{rep['id']}").json()["drafts"]
+    cap = client.get(f"/api/drafts/{next(d['id'] for d in drafts if d['key'] == 'capacity')}").json()
+    need = cap["facts"]["lane_requirement"]
+    assert need and need[0]["horizon_aadt_pcu"] > 14091   # 13420 x 1.05 grown for 20 years
+    cost = client.get(f"/api/drafts/{next(d['id'] for d in drafts if d['key'] == 'cost')}").json()
+    assert cost["facts"]["total_project_cost_cr"] == 369.12   # 298.7 + 42.6 + 6.8 + 3.1 + 8.96 + 8.96
+    assert "369.12" in cost["text"]
+    rep = next(x for x in client.get(f"/api/projects/{pid}/reports").json() if x["report_type"] == "award")
+    drafts = client.get(f"/api/reports/{rep['id']}").json()["drafts"]
+    aw = client.get(f"/api/drafts/{next(d['id'] for d in drafts if d['key'] == 'award_table')}").json()
+    assert aw["facts"]["villages_awarded"] == 2 and aw["facts"]["award_amount_cr"] == 21.7
+    # the award gate closes when no village has an award date
+    rows = client.get(f"/api/projects/{pid}/data/LAVILLAGE").json()["rows"]
+    stripped = [{**r, "values": {**r["values"], "award_date": ""}} for r in rows]
+    assert client.put(f"/api/projects/{pid}/data/LAVILLAGE", json={"rows": stripped}).status_code == 200
+    chk = client.get(f"/api/projects/{pid}/checks?report_type=award").json()
+    assert not chk["ok"]
+    client.put(f"/api/projects/{pid}/data/LAVILLAGE", json={"rows": rows})

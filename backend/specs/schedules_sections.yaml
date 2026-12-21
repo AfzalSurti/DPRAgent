@@ -1,0 +1,76 @@
+# Technical Schedules A to D of the EPC agreement (Stage 5, RFP 10.11). The schedules are tables from the data
+# forms; the person preparing the agreement checks them against the master agreement of the client.
+version: "2026-12-21.1"
+report: schedules
+title: Technical Schedules (A to D)
+sections:
+  - {key: intro_h, level: 1, title: "INTRODUCTION", kind: heading}
+  - key: intro
+    level: 2
+    title: General
+    kind: ai
+    facts: background
+    role: QS
+    prompt: Introduce the project (client, name of work, road number, start and end, length, configuration and mode) and say that this volume contains Schedules A to D of the draft civil works contract agreement prepared from the approved DPR. One paragraph.
+  - {key: sa, level: 1, title: "SCHEDULE A: SITE OF THE PROJECT", kind: heading}
+  - key: sa_site
+    level: 2
+    title: Site of the Project
+    kind: code
+    facts: schedule_a
+    role: QS
+    text:
+      - "The Site of the Project Highway comprises the section of {road_no} commencing at {start_point} (design chainage {start_chainage}) and ending at {end_point} (design chainage {end_chainage}), with a total length of {length_km} km in the State of {state}."
+      - "The right of way and the land to be made available to the Contractor are given below. The proposed right of way varies from {proposed_row_min_m} m to {proposed_row_max_m} m."
+  - {key: sb, level: 1, title: "SCHEDULE B: DEVELOPMENT OF THE PROJECT HIGHWAY", kind: heading}
+  - key: sb_tcs
+    level: 2
+    title: Width of Carriageway and Typical Cross-Sections
+    kind: code
+    facts: tcs
+    role: HIGHWAY
+    text: ["The project highway shall be developed to the typical cross-sections below."]
+    needs_table: true
+  - key: sb_pavement
+    level: 2
+    title: Pavement Design
+    kind: code
+    facts: pavement_design
+    role: PAVEMENT
+    text: ["The pavement shall be constructed with the compositions below, designed as per the codes stated."]
+    needs_table: true
+  - key: sb_structures
+    level: 2
+    title: Structures
+    kind: code
+    facts: prop_structures
+    role: STRUCTURES
+    text: ["The structures to be constructed, widened, reconstructed or retained are given below."]
+    needs_table: true
+  - {key: sc, level: 1, title: "SCHEDULE C: PROJECT FACILITIES", kind: heading}
+  - key: sc_fac
+    level: 2
+    title: Project Facilities
+    kind: code
+    facts: facilities
+    role: ROAD_FURNITURE
+    text: ["The Contractor shall construct the project facilities listed below."]
+    needs_table: true
+  - {key: sd, level: 1, title: "SCHEDULE D: SPECIFICATIONS AND STANDARDS", kind: heading}
+  - key: sd_manual
+    level: 2
+    title: Specifications and Standards
+    kind: code
+    facts: standards_manual
+    role: HIGHWAY
+    text:
+      - "The Contractor shall comply with the {applicable_manual}, the Specifications for Road and Bridge Works of MoRTH (latest revision) and the IRC codes referred to therein."
+      - "For the stretches in mountainous terrain, {hill_roads_manual} shall also apply."
+  - {key: sd_table, level: 2, title: Project-specific Standards, kind: code, facts: standards_table, text: ["The deviations and project-specific standards are given below."], needs_table: true, fallback: ["There are no project-specific deviations from the manual."]}
+  - key: general
+    level: 2
+    title: Report Fulfils Project Objectives and Scope as per RFP
+    kind: code
+    facts: report_general
+    text: ["The fulfilment of the RFP requirements is shown in the checklist below."]
+  - {key: checklist, level: 3, title: RFP Checklist, kind: code, facts: checklist_5, text: []}

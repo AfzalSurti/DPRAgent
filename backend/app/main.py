@@ -2,6 +2,8 @@
 
     uvicorn app.main:app --host 0.0.0.0 --port 8000
 """
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -10,12 +12,15 @@ from .config import FRONTEND_DIST
 from .routers import admin, data, people, projects, reports
 from .seed import seed
 
-app = FastAPI(title="DPR Studio", version="1.0", docs_url="/api/docs", openapi_url="/api/openapi.json")
 
 
-@app.on_event("startup")
-def _startup():
-    seed()
+@asynccontextmanager
+async def lifespan(_app):
+    seed()   # tables, specs, first admin, staff (idempotent)
+    yield
+
+
+app = FastAPI(title="DPR Studio", version="1.1", docs_url="/api/docs", openapi_url="/api/openapi.json", lifespan=lifespan)
 
 
 for r in (people.router, projects.router, data.router, reports.router, admin.router):

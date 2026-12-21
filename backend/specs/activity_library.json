@@ -278,7 +278,7 @@
   "name": "Preparation and submission of MPR",
   "clerical": false,
   "role_code": "PC",
-  "report_type": null,
+  "report_type": "mpr",
   "due_offset_days": null,
   "inputs": [
    {
@@ -852,13 +852,18 @@
   "name": "Submission of Draft Alignment Options Report",
   "clerical": false,
   "role_code": "ALIGNMENT",
-  "report_type": null,
+  "report_type": "alignment",
   "due_offset_days": 60,
   "inputs": [
    {
-    "type": "file",
-    "key": "inputs",
-    "label": "Input files / data for this activity"
+    "type": "form",
+    "key": "ALIGNOPT",
+    "label": "Alignment options (for the Alignment Options Report)"
+   },
+   {
+    "type": "form",
+    "key": "TRAFFIC",
+    "label": "Traffic count stations (for the Alignment Options Report)"
    }
   ],
   "sort": 36
@@ -1071,13 +1076,23 @@
   "name": "Submission of Draft Feasibility Report (for Alignment recommend by DPR consultant)",
   "clerical": false,
   "role_code": "ALIGNMENT",
-  "report_type": null,
+  "report_type": "feasibility",
   "due_offset_days": 60,
   "inputs": [
    {
-    "type": "file",
-    "key": "inputs",
-    "label": "Input files / data for this activity"
+    "type": "form",
+    "key": "TRAFFIC",
+    "label": "Traffic count stations (for the Feasibility Report)"
+   },
+   {
+    "type": "form",
+    "key": "GROWTH",
+    "label": "Traffic growth rates (for the Feasibility Report)"
+   },
+   {
+    "type": "form",
+    "key": "COST",
+    "label": "Cost estimate (for the Feasibility Report)"
    }
   ],
   "sort": 47
@@ -1238,13 +1253,18 @@
   "name": "Submission of Draft LA -I Report",
   "clerical": false,
   "role_code": "LA",
-  "report_type": null,
+  "report_type": "la1",
   "due_offset_days": 105,
   "inputs": [
    {
-    "type": "file",
-    "key": "inputs",
-    "label": "Input files / data for this activity"
+    "type": "form",
+    "key": "PROW",
+    "label": "Proposed ROW (for the LA & Clearances - I Report)"
+   },
+   {
+    "type": "form",
+    "key": "LAVILLAGE",
+    "label": "Land acquisition tracker (for the LA & Clearances - I Report)"
    }
   ],
   "sort": 55
@@ -2098,13 +2118,33 @@
   "name": "Submission of Draft Detailed Project Report (on Approved Alignment)",
   "clerical": false,
   "role_code": "ALIGNMENT",
-  "report_type": null,
+  "report_type": "dpr",
   "due_offset_days": 180,
   "inputs": [
    {
-    "type": "file",
-    "key": "inputs",
-    "label": "Input files / data for this activity"
+    "type": "form",
+    "key": "TRAFFIC",
+    "label": "Traffic count stations (for the Detailed Project Report (Main Report))"
+   },
+   {
+    "type": "form",
+    "key": "GROWTH",
+    "label": "Traffic growth rates (for the Detailed Project Report (Main Report))"
+   },
+   {
+    "type": "form",
+    "key": "PAVDESIGN",
+    "label": "Pavement design (for the Detailed Project Report (Main Report))"
+   },
+   {
+    "type": "form",
+    "key": "COST",
+    "label": "Cost estimate (for the Detailed Project Report (Main Report))"
+   },
+   {
+    "type": "form",
+    "key": "TCS",
+    "label": "Typical cross-sections (for the Detailed Project Report (Main Report))"
    }
   ],
   "sort": 100
@@ -2193,13 +2233,23 @@
   "name": "Submission of Draft Civil work contract Agreement with technical schedule",
   "clerical": false,
   "role_code": "PC",
-  "report_type": null,
+  "report_type": "schedules",
   "due_offset_days": 180,
   "inputs": [
    {
-    "type": "file",
-    "key": "inputs",
-    "label": "Input files / data for this activity"
+    "type": "form",
+    "key": "PROW",
+    "label": "Proposed ROW (for the Technical Schedules (A to D))"
+   },
+   {
+    "type": "form",
+    "key": "TCS",
+    "label": "Typical cross-sections (for the Technical Schedules (A to D))"
+   },
+   {
+    "type": "form",
+    "key": "PAVDESIGN",
+    "label": "Pavement design (for the Technical Schedules (A to D))"
    }
   ],
   "sort": 105
@@ -2440,13 +2490,13 @@
   "name": "Submission of LA -II Report",
   "clerical": false,
   "role_code": "LA",
-  "report_type": null,
+  "report_type": "la2",
   "due_offset_days": 180,
   "inputs": [
    {
-    "type": "file",
-    "key": "inputs",
-    "label": "Input files / data for this activity"
+    "type": "form",
+    "key": "LAVILLAGE",
+    "label": "Land acquisition tracker (for the LA & Clearances - II Report)"
    }
   ],
   "sort": 118
@@ -3200,13 +3250,13 @@
   "name": "Submission of Land Award Report",
   "clerical": false,
   "role_code": "LA",
-  "report_type": null,
+  "report_type": "award",
   "due_offset_days": 240,
   "inputs": [
    {
-    "type": "file",
-    "key": "inputs",
-    "label": "Input files / data for this activity"
+    "type": "form",
+    "key": "LAVILLAGE",
+    "label": "Land acquisition tracker (for the Land Award Report (LA-III))"
    }
   ],
   "sort": 158
@@ -3276,13 +3326,13 @@
   "name": "Submission of Land possession Report",
   "clerical": false,
   "role_code": "LA",
-  "report_type": null,
+  "report_type": "possession",
   "due_offset_days": 300,
   "inputs": [
    {
-    "type": "file",
-    "key": "inputs",
-    "label": "Input files / data for this activity"
+    "type": "form",
+    "key": "LAVILLAGE",
+    "label": "Land acquisition tracker (for the Land Possession Report (LA-IV))"
    }
   ],
   "sort": 162

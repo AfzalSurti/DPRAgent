@@ -43,6 +43,15 @@ def seed():
             if a["code"] not in existing:
                 db.add(row)
         db.flush()
+        # projects created before a report agent existed: link their report activities to it, and replace a
+        # generic "input files" request with the library's inputs (never overwrites what a person set)
+        from .models import ProjectActivity
+        lib_by = {a["code"]: a for a in lib if a.get("report_type")}
+        for pa in db.query(ProjectActivity).filter(ProjectActivity.report_type.is_(None), ProjectActivity.code.in_(list(lib_by))):
+            pa.report_type = lib_by[pa.code]["report_type"]
+            if all(i.get("key") == "inputs" for i in (pa.inputs or [])):
+                pa.inputs = lib_by[pa.code]["inputs"]
+        db.flush()
 
         # first admin
         if db.query(User).count() == 0:

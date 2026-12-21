@@ -1,0 +1,77 @@
+# Monthly Progress Report (Stage 0, RFP 11.3): built from the activity tracker. Before the 16th of a month it
+# covers the previous month; from the 16th, the current month.
+version: "2026-12-21.1"
+report: mpr
+title: Monthly Progress Report
+sections:
+  - {key: ch1, level: 1, title: "MONTHLY PROGRESS REPORT", kind: heading}
+  - key: general
+    level: 2
+    title: General
+    kind: code
+    facts: mpr_summary
+    role: PC
+    text:
+      - "This report gives the progress of the consultancy services for {name_of_work} for the month of {period} ({period_from} to {period_to})."
+      - "The date of commencement of the services is {date_of_commencement}; {days_elapsed_at_period_end} days had elapsed at the end of the period ({time_elapsed_pct} per cent of the contract period)."
+  - key: overall
+    level: 2
+    title: Overall Progress
+    kind: ai
+    facts: mpr_summary
+    role: PC
+    prompt: >-
+      Summarise the overall progress from the facts: activities in scope and completed, the progress per cent against the
+      time elapsed per cent, activities completed this month, overdue activities and activities due next month. One or two paragraphs.
+  - key: stages
+    level: 2
+    title: Stage-wise Progress
+    kind: code
+    facts: mpr_stages
+    role: PC
+    text: ["The stage-wise status of the activities is given below."]
+    needs_table: true
+  - key: done
+    level: 2
+    title: Work Done During the Month
+    kind: code
+    facts: mpr_done
+    role: PC
+    text: ["The activities completed during the month are listed below."]
+    needs_table: true
+    fallback: ["No activity was completed during the month."]
+  - key: reports
+    level: 2
+    title: Reports Submitted
+    kind: code
+    facts: mpr_reports
+    role: PC
+    text: ["The reports submitted to the client so far are listed below."]
+    needs_table: true
+    fallback: ["No report has been submitted so far."]
+  - key: overdue
+    level: 2
+    title: Activities Behind Schedule
+    kind: code
+    facts: mpr_overdue
+    role: PC
+    text: ["The activities that were due by the end of the period and are not yet complete are listed below, with the person or agency they are pending with."]
+    needs_table: true
+    fallback: ["No activity is behind schedule."]
+  - key: upcoming
+    level: 2
+    title: Programme for the Next Month
+    kind: code
+    facts: mpr_upcoming
+    role: PC
+    text: ["The activities planned for the next month are listed below."]
+    needs_table: true
+    fallback: ["No activity falls due in the next month."]
+  - key: team
+    level: 2
+    title: Deployment of Key Personnel
+    kind: code
+    facts: mpr_team
+    role: PC
+    text: ["The key personnel deployed on the project are given below."]
+    needs_table: true

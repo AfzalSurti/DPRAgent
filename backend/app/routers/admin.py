@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from .. import config
 from ..agent.llm import current_model, month_spend
+from ..agent.reports_registry import report_title
 from ..audit import audit
 from ..db import get_db
 from ..deps import get_or_404
@@ -63,7 +64,7 @@ def dashboard(user: User = Depends(current_user), db: Session = Depends(get_db))
     reports = db.query(Report).filter(Report.status.in_(("in_review", "dgm_review", "generating"))).all()
     return {"inbox_open": len(open_items), "inbox_overdue": sum(1 for i in open_items if i.due_date and i.due_date < today),
             "projects": per_project, "reports_in_review": [{"id": r.id, "project_id": r.project_id, "type": r.report_type,
-                                                              "revision": r.revision, "status": r.status} for r in reports],
+                                                              "title": report_title(r.report_type), "revision": r.revision, "status": r.status} for r in reports],
             "month_spend_usd": round(month_spend(db), 4) if user.access in ("admin", "dgm") else None}
 
 
@@ -76,7 +77,7 @@ def review_queue(user: User = Depends(current_user), db: Session = Depends(get_d
         p = db.get(Project, r.project_id)
         pending = db.query(SectionDraft).filter(SectionDraft.report_id == r.id, SectionDraft.status != "approved").count()
         out.append({"id": r.id, "project_id": p.id, "project": p.short_name or p.name[:70], "type": r.report_type,
-                    "revision": r.revision, "status": r.status, "pending_sections": pending})
+                    "title": report_title(r.report_type), "revision": r.revision, "status": r.status, "pending_sections": pending})
     return out
 
 

@@ -232,3 +232,18 @@ table.t tr.na td.name { text-decoration: line-through; text-decoration-color: va
   .strip-axis { margin-left: 100px; margin-right: 60px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---------- the stage ladder (Reports tab): the project as a road of km stones, one per stage ---------- */
+.ladder { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; background: var(--surface);
+  border: 1px solid var(--rule); border-radius: var(--r2); overflow: hidden; position: relative; }
+.ladder::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--asphalt); }
+.rung { padding: 16px 12px 12px; border-right: 1px dashed var(--rule); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.rung:last-child { border-right: 0; }
+.rung-head { display: flex; align-items: center; gap: 8px; font-family: var(--cond); font-weight: 700; font-size: 14px; color: var(--ink-2); margin-bottom: 2px; }
+.rung-head .stone { width: 16px; height: 22px; border-radius: 8px 8px 2px 2px; border: 1.5px solid var(--asphalt); }
+.rung-report { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; width: 100%;
+  background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r); padding: 7px 9px; }
+.rung-report b { font-family: var(--cond); font-size: 15px; color: var(--ink); }
+.rung-report.has { background: var(--surface); box-shadow: inset 3px 0 0 var(--blue); }
+.rung-report:hover { border-color: var(--blue); }
+.rung-report:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
