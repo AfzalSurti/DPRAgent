@@ -247,3 +247,13 @@ table.t tr.na td.name { text-decoration: line-through; text-decoration-color: va
 .rung-report.has { background: var(--surface); box-shadow: inset 3px 0 0 var(--blue); }
 .rung-report:hover { border-color: var(--blue); }
 .rung-report:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+
+/* ---------- fixes from the screen review (Dec 2026) ---------- */
+.formlist button { display: flex; width: 100%; gap: 8px; }
+.toc button { white-space: normal; }
+.toc button > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.grid input:not(.num):not([type=date]) { min-width: 160px; }
+.sheet p { hyphens: auto; -webkit-hyphens: auto; text-align: left; }
+@media (min-width: 1200px) { .ladder { grid-template-columns: repeat(9, minmax(0, 1fr)); } .rung { padding: 16px 8px 12px; } .rung-report { padding: 7px 8px; } }
+.rung-report { min-width: 0; }
+.rung-report b, .rung-report .small { white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
