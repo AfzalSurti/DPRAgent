@@ -107,7 +107,7 @@ def get_settings(user: User = Depends(require("dgm")), db: Session = Depends(get
             "api_key_configured": bool(config.OPENROUTER_API_KEY), "month_spend_usd": round(month_spend(db), 4),
             "by_month": by_month, "by_project": by_project, "by_purpose": by_purpose,
             "recent_failures": [{"at": f.created_at.isoformat() if f.created_at else None, "purpose": f.purpose, "error": f.error[:300]} for f in fails],
-            "suggested_models": ["openai/gpt-5-mini", "openai/gpt-4o-mini", "openai/gpt-4.1-mini", "openai/gpt-5.4-mini"],
+            "suggested_models": ["openai/gpt-4o-mini", "openai/gpt-5-mini", "openai/gpt-4.1-mini", "openai/gpt-5.4-mini"],
             "bot_hour": config.BOT_HOUR}
 
 

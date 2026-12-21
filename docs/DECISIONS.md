@@ -19,3 +19,5 @@
 **Commits carry no AI co-author lines.** This is the repo owner's rule.
 
 **Stage timings come from the RFP when it states them**, otherwise from `specs/stages.yaml` (which matches the sample RFP's Enclosure III).
+
+**December 2026: default model changed to `openai/gpt-4o-mini`.** The owner chose it for cost. Tested on the demo: Feasibility and LA-I (22 model sections) in under 80 seconds for $0.004, about a seventh of gpt-5-mini's cost. One section failed the validator by adding up a total that was not in the facts; the validator caught it, as designed. The writing is a little looser than gpt-5-mini's. If reviewers send back many sections, switch back to `openai/gpt-5-mini` on the Model & cost page; no code change is needed.

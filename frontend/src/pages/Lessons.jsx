@@ -22,7 +22,7 @@ export default function Lessons() {
         <div className="stack">
           {proposed.length > 0 && <h3 style={{ margin: 0 }}>Waiting for a decision ({proposed.length})</h3>}
           {(list || []).length === 0 && <div className="empty">No lessons yet. They appear after the first send-back.</div>}
-          {(list || []).map((l) => <Lesson key={l.id} l={l} pm={pm} set={set} />)}
+          {(list || []).map((l) => <Lesson key={l.id} l={l} pm={pm} set={set} types={types} />)}
         </div>
         <div className="stack">
           {pm && (
@@ -53,7 +53,7 @@ export default function Lessons() {
   )
 }
 
-function Lesson({ l, pm, set }) {
+function Lesson({ l, pm, set, types }) {
   const [text, setText] = useState(l.text)
   return (
     <div className="panel">
