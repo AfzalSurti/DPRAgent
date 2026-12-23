@@ -77,7 +77,7 @@ function StartPanel({ desk, pid, onStart }) {
   const c = desk.checks
   const r = desk.report
   return (
-    <div className={`banner ${c.ok ? 'ok' : 'stone'}`} style={{ marginBottom: 0 }}>
+    <div className={`banner ${c.ok ? 'ok' : 'remain'}`} style={{ marginBottom: 0 }}>
       <div className="row">
         <span>
           {c.ok ? 'Everything this report reads is in. ' : `${c.missing} item(s) still remaining${c.warnings ? `, ${c.warnings} to check` : ''}. `}
@@ -284,13 +284,13 @@ function Tables({ desk, pid }) {
                 <td><b>{f.title}</b>{f.direct.length > 0 ? <div className="small muted">Can be filled from: {f.direct.join(', ')}</div> : <div className="small muted">Typed in (manual input)</div>}</td>
                 <td className="num">{f.from_documents || ''}</td>
                 <td className="num">{f.typed || ''}</td>
-                <td><span className={`pill ${f.status === 'filled' ? 'done' : f.status === 'none' ? 'na' : 'stone'}`}>{f.status === 'filled' ? `${f.rows} row${f.rows === 1 ? '' : 's'}` : f.status === 'none' ? 'None at site' : 'Remaining'}</span></td>
+                <td><span className={`pill ${f.status === 'filled' ? 'done' : f.status === 'none' ? 'na' : 'remain'}`}>{f.status === 'filled' ? `${f.rows} row${f.rows === 1 ? '' : 's'}` : f.status === 'none' ? 'None at site' : 'Remaining'}</span></td>
                 <td><Link className="small" to={`/projects/${pid}/data?form=${f.key}`}>Open</Link></td>
               </tr>
             ))}
             <tr>
               <td><b>Site photos</b><div className="small muted">Typed in (manual input)</div></td><td /><td className="num">{desk.photos || ''}</td>
-              <td><span className={`pill ${desk.photos ? 'done' : 'stone'}`}>{desk.photos ? `${desk.photos} photo${desk.photos === 1 ? '' : 's'}` : 'Remaining'}</span></td>
+              <td><span className={`pill ${desk.photos ? 'done' : 'remain'}`}>{desk.photos ? `${desk.photos} photo${desk.photos === 1 ? '' : 's'}` : 'Remaining'}</span></td>
               <td><Link className="small" to={`/projects/${pid}/data?form=PHOTOS`}>Open</Link></td>
             </tr>
           </tbody>

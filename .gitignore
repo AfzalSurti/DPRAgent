@@ -23,3 +23,6 @@ __pycache__/
 
 # reference manuals (IRC codes etc.) kept next to the repo: copyrighted, never commit
 /*.pdf
+
+# real project documents kept next to the repo: never commit
+/Shyam/

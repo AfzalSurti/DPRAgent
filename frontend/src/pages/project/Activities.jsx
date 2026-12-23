@@ -51,7 +51,7 @@ export default function Activities({ p }) {
                     <Fragment key={a.id}>
                       <tr className={a.status === 'na' ? 'na' : ''}>
                         <td className="num">{a.code}</td>
-                        <td className="name">{a.name} {a.scope === 'added' && <Pill s="added">RFP</Pill>} {a.scope === 'excess' && <Pill s="excess" />} {a.report_type && <Pill s="stone">report</Pill>}</td>
+                        <td className="name">{a.name} {a.scope === 'added' && <Pill s="added">RFP</Pill>} {a.scope === 'excess' && <Pill s="excess" />} {a.report_type && <Pill s="remain">report</Pill>}</td>
                         <td className="small">{can(me, 'pm') ? (
                           <select value={a.role_code || ''} onChange={(e) => patch(a, { role_code: e.target.value })} style={{ width: 'auto', maxWidth: 160 }}>
                             <option value="">-</option>{(roles || []).map((r) => <option key={r.code} value={r.code}>{r.name}</option>)}

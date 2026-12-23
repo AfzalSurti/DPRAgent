@@ -43,7 +43,7 @@ export default function Checks({ p }) {
       <Err e={err || e2} />
       {c && (
         <>
-          <div className={`banner ${c.ok ? 'ok' : 'stone'}`}>
+          <div className={`banner ${c.ok ? 'ok' : 'remain'}`}>
             <div className="row">
               <span>{c.ok ? 'Everything this report reads is in.' : `${c.missing} item(s) still remaining${c.warnings ? `, ${c.warnings} to check` : ''}. You can start now: sections without data are left for you to write.`}</span>
               <span className="spacer" />

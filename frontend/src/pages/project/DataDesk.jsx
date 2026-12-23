@@ -116,7 +116,7 @@ function FormTable({ p, spec, onSaved }) {
         <button className="primary" disabled={busy || !dirty} onClick={save}>{dirty ? 'Save table' : 'Saved'}</button>
       </div>
       <JobWatcher jobId={job} title="Agent drafting the area context" onDone={load} />
-      {spec.needs_confirmation && <div className="banner stone">Rows drafted by the agent are not used in any report until a person ticks Confirmed. Check every fact against a source first.</div>}
+      {spec.needs_confirmation && <div className="banner remain">Rows drafted by the agent are not used in any report until a person ticks Confirmed. Check every fact against a source first.</div>}
       {msg && <div className="banner ok">{msg}</div>}
       <Err e={err} />
       {none ? (

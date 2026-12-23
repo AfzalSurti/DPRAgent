@@ -283,3 +283,6 @@ label.check input { width: auto; margin: 0; }
 .dot.missing { background: var(--stone); box-shadow: 0 0 0 1px #D9A300; }
 .dot.optional { background: var(--rule); }
 .dot.inline { display: inline-block; margin: 0 4px 0 10px; }
+/* "remaining" status: its own class, because .stone is the km-stone icon (fixed 22 x 30 px) */
+.banner.remain { background: var(--stone-soft); border-color: #F0D98A; color: #5E4800; }
+.pill.remain { background: var(--stone-soft); color: #8A6A00; }
