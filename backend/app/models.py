@@ -147,6 +147,28 @@ class RfpDocument(Base):
     uploaded_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
 
 
+class SourceDocument(Base):
+    """A document uploaded as a direct input to a report (RFP, work order, IRC manual, KMZ, team list, ...).
+
+    The agent copies what is written in it into the data tables (specs/source_documents.yaml says which).
+    `result` records what was filled, including the ids of the rows it created, so reading the document
+    again replaces its own rows and never touches rows a person typed.
+    """
+    __tablename__ = "source_documents"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id"), index=True)
+    report_type: Mapped[str] = mapped_column(String(40), index=True)
+    doc_key: Mapped[str] = mapped_column(String(80))
+    filename: Mapped[str] = mapped_column(String(300))
+    path: Mapped[str] = mapped_column(Text)
+    pages: Mapped[int] = mapped_column(Integer, default=0)
+    status: Mapped[str] = mapped_column(String(20), default="queued")   # queued / running / done / failed
+    result: Mapped[dict] = mapped_column(JSON, default=dict)
+    error: Mapped[str] = mapped_column(Text, default="")
+    uploaded_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    uploaded_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+
+
 SCOPE_STATUSES = ["in_scope", "added", "not_in_scope"]
 
 

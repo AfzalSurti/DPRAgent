@@ -25,16 +25,17 @@ export default function Checks({ p }) {
   return (
     <div className="stack">
       <div className="row">
-        <div><h2 style={{ margin: 0 }}>Checks before the agent writes</h2><div className="small muted">Code checks the data, not the model. Errors block the report; warnings are for you to judge.</div></div>
+        <div><h2 style={{ margin: 0 }}>What is still remaining</h2><div className="small muted">Code checks the data, not the model. Nothing here stops the report: start it any time, and fill the rest later.</div></div>
         <span className="spacer" />
         <select value={type} onChange={(e) => setType(e.target.value)} style={{ width: 'auto' }} aria-label="Report to check">
-          {types.map((t) => <option key={t.key} value={t.key}>Stage {t.stage}: {t.title}</option>)}
+          {types.filter((t) => !t.retired || t.key === type).map((t) => <option key={t.key} value={t.key}>Stage {t.stage}: {t.title}</option>)}
         </select>
         <button onClick={() => { reload(); reloadStrip() }}>Run checks again</button>
+        <Link className="btn" to={`/reports/${info?.part_of || type}?project=${p.id}`}>Documents for this report</Link>
       </div>
       {info && (info.requires.length > 0 || info.recommends.length > 0) && (
         <div className="small muted">
-          {info.requires.length > 0 && <>The {info.title} needs: {info.requires.map(formName).join(', ')}{info.recce ? ', and the 12 reconnaissance forms' : ''}. </>}
+          {info.requires.length > 0 && <>The {info.title} reads: {info.requires.map(formName).join(', ')}{info.recce ? ', and the 12 reconnaissance forms' : ''}. </>}
           {info.recommends.length > 0 && <>It also uses, if filled: {info.recommends.map(formName).join(', ')}.</>}
         </div>
       )}
@@ -42,11 +43,11 @@ export default function Checks({ p }) {
       <Err e={err || e2} />
       {c && (
         <>
-          <div className={`banner ${c.ok ? 'ok' : 'err'}`}>
+          <div className={`banner ${c.ok ? 'ok' : 'stone'}`}>
             <div className="row">
-              <span>{c.ok ? `Ready. No errors${c.warnings ? `, ${c.warnings} warning(s) to look at` : ''}.` : `${c.errors} error(s) to fix before the agent can write this report${c.warnings ? `, and ${c.warnings} warning(s)` : ''}.`}</span>
+              <span>{c.ok ? 'Everything this report reads is in.' : `${c.missing} item(s) still remaining${c.warnings ? `, ${c.warnings} to check` : ''}. You can start now: sections without data are left for you to write.`}</span>
               <span className="spacer" />
-              {c.ok && <button className="go" onClick={start}>Start the {info?.short || type}</button>}
+              <button className="go" onClick={start}>Start the {info?.short || type}</button>
             </div>
           </div>
           {Object.entries(groups).map(([form, list]) => (
@@ -54,7 +55,7 @@ export default function Checks({ p }) {
               <div className="row"><h3 style={{ margin: 0 }}>{formName(form)}</h3><span className="spacer" />
                 {form === 'PROJECT' ? <Link className="small" to={`/projects/${p.id}`}>Open the project details</Link>
                   : forms?.[form] && <Link className="small" to={`/projects/${p.id}/data?form=${form}`}>Open in the Data desk</Link>}</div>
-              {list.map((i, k) => <div className="issue" key={k}><span className={`dot ${i.level === 'error' ? 'error' : 'warn'}`} /><span>{i.message}</span></div>)}
+              {list.map((i, k) => <div className="issue" key={k}><span className={`dot ${i.level}`} /><span>{i.message}</span></div>)}
             </div>
           ))}
         </>

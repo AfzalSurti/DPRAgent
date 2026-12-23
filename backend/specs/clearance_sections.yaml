@@ -1,0 +1,168 @@
+# Clearance Report (Stage 3, activity 3.33). The clearances chapter of the former LA & Clearances - I report,
+# as its own report. Everything about the project comes from the Clearances and Trees forms.
+version: "2026-12-23.1"
+report: clearance
+title: Clearance Report
+sections:
+- key: ch1
+  level: 1
+  title: 'CHAPTER 1: INTRODUCTION'
+  kind: heading
+- key: background
+  level: 2
+  title: Project Background
+  kind: ai
+  facts: background
+  role: CLEARANCE
+  prompt: Introduce the project (client, name of work, road number, start and end, length, state and districts, proposed configuration)
+    and state that this report covers the statutory clearances required for the project. One paragraph.
+- key: ch2
+  level: 1
+  title: 'CHAPTER 2: CLEARANCES'
+  kind: heading
+- key: clear_summary
+  level: 2
+  title: Clearances Required
+  kind: code
+  facts: clearances
+  role: CLEARANCE
+  text:
+  - The clearances examined for the project and their status are given below.
+  needs_table: true
+  fallback:
+  - The requirement of each clearance is being examined and will be reported with the proposals.
+- key: env
+  level: 2
+  title: Environment Clearance
+  kind: code
+  facts: clearance_env
+  role: ENVIRONMENT
+  text:
+  - Under the EIA Notification, 2006 as amended, prior environmental clearance is required for new national highways and for
+    expansion of national highways longer than 100 km involving additional right of way or land acquisition greater than 40
+    m on existing alignments and 60 m on realignments or bypasses.
+- key: env_status
+  level: 3
+  title: Requirement for the Project
+  kind: ai
+  facts: clearance_env
+  role: ENVIRONMENT
+  prompt: State whether environment clearance is required for this project and why (from extent_or_reason), the authority,
+    and the status and dates. One paragraph.
+  empty_text: The applicability of environment clearance to the project is being examined and will be confirmed in the LA
+    & Clearances - II Report.
+- key: forest
+  level: 2
+  title: Forest Clearance
+  kind: code
+  facts: clearance_forest
+  role: CLEARANCE
+  text:
+  - Use of forest land for the road requires prior approval of the Central Government for diversion of forest land for non-forest
+    purposes under the Van (Sanrakshan Evam Samvardhan) Adhiniyam, 1980 (formerly the Forest (Conservation) Act, 1980). The
+    proposal is submitted through the State Forest Department on the PARIVESH portal, with compensatory afforestation, net
+    present value and a certificate under the Forest Rights Act, 2006.
+- key: forest_status
+  level: 3
+  title: Requirement for the Project
+  kind: ai
+  facts: clearance_forest
+  role: CLEARANCE
+  prompt: State whether forest clearance is required, the extent and area of forest land, the authority, and the status and
+    dates. One paragraph.
+  empty_text: The extent of forest land within the proposed ROW will be confirmed by joint inspection with the Forest Department.
+- key: trees
+  level: 3
+  title: Trees to be Felled
+  kind: code
+  facts: trees
+  role: CLEARANCE
+  text:
+  - '{trees_to_fell} trees are to be felled, valued at Rs {tree_value_lakh} lakh as per the District Forest Office.'
+  needs_table: true
+  fallback:
+  - The enumeration and valuation of trees to be felled will be carried out jointly with the District Forest Office.
+- key: wildlife
+  level: 2
+  title: Wildlife Clearance
+  kind: code
+  facts: clearance_wildlife
+  role: CLEARANCE
+  text:
+  - Under the Wildlife (Protection) Act, 1972, a project inside a protected area or within its eco-sensitive zone requires
+    the recommendation of the Standing Committee of the National Board for Wildlife.
+- key: wildlife_status
+  level: 3
+  title: Requirement for the Project
+  kind: ai
+  facts: clearance_wildlife
+  role: CLEARANCE
+  prompt: State whether wildlife clearance is required and why, the authority, and the status and dates. One paragraph.
+  empty_text: No protected area has been identified near the project road so far; this will be confirmed with the Forest Department.
+- key: railway
+  level: 2
+  title: Railway Clearance
+  kind: code
+  facts: clearance_railway
+  role: STRUCTURES
+  text:
+  - Where the project road crosses a railway line, the general arrangement drawing of the road over bridge or road under bridge
+    is approved by the zonal railway before construction.
+- key: railway_status
+  level: 3
+  title: Requirement for the Project
+  kind: ai
+  facts: clearance_railway
+  role: STRUCTURES
+  prompt: State whether railway clearance is required (the crossings), the authority, and the status and dates. One paragraph.
+  empty_text: The project road does not cross a railway line as per the present alignment.
+- key: crz
+  level: 2
+  title: Coastal Regulation Zone Clearance
+  kind: ai
+  facts: clearance_crz
+  role: ENVIRONMENT
+  prompt: State whether CRZ clearance under the CRZ Notification, 2019 is required and why, the authority and the status.
+    One paragraph.
+  empty_text: The project road does not pass through a coastal regulation zone. Hence CRZ clearance is not applicable.
+- key: irrigation
+  level: 2
+  title: Irrigation Clearance
+  kind: ai
+  facts: clearance_irrigation
+  role: STRUCTURES
+  prompt: State whether approval of the irrigation authority is required for canal crossings, the authority and the status.
+    One paragraph.
+  empty_text: No irrigation canal crossing requiring approval has been identified so far.
+- key: other
+  level: 2
+  title: Other Clearances
+  kind: ai
+  facts: clearance_oth
+  role: CLEARANCE
+  prompt: Describe any other clearance (authority, reason, status). One paragraph.
+  empty_text: No other clearance has been identified for the project at this stage.
+- key: ch3
+  level: 1
+  title: 'CHAPTER 3: CONCLUSIONS'
+  kind: heading
+- key: conclusion
+  level: 2
+  title: Conclusions and Next Steps
+  kind: ai
+  facts: clearances
+  role: CLEARANCE
+  prompt: Conclude with the clearances required, their present status, and the next steps for each. One paragraph.
+- key: general
+  level: 2
+  title: Report Fulfils Project Objectives and Scope as per RFP
+  kind: code
+  facts: report_general
+  text:
+  - The fulfilment of the RFP requirements is shown in the checklist below.
+- key: checklist
+  level: 3
+  title: RFP Checklist
+  kind: code
+  facts: checklist_3
+  text: []

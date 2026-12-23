@@ -2,7 +2,7 @@
 # forms; the person preparing the agreement checks them against the master agreement of the client.
 version: "2026-12-21.1"
 report: schedules
-title: Technical Schedules (A to D)
+title: Contract Documents (Agreement & Technical Schedules A to D)
 sections:
   - {key: intro_h, level: 1, title: "INTRODUCTION", kind: heading}
   - key: intro

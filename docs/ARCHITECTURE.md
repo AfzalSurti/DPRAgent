@@ -30,6 +30,7 @@ backend/
       projects.py    projects, RFP upload, scope, activities, activity files, excess register, /my/activities
       data.py        data desk tables, none-at-site, checks, strip, photos, Excel workbook import/export
       reports.py     reports, sections, review decisions, DGM gate, submission, client comments, lessons, jobs
+      sources.py     the report desk: documents per report, upload / read again / remove, document types per project
       admin.py       inbox, dashboard, review queue, model and cost settings, audit log, health
     agent/
       forms.py       definition of every data form (SITEVISIT, T01..T12, TEAM, PROGRAMME, AREA, ...)
@@ -42,16 +43,17 @@ backend/
       validator.py   number check + banned old-project words
       builder.py     assembles the .docx from the company template
       rfp.py         reads the RFP PDF and proposes the scope
+      sources.py     direct inputs: reads an uploaded document (PDF, Word, Excel, KMZ) into the data tables
       area.py        drafts area context (unconfirmed) and proposes lessons from send-backs
       bots.py        the role bots
-  specs/             THE PROCESS: stages.yaml, roles.yaml, activity_library.json (163), reports.yaml (the 11 reports), <report>_sections.yaml, capacity.yaml, rfp_checklists.json
+  specs/             THE PROCESS: stages.yaml, roles.yaml, activity_library.json (163), reports.yaml (the 8 reports on the menu, plus QAP and retired ones), source_documents.yaml (direct inputs per report), <report>_sections.yaml, capacity.yaml, rfp_checklists.json
   private_assets/    NOT IN GIT: people.json, inception_base.docx, inception_fixed.json, qap_base.docx, qap_fixed.json
   tests/test_flow.py the whole flow end to end with a fake model
 frontend/src/
   App.jsx            login gate, left rail, routes, access levels (can(me, 'pm'))
   api.js             fetch wrapper, date and chainage formatting, status labels
   components/ui.jsx  Pill, useLoad, JobWatcher, ChainageStrip, GridEditor (paste from Excel)
-  pages/             Home (My work), Projects, Project (+ project/ tabs), ReviewQueue, Roles, Lessons, Users, Admin, Account
+  pages/             Home (My work), Projects, ReportsHub + ReportDesk (the 8 reports), Project (+ project/ tabs), ReviewQueue, Roles, Lessons, Users, Admin, Account
   styles.css         the whole design system (asphalt rail, km-stone yellow accent, condition colours)
 tools/               one-off scripts: build_library.py (163 activities), extract_inception_template.py (+ --base-only), build_checklists.py
 deploy/              nginx site file and deploy.sh
@@ -67,7 +69,7 @@ deploy/              nginx site file and deploy.sh
 |---|---|---|
 | People | users, roles, role_holders, project_role_overrides | role_holders has since/until dates, which gives the handover history |
 | Process | stages, library_activities | loaded from specs/ at every start (upsert) |
-| Project | projects, rfp_documents, scope_items, project_activities, activity_files, excess_items | `projects.extra` holds what the RFP said about stages |
+| Project | projects, rfp_documents, source_documents, scope_items, project_activities, activity_files, excess_items | `projects.extra` holds what the RFP said about stages, and the project's own document types |
 | Data | data_rows, form_confirmations, photos | **one generic table for every form**: `form` + `values` JSON + `ch_from`/`ch_to` in km |
 | Reports | reports, section_drafts, reviews, lessons | `section_drafts.tables` holds the blocks (tables, list items, headings, photos) |
 | Machinery | jobs, llm_calls, inbox_items, settings, audit_log | llm_calls has the cost of every model call |

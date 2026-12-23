@@ -6,16 +6,19 @@ words, and the validator rejects any number that is not in the facts.**
 
 | Stage | Report (key) | RFP clause | Needs (checks error if empty) | Section spec |
 |---|---|---|---|---|
-| 0 | Monthly Progress Report (`mpr`) | 11.3 | nothing: built from the activity tracker | `specs/mpr_sections.yaml` |
-| 1 | Inception Report (`inception`), QAP (`qap`) | 10.2 | the 12 recce forms, site visit, team | `inception_sections.yaml` |
-| 2 | Alignment Options Report (`alignment`) | 10.3 | Alignment options, Traffic counts | `alignment_sections.yaml` |
+| 1 | Inception Report incl. QAP (`inception`, `qap`) | 10.2 | the 12 recce forms, site visit, team | `inception_sections.yaml` |
+| 2 | Alignment Option Report (`alignment`) | 10.3 | Alignment options, Traffic counts | `alignment_sections.yaml` |
 | 2 | Feasibility Report (`feasibility`) | 10.4 | Traffic counts, Growth rates, Cost (FS rows) | `feasibility_sections.yaml` |
-| 3 | LA & Clearances - I (`la1`) | 10.6 to 10.8 | Proposed ROW, LA tracker | `la1_sections.yaml` |
+| 3 | Land Acquisition (LA) Report (`la1`) | 10.6 | Proposed ROW, LA tracker | `la1_sections.yaml` |
+| 3 | Utility Report (`utility`) | 10.7 | Utility shifting | `utility_sections.yaml` |
+| 3 | Clearance Report (`clearance`) | 10.8 | Clearances, Trees | `clearance_sections.yaml` |
 | 4 | DPR Main Report (`dpr`) | 10.9 | Traffic, Growth, Pavement design, Cost (DPR rows), TCS | `dpr_sections.yaml` |
-| 5 | Technical Schedules A to D (`schedules`) | 10.11 | Proposed ROW, TCS, Pavement design | `schedules_sections.yaml` |
-| 6 | LA & Clearances - II (`la2`) | 10.12 | LA tracker | `la2_sections.yaml` |
-| 7 | Land Award Report, LA-III (`award`) | 10.13 | LA tracker with at least one award date | `award_sections.yaml` |
-| 8 | Land Possession Report, LA-IV (`possession`) | 10.14 | LA tracker with at least one possession date | `possession_sections.yaml` |
+| 5 | Contract Documents: Agreement & Technical Schedules A to D (`schedules`) | 10.11 | Proposed ROW, TCS, Pavement design | `schedules_sections.yaml` |
+
+These are the 8 reports on the Reports page, in that order. Retired from the menu (old reports still open, the
+specs are kept): LA & Clearances - II (`la2`), Land Award LA-III (`award`), Land Possession LA-IV (`possession`)
+and the Monthly Progress Report (`mpr`). "Reads" means the tables the report uses; none of them blocks it.
+The documents each report reads, and the tables they fill, are in `specs/source_documents.yaml`.
 
 The list itself is `backend/specs/reports.yaml`: title, stage, the activity codes a submission closes,
 required and recommended forms, and the Word template. The API (`/api/report-types`), the Reports tab,

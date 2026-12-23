@@ -6,7 +6,6 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
-from ..agent.checks import run_checks
 from ..agent.reports_registry import public_list, report_info, report_title, report_types, submission_code
 from ..audit import audit
 from ..db import get_db
@@ -70,10 +69,7 @@ def new_report(pid: int, body: NewReport, user: User = Depends(current_user), db
     p = get_or_404(db, Project, pid, "project")
     if body.report_type not in report_types():
         raise HTTPException(400, f"Unknown report type '{body.report_type}'")
-    chk = run_checks(db, p, body.report_type)
-    if not chk["ok"]:
-        raise HTTPException(400, f"The checks gate for the {report_title(body.report_type)} has {chk['errors']} error(s). "
-                                 "Fix them on the Checks tab first.")
+    # nothing blocks a report: sections whose data is still remaining are left for a person (see checks.py)
     prev = db.query(Report).filter_by(project_id=pid, report_type=body.report_type).count()
     r = Report(project_id=pid, report_type=body.report_type, revision=f"R{prev}", status="generating", created_by=user.id)
     db.add(r)

@@ -40,5 +40,21 @@ def template_path(report_type: str):
 
 def public_list():
     return [{"key": k, "title": v["title"], "short": v.get("short", v["title"]), "stage": v.get("stage"),
-             "requires": v.get("requires", []), "recommends": v.get("recommends", []), "recce": bool(v.get("recce"))}
+             "requires": v.get("requires", []), "recommends": v.get("recommends", []), "recce": bool(v.get("recce")),
+             "menu": v.get("menu"), "part_of": v.get("part_of"), "retired": bool(v.get("retired"))}
             for k, v in registry().items()]
+
+
+def report_forms(report_type: str) -> list[str]:
+    """Every data form a report reads: the 12 recce forms (if it uses them), then requires and recommends."""
+    from .forms import RECCE_FORMS
+    info = report_info(report_type)
+    out = list(RECCE_FORMS) if info.get("recce") else []
+    for f in info.get("requires", []) + info.get("recommends", []):
+        if f not in out:
+            out.append(f)
+    for part in [k for k, v in registry().items() if v.get("part_of") == report_type]:
+        for f in report_forms(part):
+            if f not in out:
+                out.append(f)
+    return out

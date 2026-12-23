@@ -9,7 +9,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from .config import FRONTEND_DIST
-from .routers import admin, data, people, projects, reports
+from .routers import admin, data, people, projects, reports, sources
 from .seed import seed
 
 
@@ -23,7 +23,7 @@ async def lifespan(_app):
 app = FastAPI(title="DPR Studio", version="1.1", docs_url="/api/docs", openapi_url="/api/openapi.json", lifespan=lifespan)
 
 
-for r in (people.router, projects.router, data.router, reports.router, admin.router):
+for r in (people.router, projects.router, data.router, reports.router, sources.router, admin.router):
     app.include_router(r)
 
 

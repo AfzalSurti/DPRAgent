@@ -107,7 +107,8 @@ def run_bots(db: Session, role_code=None, project_id=None, log=print) -> dict:
                 if act.report_type == "mpr":   # monthly: one per calendar month
                     q = q.filter(Report.created_at >= datetime.combine(date.today().replace(day=1), datetime.min.time()))
                 exists = q.first()
-                ready = not exists
+                from .reports_registry import report_info
+                ready = not exists and not report_info(act.report_type).get("retired")   # retired reports are not started
                 if ready:
                     ready = run_checks(db, project, act.report_type)["ok"]   # the checks gate also applies to bots
                 if ready:

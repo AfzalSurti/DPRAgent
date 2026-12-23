@@ -64,13 +64,13 @@ def test_whole_flow(client):
     # checks gate passes on the demo data
     chk = client.get(f"/api/projects/{pid}/checks").json()
     assert chk["ok"], chk["issues"]
-    # break coverage -> gate closes
+    # break coverage -> the stretch shows as remaining (it no longer blocks the report)
     rows = client.get(f"/api/projects/{pid}/data/T04").json()["rows"]
     r = client.put(f"/api/projects/{pid}/data/T04", json={"rows": rows[:-1]})
     assert r.status_code == 200
     chk = client.get(f"/api/projects/{pid}/checks").json()
-    assert not chk["ok"] and any("gap" in i["message"] for i in chk["issues"])
-    assert client.post(f"/api/projects/{pid}/reports", json={"report_type": "inception"}).status_code == 400
+    assert not chk["ok"] and chk["errors"] == 0
+    assert any(i["level"] == "missing" and "not covered" in i["message"] for i in chk["issues"])
     client.put(f"/api/projects/{pid}/data/T04", json={"rows": rows})
     # generate
     r = client.post(f"/api/projects/{pid}/reports", json={"report_type": "inception"})
@@ -150,9 +150,11 @@ def test_stage_reports(client):
     from app.models import Report
     from app.worker import run_job
     types = {t["key"] for t in client.get("/api/report-types").json()}
-    assert {"alignment", "feasibility", "la1", "dpr", "schedules", "la2", "award", "possession", "mpr"} <= types
+    assert {"alignment", "feasibility", "la1", "utility", "clearance", "dpr", "schedules", "la2", "award", "possession", "mpr"} <= types
+    menu = sorted((t for t in client.get("/api/report-types").json() if t["menu"]), key=lambda t: t["menu"])
+    assert [t["key"] for t in menu] == ["inception", "alignment", "feasibility", "la1", "utility", "clearance", "dpr", "schedules"]
     pid = next(p["id"] for p in client.get("/api/projects").json() if p["short_name"] == "DEMO road")
-    for rt in ["alignment", "feasibility", "la1", "dpr", "schedules", "la2", "award", "possession", "mpr"]:
+    for rt in ["alignment", "feasibility", "la1", "utility", "clearance", "dpr", "schedules", "la2", "award", "possession", "mpr"]:
         chk = client.get(f"/api/projects/{pid}/checks?report_type={rt}").json()
         assert chk["ok"], (rt, chk["issues"])
         r = client.post(f"/api/projects/{pid}/reports", json={"report_type": rt})
@@ -187,3 +189,102 @@ def test_stage_reports(client):
     chk = client.get(f"/api/projects/{pid}/checks?report_type=award").json()
     assert not chk["ok"]
     client.put(f"/api/projects/{pid}/data/LAVILLAGE", json={"rows": rows})
+
+
+def fake_source_call(db, messages, purpose, project_id=None, model=None, max_tokens=0, retries=0):
+    """Stands in for the model reading a document: answers by document type."""
+    if ":team" in purpose:
+        return {"project": {"client": "Public Works Department", "start_date": "05.03.2026"},
+                "forms": {"TEAM": [{"name": "R. Kumar", "position": "Team Leader", "man_months": 24, "key_staff": "Y"},
+                                   {"name": "S. Das", "position": "Highway Engineer", "man_months": 99}]},
+                "not_found": ["Qualifications"], "notes": []}
+    if ":work_order" in purpose:
+        return {"project": {"client": "Public Works Department", "start_date": "05.03.2026", "name": "Other name"},
+                "forms": {}, "not_found": ["Agreement date"], "notes": []}
+    if ":kmz" in purpose:
+        return {"project": {}, "forms": {"T07": [{"feature": 1, "category": "VR", "jn_type": "T", "towards": "Village A"}],
+                                         "T06": [{"feature": 2, "name": "Village A"}]},
+                "not_found": [], "notes": []}
+    return {"project": {}, "forms": {}, "not_found": ["everything"], "notes": []}
+
+
+KML = """<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Road</name>
+<Placemark><name>Existing road alignment</name><LineString><coordinates>91.0,26.0,0 91.05,26.0,0 91.1,26.0,0</coordinates></LineString></Placemark>
+<Folder><name>Junctions</name><Placemark><name>T junction to Village A</name><Point><coordinates>91.05,26.0003,0</coordinates></Point></Placemark></Folder>
+<Folder><name>Built up</name><Placemark><name>Village A</name><LineString><coordinates>91.02,25.9998,0 91.03,25.9998,0</coordinates></LineString></Placemark></Folder>
+</Document></kml>"""
+
+
+def test_sources_and_remaining(client):
+    """A new project with no data: the report still starts; documents fill the tables; chainages from a KMZ come from code."""
+    from app.agent import sources
+    from app.worker import run_job
+    sources.call_json = fake_source_call
+    p = client.post("/api/projects", json={"name": "Improvement of an empty road"}).json()
+    pid = p["id"]
+    chk = client.get(f"/api/projects/{pid}/checks?report_type=inception").json()
+    assert not chk["ok"] and chk["missing"] > 0 and chk["errors"] == 0
+    assert all(i["level"] in ("missing", "warn", "optional") for i in chk["issues"])
+    # nothing blocks the report; empty sections are left for a person
+    r = client.post(f"/api/projects/{pid}/reports", json={"report_type": "inception"})
+    assert r.status_code == 200, r.text
+    run_job(r.json()["job_id"])
+    assert client.get(f"/api/jobs/{r.json()['job_id']}").json()["status"] == "done"
+
+    desk = client.get(f"/api/projects/{pid}/desk?report_type=inception").json()
+    assert [t["key"] for t in desk["types"]][:6] == ["rfp", "work_order", "irc", "lane_manual", "kmz", "team"]
+    assert any(f["key"] == "T07" and f["status"] == "remaining" for f in desk["forms"])
+
+    # a team list: rows filled, a number not in the document is flagged, project fields filled only where empty
+    text = b"Key personnel. Client: Public Works Department. Commencement 05.03.2026.\nR. Kumar, Team Leader, 24 man-months\nS. Das, Highway Engineer"
+    up = client.post(f"/api/projects/{pid}/sources", data={"report_type": "inception", "doc_key": "team"},
+                     files={"file": ("team.txt", text)})
+    assert up.status_code == 200, up.text
+    run_job(up.json()["job_id"])
+    desk = client.get(f"/api/projects/{pid}/desk?report_type=inception").json()
+    team = next(t for t in desk["types"] if t["key"] == "team")["docs"][0]
+    assert team["status"] == "done", team
+    assert team["filled"] == {"TEAM": 2}
+    assert any("99" in x for x in team["problems"])
+    assert next(f for f in desk["forms"] if f["key"] == "TEAM")["from_documents"] == 2
+    assert client.get(f"/api/projects/{pid}").json()["client"] == "", "a team list may not fill project details"
+    # a work order fills empty project details, and never overwrites one a person entered
+    up = client.post(f"/api/projects/{pid}/sources", data={"report_type": "inception", "doc_key": "work_order"},
+                     files={"file": ("wo.txt", b"Client: Public Works Department. Date of commencement 05.03.2026.")})
+    run_job(up.json()["job_id"])
+    proj = client.get(f"/api/projects/{pid}").json()
+    assert proj["client"] == "Public Works Department" and proj["start_date"] == "2026-03-05"
+    assert proj["name"] == "Improvement of an empty road"
+    # reading again replaces its own rows; a typed row is kept
+    rows = client.get(f"/api/projects/{pid}/data/TEAM").json()["rows"]
+    rows.append({"values": {"name": "Typed Person", "position": "Surveyor"}})
+    client.put(f"/api/projects/{pid}/data/TEAM", json={"rows": rows})
+    run_job(client.post(f"/api/sources/{team['id']}/read").json()["job_id"])
+    names = sorted(r["values"]["name"] for r in client.get(f"/api/projects/{pid}/data/TEAM").json()["rows"])
+    assert names == ["R. Kumar", "S. Das", "Typed Person"]
+
+    # a KMZ: chainage worked out from the coordinates (about 5 km along a 10 km line, north of an eastward road = LHS)
+    up = client.post(f"/api/projects/{pid}/sources", data={"report_type": "inception", "doc_key": "kmz"},
+                     files={"file": ("road.kml", KML.encode())})
+    run_job(up.json()["job_id"])
+    jn = client.get(f"/api/projects/{pid}/data/T07").json()["rows"]
+    assert len(jn) == 1 and jn[0]["values"]["side"] == "LHS"
+    km, m = jn[0]["values"]["ch"].split("+")
+    assert int(km) == 4 or int(km) == 5
+    assert abs(int(km) + int(m) / 1000 - 5.0) < 0.05
+    bu = client.get(f"/api/projects/{pid}/data/T06").json()["rows"]
+    assert len(bu) == 1 and bu[0]["values"]["ch_from"].startswith("1+") and bu[0]["values"]["ch_to"].startswith("2+")
+    proj = client.get(f"/api/projects/{pid}").json()
+    assert proj["start_ch"] == 0 and abs(proj["end_ch"] - 10.0) < 0.05
+
+    # a new kind of document, for this project only; a default type can be hidden
+    t = client.post(f"/api/projects/{pid}/source-types", json={"report_type": "inception", "name": "Strip plan", "forms": ["T04"]}).json()
+    assert t["key"].startswith("custom_strip_plan")
+    assert client.delete(f"/api/projects/{pid}/source-types/inception/irc").status_code == 200
+    desk = client.get(f"/api/projects/{pid}/desk?report_type=inception").json()
+    keys = [x["key"] for x in desk["types"]]
+    assert t["key"] in keys and "irc" not in keys and desk["hidden_types"][0]["key"] == "irc"
+    # removing a document can take its rows with it
+    kdoc = next(x for x in desk["types"] if x["key"] == "kmz")["docs"][0]
+    assert client.delete(f"/api/sources/{kdoc['id']}?remove_rows=true").json()["rows_removed"] == 2

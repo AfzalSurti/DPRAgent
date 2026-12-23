@@ -257,3 +257,29 @@ table.t tr.na td.name { text-decoration: line-through; text-decoration-color: va
 @media (min-width: 1200px) { .ladder { grid-template-columns: repeat(9, minmax(0, 1fr)); } .rung { padding: 16px 8px 12px; } .rung-report { padding: 7px 8px; } }
 .rung-report { min-width: 0; }
 .rung-report b, .rung-report .small { white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
+
+/* ---------- Reports page and report desk ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+.card { flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; white-space: normal; padding: 18px 18px 16px;
+  border-radius: var(--r2); background: var(--surface); position: relative; min-height: 150px; }
+.card:hover { border-color: var(--blue); }
+.card:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.card b { font-family: var(--cond); font-size: 18px; line-height: 1.2; }
+.card-no { width: 26px; height: 34px; border-radius: 13px 13px 3px 3px; background: linear-gradient(var(--stone) 0 42%, #fff 42%);
+  border: 2px solid var(--asphalt); font-family: var(--cond); font-weight: 700; font-size: 13px; display: flex; align-items: flex-end;
+  justify-content: center; padding-bottom: 2px; color: var(--asphalt); }
+.doctype { border-top: 1px solid var(--rule-2); padding: 14px 0 12px; }
+.doctype:first-of-type { border-top: 0; }
+.docfile { background: var(--paper); border: 1px solid var(--rule-2); border-radius: var(--r); padding: 8px 12px; margin-top: 8px; }
+.docfile summary { cursor: pointer; }
+.picker { background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r2); padding: 12px 14px; margin: 10px 0; display: flex; flex-direction: column; gap: 10px; }
+.picker-group { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+.picker-group > span { width: 100%; }
+label.check { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+label.check input { width: auto; margin: 0; }
+.remaining { border-top: 1px solid var(--rule-2); padding: 8px 0; }
+.remaining summary { display: flex; gap: 8px; align-items: baseline; cursor: pointer; list-style: none; }
+.remaining summary::-webkit-details-marker { display: none; }
+.dot.missing { background: var(--stone); box-shadow: 0 0 0 1px #D9A300; }
+.dot.optional { background: var(--rule); }
+.dot.inline { display: inline-block; margin: 0 4px 0 10px; }

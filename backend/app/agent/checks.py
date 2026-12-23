@@ -1,11 +1,12 @@
-"""The checks gate. Generate stays off until there are no errors.
+"""What is still remaining before (or after) the agent writes a report. Nothing here blocks a report:
+data can come from uploaded documents or be typed in, and a section without data says so in the draft.
 
-Rules (from the plan):
-- the project page has the fields the report needs
-- each coverage table covers the full length (land use per side, condition per direction)
-- no reversed or out-of-range chainages, no overlaps inside a coverage table
-- an empty recce table must be confirmed "none at site"
-- area context rows must be confirmed by a person
+Three levels:
+- missing:  data not there yet (a project field, an empty table, a gap in coverage, unconfirmed area notes)
+- warn:     data that looks wrong (reversed or out-of-range chainage, bad code, overlap, dates out of order)
+- optional: a table the report uses if it is filled
+
+"ok" is true only when nothing is missing or wrong; the role bots start a report on their own only then.
 """
 from sqlalchemy.orm import Session
 
@@ -48,10 +49,10 @@ def run_checks(db: Session, project: Project, report_type: str = "inception"):
 
     for key, label in PROJECT_REQUIRED:
         if getattr(project, key) in (None, ""):
-            add("PROJECT", "error", f"Project page: {label} is missing")
+            add("PROJECT", "missing", f"{label}: not filled yet")
     lo, hi = project.start_ch, project.end_ch
     if lo is not None and hi is not None and lo >= hi:
-        add("PROJECT", "error", "Project page: end chainage must be greater than start chainage")
+        add("PROJECT", "warn", "End chainage must be greater than start chainage")
         lo = hi = None
 
     rows_by_form = {}
@@ -65,13 +66,13 @@ def run_checks(db: Session, project: Project, report_type: str = "inception"):
             _, _, _, errs = normalise_row(form, {**r.values, **({"ch_from": r.ch_from, "ch_to": r.ch_to} if spec.get("chainage") == "range" else {}),
                                                  **({"ch": r.ch_from} if spec.get("chainage") == "point" else {})})
             for e in errs:
-                add(form, "error", f"{spec['title']} row {i}: {e}")
+                add(form, "warn", f"{spec['title']} row {i}: {e}")
             if spec.get("chainage") == "range" and r.ch_from is not None and r.ch_to is not None and r.ch_from > r.ch_to:
-                add(form, "error", f"{spec['title']} row {i}: chainage reversed ({fmt_km(r.ch_from)} > {fmt_km(r.ch_to)})")
+                add(form, "warn", f"{spec['title']} row {i}: chainage reversed ({fmt_km(r.ch_from)} > {fmt_km(r.ch_to)})")
             if lo is not None and hi is not None and spec.get("chainage"):
                 for ch in (r.ch_from, r.ch_to):
                     if ch is not None and (ch < lo - TOL or ch > hi + TOL):
-                        add(form, "error", f"{spec['title']} row {i}: chainage {fmt_km(ch)} is outside the project ({fmt_km(lo)} to {fmt_km(hi)})")
+                        add(form, "warn", f"{spec['title']} row {i}: chainage {fmt_km(ch)} is outside the project ({fmt_km(lo)} to {fmt_km(hi)})")
                         break
         cov = spec.get("coverage")
         if cov and lo is not None and hi is not None:
@@ -83,13 +84,13 @@ def run_checks(db: Session, project: Project, report_type: str = "inception"):
             for g, grows in groups.items():
                 gname = "" if g == "all" else f" ({g})"
                 if not grows:
-                    add(form, "error", f"{spec['title']}{gname}: no rows")
+                    add(form, "missing", f"{spec['title']}{gname}: no rows yet")
                     continue
                 gaps, overlaps = _segments_cover(grows, lo, hi)
                 for a, b in gaps[:5]:
-                    add(form, "error", f"{spec['title']}{gname}: gap from {fmt_km(a)} to {fmt_km(b)}")
+                    add(form, "missing", f"{spec['title']}{gname}: not covered from {fmt_km(a)} to {fmt_km(b)}")
                 if len(gaps) > 5:
-                    add(form, "error", f"{spec['title']}{gname}: {len(gaps) - 5} more gaps")
+                    add(form, "missing", f"{spec['title']}{gname}: {len(gaps) - 5} more stretches not covered")
                 for a, b in overlaps[:3]:
                     add(form, "warn", f"{spec['title']}{gname}: overlap from {fmt_km(a)} to {fmt_km(b)}")
 
@@ -99,9 +100,9 @@ def run_checks(db: Session, project: Project, report_type: str = "inception"):
             rows = rows_by_form.get(form, [])
             if not rows:
                 if spec.get("coverage"):
-                    add(form, "error", f"{spec['title']}: no rows. This table must cover the full length.")
+                    add(form, "missing", f"{spec['title']}: no rows yet. This table covers the full length.")
                 elif form not in confirmed_empty:
-                    add(form, "error", f"{spec['title']}: empty. Add rows or confirm 'none at site'.")
+                    add(form, "missing", f"{spec['title']}: empty. Add rows, fill it from a document, or confirm 'none at site'.")
                 continue
             check_rows(form, rows)
 
@@ -109,14 +110,14 @@ def run_checks(db: Session, project: Project, report_type: str = "inception"):
         rows = rows_by_form.get(form, [])
         if not rows:
             if form not in confirmed_empty or FORMS[form].get("coverage"):
-                add(form, "error", f"{FORMS[form]['title']}: no rows. This report needs it.")
+                add(form, "missing", f"{FORMS[form]['title']}: no rows yet. The sections that use it will be left for you to write.")
             continue
         check_rows(form, rows)
     for form in info.get("recommends", []):
         rows = rows_by_form.get(form, [])
         if not rows:
             if form not in confirmed_empty:
-                add(form, "warn", f"{FORMS[form]['title']}: empty. The sections that use it will say the data is awaited.")
+                add(form, "optional", f"{FORMS[form]['title']}: empty. The sections that use it will say the data is awaited.")
             continue
         check_rows(form, rows)
 
@@ -124,12 +125,12 @@ def run_checks(db: Session, project: Project, report_type: str = "inception"):
     for i, r in enumerate(rows_by_form.get("GROWTH", []), 1):
         v = r.values
         if v.get("year_from") and v.get("year_to") and v["year_from"] >= v["year_to"]:
-            add("GROWTH", "error", f"Traffic growth rates row {i}: 'to' year must be after 'from' year")
+            add("GROWTH", "warn", f"Traffic growth rates row {i}: 'to' year must be after 'from' year")
     opts = rows_by_form.get("ALIGNOPT", [])
     if opts:
         rec = sum(1 for r in opts if r.values.get("recommended") == "Y")
         if rec > 1:
-            add("ALIGNOPT", "error", "Alignment options: more than one option is marked recommended")
+            add("ALIGNOPT", "warn", "Alignment options: more than one option is marked recommended")
         elif rec == 0 and report_type in ("alignment", "feasibility"):
             add("ALIGNOPT", "warn", "Alignment options: no option is marked recommended")
     order = [("n3a", "3a"), ("n3A", "3A"), ("n3D", "3D"), ("award_date", "award"), ("lpc_date", "possession certificate")]
@@ -141,31 +142,31 @@ def run_checks(db: Session, project: Project, report_type: str = "inception"):
                 add("LAVILLAGE", "warn", f"Land acquisition tracker row {i} ({v.get('village')}): {l2} date is before {l1} date")
     la = rows_by_form.get("LAVILLAGE", [])
     if report_type == "award" and la and not any(r.values.get("award_date") for r in la):
-        add("LAVILLAGE", "error", "Land acquisition tracker: no village has an award (3G) date yet")
+        add("LAVILLAGE", "missing", "Land acquisition tracker: no village has an award (3G) date yet")
     if report_type == "possession" and la and not any(r.values.get("lpc_date") for r in la):
-        add("LAVILLAGE", "error", "Land acquisition tracker: no village has a possession certificate date yet")
+        add("LAVILLAGE", "missing", "Land acquisition tracker: no village has a possession certificate date yet")
     if report_type in ("la1", "la2") and la and not any(r.values.get("n3a") or r.values.get("n3A") for r in la):
         add("LAVILLAGE", "warn", "Land acquisition tracker: no 3a or 3A date entered yet")
     cost = rows_by_form.get("COST", [])
     need = {"feasibility": "FS", "dpr": "DPR"}.get(report_type)
     if need and cost and not any(r.values.get("estimate") == need for r in cost):
-        add("COST", "error", f"Cost estimate: no rows for the {'feasibility' if need == 'FS' else 'DPR'} estimate")
+        add("COST", "missing", f"Cost estimate: no rows for the {'feasibility' if need == 'FS' else 'DPR'} estimate")
 
     if report_type == "inception":
         if not rows_by_form.get("SITEVISIT"):
-            add("SITEVISIT", "error", "Site visit: dates and team are missing")
+            add("SITEVISIT", "missing", "Site visit: dates and team not entered yet")
         if not rows_by_form.get("TEAM"):
-            add("TEAM", "error", "Team: no team members entered")
+            add("TEAM", "missing", "Team: no team members yet. Upload the team list or type them in.")
         if not rows_by_form.get("PROGRAMME"):
-            add("PROGRAMME", "warn", "Work programme: empty. Use 'Fill from RFP schedule'.")
+            add("PROGRAMME", "optional", "Work programme: empty. Use 'Fill from RFP schedule'.")
         area = rows_by_form.get("AREA", [])
         if not area:
-            add("AREA", "warn", "Area context: empty. Chapter 1 will have no geography/economy text. Use 'Draft with agent' or fill it in.")
+            add("AREA", "optional", "Area context: empty. Chapter 1 will have no geography/economy text. Use 'Draft with agent' or fill it in.")
         unconfirmed = [r for r in area if not r.confirmed]
         if unconfirmed:
-            add("AREA", "error", f"Area context: {len(unconfirmed)} row(s) drafted by the agent are not yet confirmed by a person")
+            add("AREA", "missing", f"Area context: {len(unconfirmed)} row(s) drafted by the agent are not yet confirmed by a person")
         if not rows_by_form.get("DEPARTMENTS"):
-            add("DEPARTMENTS", "warn", "Key departments: empty")
+            add("DEPARTMENTS", "optional", "Key departments: empty")
 
     # one message per form/text
     seen, out = set(), []
@@ -174,5 +175,6 @@ def run_checks(db: Session, project: Project, report_type: str = "inception"):
         if k not in seen:
             seen.add(k)
             out.append(i)
-    errors = sum(1 for i in out if i["level"] == "error")
-    return {"ok": errors == 0, "errors": errors, "warnings": len(out) - errors, "issues": out, "report_type": report_type}
+    count = {lvl: sum(1 for i in out if i["level"] == lvl) for lvl in ("missing", "warn", "optional")}
+    return {"ok": count["missing"] == 0 and count["warn"] == 0, "missing": count["missing"], "warnings": count["warn"],
+            "optional": count["optional"], "errors": 0, "issues": out, "report_type": report_type}

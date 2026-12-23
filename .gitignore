@@ -20,3 +20,6 @@ __pycache__/
 
 # server-side folders next to docker-compose.yml
 /private_assets/
+
+# reference manuals (IRC codes etc.) kept next to the repo: copyrighted, never commit
+/*.pdf

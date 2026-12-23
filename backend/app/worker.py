@@ -92,6 +92,10 @@ def handle(db, job: Job, log):
                              link=f"/projects/{project.id}/scope", due_date=date.today()))
         db.commit()
         return {"not_in_scope": len(analysis.get("not_in_scope") or []), "added": len(analysis.get("added") or [])}
+    if job.kind == "source_extract":
+        from .agent import sources
+        from .models import SourceDocument
+        return sources.run(db, db.get(SourceDocument, p["doc_id"]), log=log)
     if job.kind == "area_context":
         project = db.get(Project, job.project_id)
         n = area.draft_area(db, project, job.created_by)

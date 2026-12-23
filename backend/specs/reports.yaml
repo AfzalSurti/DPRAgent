@@ -10,11 +10,17 @@
 # template:   the Word file in private_assets/ that gives the page setup, styles and header
 #             (falls back to inception_base.docx, then to a blank document)
 # fixed:      the fixed-text library in private_assets/ (only inception and qap use one)
-version: "2026-12-21.2"
+# menu:       position on the Reports page (1-8). Reports without it are not offered for new work.
+# part_of:    drafted together with another report (the QAP goes with the Inception Report)
+# retired:    kept so older reports still open, but no longer offered
+#
+# What documents feed each report, and which tables they fill, is in specs/source_documents.yaml.
+version: "2026-12-23.1"
 reports:
   inception:
-    title: Inception Report
+    title: Inception Report incl. QAP
     short: Inception
+    menu: 1
     stage: 1
     codes: ["1.5", "1.8"]
     recce: true
@@ -25,6 +31,7 @@ reports:
   qap:
     title: Quality Assurance Plan
     short: QAP
+    part_of: inception
     stage: 1
     codes: ["1.3", "1.8"]
     requires: [TEAM]
@@ -32,8 +39,9 @@ reports:
     template: qap_base.docx
     fixed: qap
   alignment:
-    title: Alignment Options Report
+    title: Alignment Option Report
     short: Alignment
+    menu: 2
     stage: 2
     codes: ["2.7", "2.10"]
     requires: [ALIGNOPT, TRAFFIC]
@@ -42,36 +50,59 @@ reports:
   feasibility:
     title: Feasibility Report
     short: Feasibility
+    menu: 3
     stage: 2
     codes: ["2.18", "2.20"]
     requires: [TRAFFIC, GROWTH, COST]
     recommends: [ALIGNOPT, AXLE, PAVDESIGN, MATERIAL, ECON, TCS, PROPSTRUCT, PROW]
     template: feasibility_base.docx
   la1:
-    title: LA & Clearances - I Report
-    short: LA-I
+    title: Land Acquisition (LA) Report
+    short: LA
+    menu: 4
     stage: 3
     codes: ["3.5", "3.7"]
     requires: [PROW, LAVILLAGE]
-    recommends: [UTILSHIFT, CLEARANCE, CONSULT, TREES, PROPSTRUCT]
+    recommends: [CONSULT, PROPSTRUCT]
+    template: la1_base.docx
+  utility:
+    title: Utility Report
+    short: Utility
+    menu: 5
+    stage: 3
+    codes: ["3.14", "3.14"]
+    requires: [UTILSHIFT]
+    recommends: [PROW]
+    template: la1_base.docx
+  clearance:
+    title: Clearance Report
+    short: Clearance
+    menu: 6
+    stage: 3
+    codes: ["3.33", "3.33"]
+    requires: [CLEARANCE]
+    recommends: [TREES, PROW]
     template: la1_base.docx
   dpr:
     title: Detailed Project Report (Main Report)
     short: DPR
+    menu: 7
     stage: 4
     codes: ["4.17", "4.19"]
     requires: [TRAFFIC, GROWTH, PAVDESIGN, COST, TCS]
     recommends: [AXLE, MATERIAL, ECON, PROPSTRUCT, FACILITY, PROW, LAVILLAGE, UTILSHIFT, CLEARANCE, STANDARDS]
     template: dpr_base.docx
   schedules:
-    title: Technical Schedules (A to D)
-    short: Schedules
+    title: Contract Documents (Agreement & Technical Schedules A to D)
+    short: Contract documents
+    menu: 8
     stage: 5
     codes: ["5.2", "5.5"]
     requires: [PROW, TCS, PAVDESIGN]
     recommends: [PROPSTRUCT, FACILITY, STANDARDS, LAVILLAGE]
     template: dpr_base.docx
   la2:
+    retired: true
     title: LA & Clearances - II Report
     short: LA-II
     stage: 6
@@ -80,6 +111,7 @@ reports:
     recommends: [UTILSHIFT, CLEARANCE, CONSULT, TREES]
     template: la2_base.docx
   award:
+    retired: true
     title: Land Award Report (LA-III)
     short: LA-III award
     stage: 7
@@ -88,6 +120,7 @@ reports:
     recommends: [LAISSUES]
     template: la2_base.docx
   possession:
+    retired: true
     title: Land Possession Report (LA-IV)
     short: LA-IV possession
     stage: 8
@@ -96,6 +129,7 @@ reports:
     recommends: [LAISSUES]
     template: la2_base.docx
   mpr:
+    retired: true
     title: Monthly Progress Report
     short: MPR
     stage: 0

@@ -1,0 +1,120 @@
+# Utility Report (Stage 3, activity 3.14). The utility chapter of the former LA & Clearances - I report,
+# as its own report. Everything about the project comes from the Utility shifting form.
+version: "2026-12-23.1"
+report: utility
+title: Utility Report
+sections:
+- key: ch1
+  level: 1
+  title: 'CHAPTER 1: INTRODUCTION'
+  kind: heading
+- key: background
+  level: 2
+  title: Project Background
+  kind: ai
+  facts: background
+  role: UTILITY
+  prompt: Introduce the project (client, name of work, road number, start and end, length, state and districts, proposed configuration)
+    and state that this report covers the utilities within the proposed right of way and their shifting. One paragraph.
+- key: summary
+  level: 2
+  title: Summary of Utilities
+  kind: ai
+  facts: utilities
+  role: UTILITY
+  prompt: 'Summarise the utilities identified within the proposed ROW: how many items, by type and owning agency, and the
+    block estimate for shifting. One or two paragraphs.'
+- key: ch2
+  level: 1
+  title: 'CHAPTER 2: UTILITIES'
+  kind: heading
+- key: util_intro
+  level: 2
+  title: Identification of Utilities
+  kind: code
+  facts: none
+  text:
+  - Surface and sub-surface utilities within the proposed right of way were identified by site inspection, from the owning
+    agencies' records and, for underground services, by ground penetrating radar or induction locator surveys. Utilities that
+    conflict with the proposed works will be relocated to the edge of the proposed ROW or as agreed with the owning agency.
+- key: util_electrical
+  level: 2
+  title: Electrical Utilities
+  kind: code
+  facts: util_electrical
+  role: UTIL_ELEC
+  text:
+  - '{utilities_identified} electrical utility item(s) were identified, owned by {agencies}.'
+  needs_table: true
+  fallback:
+  - No electrical utility requiring shifting has been identified so far.
+- key: util_water
+  level: 2
+  title: Public Health Utilities
+  kind: code
+  facts: util_water
+  role: UTIL_WATER
+  text:
+  - '{utilities_identified} water supply and drainage utility item(s) were identified, owned by {agencies}.'
+  needs_table: true
+  fallback:
+  - No water supply or drainage utility requiring shifting has been identified so far.
+- key: util_telecom
+  level: 2
+  title: Communication, Oil and Gas Utilities
+  kind: code
+  facts: util_telecom_gas
+  role: UTIL_TELECOM
+  text:
+  - '{utilities_identified} telecom and gas utility item(s) were identified, owned by {agencies}.'
+  needs_table: true
+  fallback:
+  - No telecom or gas utility requiring shifting has been identified so far.
+- key: util_other
+  level: 2
+  title: Advertisement and Other Utilities
+  kind: code
+  facts: util_other
+  role: UTILITY
+  text:
+  - '{utilities_identified} other utility item(s) were identified.'
+  needs_table: true
+  fallback:
+  - No other utility requiring shifting has been identified so far.
+- key: util_cost
+  level: 2
+  title: Utility Shifting Cost
+  kind: code
+  facts: utilities
+  role: UTIL_PLAN
+  text:
+  - The block estimate for shifting the utilities is Rs {shifting_estimate_lakh} lakh (Rs {shifting_estimate_cr} crore). Final
+    estimates will be obtained from the owning agencies after the joint inspection.
+  needs_table: true
+  fallback:
+  - Shifting estimates will be obtained from the owning agencies after the joint inspection.
+- key: ch3
+  level: 1
+  title: 'CHAPTER 3: CONCLUSIONS'
+  kind: heading
+- key: conclusion
+  level: 2
+  title: Conclusions and Next Steps
+  kind: ai
+  facts: utilities
+  role: UTILITY
+  prompt: Conclude with the utilities to be shifted, the proposals to be sent to the owning agencies, and the next steps (joint
+    inspection, estimates, approval). One paragraph.
+- key: general
+  level: 2
+  title: Report Fulfils Project Objectives and Scope as per RFP
+  kind: code
+  facts: report_general
+  text:
+  - The fulfilment of the RFP requirements is shown in the checklist below.
+- key: checklist
+  level: 3
+  title: RFP Checklist
+  kind: code
+  facts: checklist_3
+  text: []

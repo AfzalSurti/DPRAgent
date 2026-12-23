@@ -5,6 +5,8 @@ import Login from './pages/Login'
 import Home from './pages/Home'
 import Projects from './pages/Projects'
 import Project from './pages/Project'
+import ReportsHub from './pages/ReportsHub'
+import ReportDesk from './pages/ReportDesk'
 import ReviewQueue from './pages/ReviewQueue'
 import Roles from './pages/Roles'
 import Lessons from './pages/Lessons'
@@ -39,6 +41,8 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/projects/:pid/*" element={<Project />} />
+            <Route path="/reports" element={<ReportsHub />} />
+            <Route path="/reports/:type" element={<ReportDesk />} />
             <Route path="/review" element={<ReviewQueue />} />
             <Route path="/roles" element={<Roles />} />
             <Route path="/lessons" element={<Lessons />} />
@@ -66,6 +70,7 @@ function Rail({ me, inboxCount, onLogout }) {
       <nav className="nav">
         <NavLink to="/" end>My work {inboxCount > 0 && <span className="badge">{inboxCount}</span>}</NavLink>
         <NavLink to="/projects">Projects</NavLink>
+        <NavLink to="/reports">Reports</NavLink>
         <NavLink to="/review">Review queue</NavLink>
         <div className="group">Company</div>
         <NavLink to="/roles">Roles &amp; bots</NavLink>

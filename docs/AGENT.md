@@ -53,6 +53,27 @@ To add a banned word, add it to `BANNED`. To allow a pattern, add it to `SAFE_PA
 
 Measured on the sample RFP (396 pages): about 110 s and $0.04.
 
+## Direct inputs: documents into tables (`agent/sources.py`)
+
+Each report has document types (`specs/source_documents.yaml`; a project can add its own, change the tables a
+type fills, or hide one). An upload adds a `source_extract` job:
+
+1. The text is read (PDF with page markers, Word paragraphs and tables, Excel sheets). A long document such as
+   an IRC manual is cut to the pages that mention what the tables need (about 200k characters).
+2. The model gets the column definitions of the target tables and copies values that are written in the
+   document. It must not guess, and lists what it could not find (`not_found`, shown as remaining).
+3. Code cleans every row with the same `normalise_row` as the Data desk. Every number is looked up in the
+   document text; one that is not there is listed under "to check".
+4. Project details are filled only where empty. Reading a document again replaces the rows it made before
+   (their ids are in `source_documents.result`); rows a person typed are never touched.
+5. **KMZ**: the longest line (or the one named alignment / road) is the existing road. Code works out the
+   chainage and side of every other placemark by projecting it onto that line; the model only says which
+   table an item belongs to and copies its label. Start and end chainage come from the line length.
+6. An RFP uploaded here is also read for the scope (an `rfp_scope` job) if the project has no RFP yet.
+
+Nothing blocks a report any more: `checks.py` reports `missing`, `warn` and `optional` items, and a section
+with no data is left empty for a person, as before.
+
 ## Area context (`agent/area.py`)
 
 The model drafts notes on the state and districts (population, climate, soil, economy). The rows are saved **unconfirmed**, the facts skip unconfirmed rows, and the checks give an error until a person ticks Confirmed. Model knowledge is never used as fact until a person has checked it.

@@ -10,8 +10,9 @@ export default function Reports({ p }) {
   const [list, , err] = useLoad(() => api.get(`/projects/${p.id}/reports`), [p.id])
   const latest = {}
   for (const r of list || []) if (!latest[r.report_type] || r.id > latest[r.report_type].id) latest[r.report_type] = r
-  const stages = [...new Set(types.map((t) => t.stage))].sort((a, b) => a - b)
-  const open = (t) => (latest[t.key] ? nav(`${latest[t.key].id}`) : nav(`/projects/${p.id}/checks?type=${t.key}`))
+  const menu = types.filter((t) => t.menu || t.part_of).sort((a, b) => (a.menu || 99) - (b.menu || 99))
+  const stages = [...new Set(menu.map((t) => t.stage))].sort((a, b) => a - b)
+  const open = (t) => (latest[t.key] ? nav(`${latest[t.key].id}`) : nav(`/reports/${t.part_of || t.key}?project=${p.id}`))
 
   return (
     <div className="stack">
@@ -23,14 +24,14 @@ export default function Reports({ p }) {
         {stages.map((s) => (
           <div className="rung" role="listitem" key={s}>
             <div className="rung-head"><i className="stone" aria-hidden="true" /><span>Stage {s}</span></div>
-            {types.filter((t) => t.stage === s).map((t) => {
+            {menu.filter((t) => t.stage === s).map((t) => {
               const r = latest[t.key]
               return (
                 <button key={t.key} className={`rung-report ${r ? 'has' : ''}`} onClick={() => open(t)}
-                  title={r ? `Open ${t.title} ${r.revision}` : `Run the checks for the ${t.title}, then start it`}>
+                  title={r ? `Open ${t.title} ${r.revision}` : `Upload the documents for the ${t.title}, then start it`}>
                   <b>{t.short}</b>
                   {r ? <span className="row" style={{ gap: 6 }}><span className="num small">{r.revision}</span><Pill s={r.status} /></span>
-                    : <span className="small muted">Check data and start</span>}
+                    : <span className="small muted">Add documents and start</span>}
                 </button>
               )
             })}
@@ -38,7 +39,7 @@ export default function Reports({ p }) {
         ))}
       </div>
       <Err e={err} />
-      {list && list.length === 0 && <div className="empty">No reports yet. Pick a report above: the Checks tab shows what data it still needs, then starts the agent.</div>}
+      {list && list.length === 0 && <div className="empty">No reports yet. Pick a report above: upload its documents, see what is still remaining, and start the agent.</div>}
       {list && list.length > 0 && (
         <div className="tablewrap">
           <table className="t">

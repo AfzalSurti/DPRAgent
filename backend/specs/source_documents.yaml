@@ -1,0 +1,142 @@
+# Direct inputs: the documents each report reads, and what the agent fills from them.
+#
+# A report's inputs are of two kinds:
+#   direct  - a document is uploaded (PDF, Word, Excel, KMZ) and the agent copies what is written in it into
+#             the data tables and the project details. Nothing is invented: if a value is not in the document,
+#             it stays empty and shows as "remaining", and a person can type it in.
+#   manual  - everything else (site photos, condition surveys, ...) is typed or pasted on the Data desk.
+#
+# Nothing here is fixed. On the Reports page a person can add a new document type for one project
+# (a name, and optionally which tables it fills), and upload any number of files against each type.
+# These are only the types offered by default.
+#
+# key:      stable id (do not rename once used; uploaded files point at it)
+# name:     what people see
+# hint:     one line under the name
+# accept:   file types offered in the upload box
+# reader:   text (PDF / Word / Excel, the default) or kmz (Google Earth KMZ/KML: chainages are worked out
+#           by code from the coordinates along the alignment, the model only says what each point is)
+# project:  project-detail fields the agent may fill (only fields that are still empty are filled)
+# forms:    data tables the agent may fill (see app/agent/forms.py)
+# rfp:      true = also read as the RFP on the RFP & scope tab (scope, stage days, payments), if no RFP was read yet
+version: "2026-12-23.1"
+reports:
+  inception:
+    - key: rfp
+      name: RFP
+      hint: The client's RFP / TOR. Fills the project details and reads the scope and the stage schedule.
+      accept: .pdf
+      rfp: true
+      project: [name, road_no, client, client_office, state, districts, start_point, end_point, start_ch, end_ch,
+                configuration, mode, duration_days]
+      forms: [DEPARTMENTS]
+    - key: work_order
+      name: Work order / LOA / Agreement
+      hint: Letter of award, work order or agreement. Fills job number, dates and client office.
+      accept: .pdf,.docx
+      project: [name, job_no, road_no, client, client_office, division, loa_date, agreement_date, start_date, duration_days]
+      forms: []
+    - key: irc
+      name: IRC codes and design standards
+      hint: IRC codes / circulars the design follows. Fills the design standards table (parameter, value, clause).
+      accept: .pdf
+      forms: [STANDARDS]
+    - key: lane_manual
+      name: 2-lane / 4-lane / 6-lane manual
+      hint: IRC:SP:73 (2-lane), IRC:SP:84 (4-lane) or IRC:SP:87 (6-lane). Fills the design standards table.
+      accept: .pdf
+      forms: [STANDARDS]
+    - key: kmz
+      name: Existing alignment (KMZ)
+      hint: Google Earth KMZ of the existing road with marked points. Fills land use, built-up areas, junctions, roadside structures, CD and grade-separated structures and curves.
+      accept: .kmz,.kml
+      reader: kmz
+      project: [start_ch, end_ch, start_point, end_point]
+      forms: [T02, T06, T07, T09, T10, T11, T12]
+    - key: team
+      name: Team list
+      hint: Key personnel and support staff as in the bid.
+      accept: .pdf,.docx,.xlsx
+      forms: [TEAM]
+  alignment:
+    - key: alignment_options
+      name: Alignment options study
+      hint: Options considered, with lengths, land, structures and the recommended option.
+      accept: .pdf,.docx,.xlsx
+      forms: [ALIGNOPT]
+    - key: traffic_survey
+      name: Traffic survey report
+      hint: Classified count stations and AADT.
+      accept: .pdf,.docx,.xlsx
+      forms: [TRAFFIC, GROWTH]
+  feasibility:
+    - key: traffic_survey
+      name: Traffic survey report
+      hint: Count stations, growth rates, axle load survey.
+      accept: .pdf,.docx,.xlsx
+      forms: [TRAFFIC, GROWTH, AXLE]
+    - key: material
+      name: Material investigation
+      hint: Borrow areas, quarries and test results.
+      accept: .pdf,.docx,.xlsx
+      forms: [MATERIAL]
+    - key: cost
+      name: Cost estimate
+      hint: Abstract of cost.
+      accept: .pdf,.xlsx
+      forms: [COST]
+  la1:
+    - key: la_schedule
+      name: LA schedule / 3a notification
+      hint: Villages, survey numbers and areas to be acquired, notification dates.
+      accept: .pdf,.docx,.xlsx
+      forms: [LAVILLAGE]
+    - key: prow
+      name: Proposed ROW statement
+      hint: Existing and proposed ROW stretch by stretch.
+      accept: .pdf,.xlsx
+      forms: [PROW]
+  utility:
+    - key: utility_survey
+      name: Utility survey
+      hint: Utilities found within the proposed ROW, owners and shifting estimates.
+      accept: .pdf,.docx,.xlsx
+      forms: [UTILSHIFT]
+  clearance:
+    - key: clearance_docs
+      name: Clearance proposals / letters
+      hint: Forest, environment, wildlife, railway and other clearances and their status.
+      accept: .pdf,.docx
+      forms: [CLEARANCE]
+    - key: tree_enumeration
+      name: Tree enumeration
+      hint: Trees to be felled, stretch by stretch, with the forest office valuation.
+      accept: .pdf,.xlsx
+      forms: [TREES]
+  dpr:
+    - key: pavement_design
+      name: Pavement design
+      hint: IRC:37 design sheet, stretch by stretch.
+      accept: .pdf,.xlsx
+      forms: [PAVDESIGN]
+    - key: cost
+      name: Cost estimate
+      hint: Abstract of cost.
+      accept: .pdf,.xlsx
+      forms: [COST]
+    - key: economic
+      name: Economic and financial analysis
+      hint: EIRR, FIRR and NPV.
+      accept: .pdf,.xlsx
+      forms: [ECON]
+  schedules:
+    - key: tcs
+      name: Typical cross-sections
+      hint: TCS applied stretch by stretch.
+      accept: .pdf,.xlsx
+      forms: [TCS]
+    - key: structures
+      name: List of proposed structures
+      hint: Every structure on the design chainage and what is proposed.
+      accept: .pdf,.xlsx
+      forms: [PROPSTRUCT, FACILITY]
