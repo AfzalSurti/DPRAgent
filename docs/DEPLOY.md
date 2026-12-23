@@ -20,8 +20,10 @@
 ```bash
 ssh appuser@dpragent.geoapp.in
 cd /opt/dpragent
-bash deploy/deploy.sh        # backup DB -> git pull -> rebuild -> restart dpragent-* only -> health check
+sudo bash deploy/deploy.sh   # backup DB -> git pull -> rebuild -> restart dpragent-* only -> health check
 ```
+
+Run it with `sudo`: the repo folder and Docker need root, and without it the script stops at the backup step.
 
 When a Word template in `backend/private_assets/` changes (they are not in git), copy it up first:
 `scp backend/private_assets/*_base.docx appuser@dpragent.geoapp.in:/opt/dpragent/private_assets/`.
